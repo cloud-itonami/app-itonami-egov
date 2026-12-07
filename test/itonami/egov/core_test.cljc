@@ -1,5 +1,7 @@
 (ns itonami.egov.core-test
-  (:require [clojure.test :refer [deftest is testing]]
+  (:require #?(:clj [clojure.test :refer [deftest is testing]]
+               :cljs [cljs.test :refer [deftest is testing]])
+            [clojure.string :as str]
             [itonami.egov.core :as c]
             [itonami.egov.fixtures :as f]))
 
@@ -380,8 +382,24 @@
       (is (= [:jp/aoiro-shinkoku-shonin-shinsei :jp/shotoku-kakutei-shinkoku-aoiro] pids))
       (let [shinsei (first (:candidates p))]
         (is (= ["所得税の青色申告承認申請書"] (:forms shinsei)))
-        (is (= {:kind :statutory-deadline :due "2027-03-15" :holiday-exception :tsusoku-10}
-               (:deadline shinsei)))))))
+        (is (= {:kind :statutory-deadline :due "2026-03-16" :holiday-exception :tsusoku-10}
+               (:deadline shinsei)))
+        (is (= "2027-03-15" (get-in p [:candidates 1 :deadline :due])))))))
+
+(deftest jp-blue-approval-incomplete-or-exceptional
+  (doseq [[overrides reason] [[{:blue-application-year nil} :blue-application-year-unconfirmed]
+                             [{:blue-application-year "?"} :blue-application-year-unconfirmed]
+                             [{:business-opened-on nil} :business-opening-unconfirmed]
+                             [{:business-opened-on "2026-02-30"} :business-opening-unconfirmed]
+                             [{:business-opened-on "2026-01-16"} :blue-approval-ordinary-rule-unconfirmed]
+                             [{:inherited-business? true} :blue-approval-ordinary-rule-unconfirmed]
+                             [{:inherited-business? nil} :blue-approval-ordinary-rule-unconfirmed]]]
+    (is (= {:kind :unknown :reason reason}
+           (get-in (plan :facts (merge f/tax-facts-blue-new overrides)) [:candidates 0 :deadline]))))
+  (is (= "2026-03-16"
+         (get-in (plan :facts (assoc f/tax-facts-blue-new :tax-year 2025
+                                                        :business-opened-on "2026-01-15"))
+                 [:candidates 0 :deadline :due]))))
 
 (deftest jp-kakutei-shinkoku-unspecified
   (let [p (plan :facts f/tax-facts-unspecified)
@@ -425,8 +443,47 @@
              pids))
       (let [sentaku (nth (:candidates p) 2)]
         (is (= ["消費税簡易課税制度選択届出書"] (:forms sentaku)))
-        (is (= {:kind :statutory-deadline :due "2027-12-31" :holiday-exception :tsusoku-10}
+        (is (= {:kind :statutory-deadline :due "2026-12-31"}
                (:deadline sentaku)))))))
+
+(deftest jp-simplified-election-period-and-exceptions
+  (let [election-deadline (fn [updates]
+                            (get-in (plan :facts (update f/tax-facts-consumption-select-simplified
+                                                        :consumption-tax merge updates))
+                                    [:candidates 2 :deadline]))]
+    (is (= {:kind :statutory-deadline :due "2027-03-31"}
+           (election-deadline {:intended-period-start "2027-04-01"})))
+    (doseq [start [nil "" "2027-02-29" 2027]]
+      (is (= {:kind :unknown :reason :election-period-start-unconfirmed}
+             (election-deadline {:intended-period-start start}))))
+    (doseq [basis [nil :new-business :invoice-transition :two-tenths-transition]]
+      (is (= {:kind :unknown :reason :simplified-election-ordinary-rule-unconfirmed}
+             (election-deadline {:election-basis basis}))))))
+
+(deftest jp-tax-year-validation
+  (doseq [year ["unknown" "2026x" "2026.0" " 2026" "10000" "0000" "9999"
+                0 -1 9999 2026.5 1.0e40 false :unknown [] {}]]
+    (is (= {:status :undetermined :reason :tax-year-invalid}
+           (plan :facts (assoc f/tax-facts-blue :tax-year year))) (pr-str year)))
+  (doseq [year [2026 2026.0 "2026"]]
+    (is (= "2027-03-15"
+           (get-in (plan :facts (assoc f/tax-facts-blue :tax-year year))
+                   [:candidates 0 :deadline :due])))))
+
+(deftest jp-tax-deadline-holiday-rollover
+  (doseq [facts [f/tax-facts-blue f/tax-facts-white]]
+    (let [candidate (get-in (plan :facts (assoc facts :tax-year "2025")) [:candidates 0])]
+      (is (= {:kind :statutory-period :from "2026-02-16" :due "2026-03-16"
+              :holiday-exception :tsusoku-10}
+             (:deadline candidate)))
+      (is (some #(= :jp.nta/income-return-2025 (:id %)) (:sources candidate)))))
+  (is (= {:kind :unknown :reason :tax-calendar-unavailable :nominal-due "2028-03-15"}
+         (get-in (plan :facts (assoc f/tax-facts-blue :tax-year 2027))
+                 [:candidates 0 :deadline])))
+  (is (= {:kind :unknown :reason :tax-calendar-unavailable :nominal-due "2026-03-15"}
+         (get-in (plan :facts (assoc f/tax-facts-blue :tax-year 2025)
+                       :packs (mapv #(dissoc % :pack/tax-holidays) f/packs))
+                 [:candidates 0 :deadline]))))
 
 (deftest matsuri-tax-intake
   (let [p (plan :facts f/tax-facts-blue)
@@ -440,7 +497,7 @@
       (is (= {:to :human-reviewer :role :case-reviewer} (:handoff intake)))
       (is (= [:jp/shotoku-kakutei-shinkoku-aoiro] (:procedures intake)))
       (is (seq (:checklist intake)))
-      (is (some #(clojure.string/includes? % "青色申告決算書") (:checklist intake))))))
+      (is (some #(str/includes? % "青色申告決算書") (:checklist intake))))))
 
 ;; ===========================================================================
 ;; 負の対照テスト（Negative control tests）: 安全境界・非送信・非代理原則

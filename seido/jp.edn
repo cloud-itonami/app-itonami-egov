@@ -5,7 +5,7 @@
 ;; 専門家レビューは未実施。:review/status :unreviewed の間は「候補」の提示だけを許し、
 ;; 提出の提案はしない（AWAI-155）。
 {:pack/id :jp/residence-and-corporate-address
- :pack/version "2026.11.26-1"
+ :pack/version "2026.12.07-1"
  :pack/jurisdiction [:jp]
  :pack/language :ja
  ;; 国の法令だけで候補を出せるが、窓口・様式は市町村ごとに違うので、
@@ -19,6 +19,17 @@
  :review/status :unreviewed
  :review/reviewer nil
  :review/reviewed-on nil
+
+ ;; 内閣府CSVの2026・2027年の祝日・休日。未収録年の休日補正は未確定。
+ :pack/tax-holidays
+ {2026 #{"2026-01-01" "2026-01-12" "2026-02-11" "2026-02-23" "2026-03-20"
+         "2026-04-29" "2026-05-03" "2026-05-04" "2026-05-05" "2026-05-06"
+         "2026-07-20" "2026-08-11" "2026-09-21" "2026-09-22" "2026-09-23"
+         "2026-10-12" "2026-11-03" "2026-11-23"}
+  2027 #{"2027-01-01" "2027-01-11" "2027-02-11" "2027-02-23" "2027-03-21"
+         "2027-03-22" "2027-04-29" "2027-05-03" "2027-05-04" "2027-05-05"
+         "2027-07-19" "2027-08-11" "2027-09-20" "2027-09-23"
+         "2027-10-11" "2027-11-03" "2027-11-23"}}
 
  ;; AWAI-4075: 資格制度・独占業務の範囲
  :pack/regulated-professions
@@ -148,6 +159,31 @@
    :in-force-from "2026-11-01"
    :retrieved-on "2026-11-26"
    :sha256 "5a54b4cb4496e92b4a5cb1d2c032ea0095992f2e20fa464a7478fd9c6978d99e"}
+  :jp.law/tsusoku-rei-2
+  {:title "国税通則法施行令 第2条（期限の特例）"
+   :issuer "e-Gov 法令検索（デジタル庁）"
+   :url "https://laws.e-gov.go.jp/law/337CO0000000135"
+   :api "https://laws.e-gov.go.jp/api/2/law_data/337CO0000000135?law_full_text_format=json&elm=MainProvision-Article_2"
+   :law-revision-id "337CO0000000135_20260401_507CO0000000126"
+   :in-force-from "2026-04-01"
+   :retrieved-on "2026-12-07"
+   :sha256 "f77863d66e24743e51a3bc282fed48062e514e4f4aec7e60bf7012337bc75395"}
+  :jp.law/administrative-holidays-1
+  {:title "行政機関の休日に関する法律 第1条"
+   :issuer "e-Gov 法令検索（デジタル庁）"
+   :url "https://laws.e-gov.go.jp/law/363AC0000000091"
+   :api "https://laws.e-gov.go.jp/api/2/law_data/363AC0000000091?law_full_text_format=json&elm=MainProvision-Article_1"
+   :law-revision-id "363AC0000000091_19920501_404AC0000000028"
+   :in-force-from "1992-05-01"
+   :retrieved-on "2026-12-07"
+   :sha256 "e672788f2274f27dbe9227346580b7c8e65311bfa5312e137dd511e5cfa9fed0"}
+  :jp.cao/national-holidays-2026-2027
+  {:title "国民の祝日 CSV（2026・2027年分を使用）"
+   :issuer "内閣府"
+   :url "https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv"
+   :law-revision-id :not-applicable
+   :retrieved-on "2026-12-07"
+   :sha256 "cec37a743c96995cdb9cb52b685c9003634682a9b0e1a640a6b9b96881fe964a"}
   :jp.law/tsusoku-18
   {:title "国税通則法 第18条（期限後申告）"
    :issuer "e-Gov 法令検索（デジタル庁）"
@@ -233,7 +269,37 @@
   {:title "No.6505 簡易課税制度｜国税庁"
    :issuer "国税庁（National Tax Agency Japan）"
    :url "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6505.htm"
-   :confirmed-on "2026-11-26"}
+   :law-revision-id :not-applicable
+   :retrieved-on "2026-12-07"
+   :sha256 "68f108c84050c27ae52dcb41b88999ff3ceeeb21cebbd5068c197e7ac1d555e9"}
+  :jp.nta/blue-approval-a1-8
+  {:title "A1-8 所得税の青色申告承認申請手続"
+   :issuer "国税庁"
+   :url "https://www.nta.go.jp/taxes/tetsuzuki/shinsei/annai/shinkoku/annai/09.htm"
+   :law-revision-id :not-applicable
+   :retrieved-on "2026-12-07"
+   :sha256 "c9133cca3a85ca4ae7d4061e6b290df0273a46a76dec4965792dca370d0e9189"}
+  :jp.nta/simplified-election-d1-22
+  {:title "D1-22 消費税簡易課税制度選択届出手続"
+   :issuer "国税庁"
+   :url "https://www.nta.go.jp/taxes/tetsuzuki/shinsei/annai/shohi/annai/1461_13.htm"
+   :law-revision-id :not-applicable
+   :retrieved-on "2026-12-07"
+   :sha256 "5ebfe85eac5d7c462389b9bc904494d522a4179303700c57fd552859fa8e70e9"}
+  :jp.nta/election-holiday-r07
+  {:title "消費税の各種届出書（令和7年分）注6"
+   :issuer "国税庁"
+   :url "https://www.keisan.nta.go.jp/r7yokuaru/shohizei/shohizeishikumi/kihonshikumi/todokedesho.html"
+   :law-revision-id :not-applicable
+   :retrieved-on "2026-12-07"
+   :sha256 "a083a12cfb3a2fae13eefeee069aba9b455b3106d73a4796d1fc45d795b67c49"}
+  :jp.nta/income-return-2025
+  {:title "令和7年分の所得税等の確定申告期間（国税庁メールマガジン第248号）"
+   :issuer "国税庁"
+   :url "https://www.nta.go.jp/merumaga/backnumber/2026/26_2.htm"
+   :law-revision-id :not-applicable
+   :retrieved-on "2026-12-07"
+   :sha256 "ed93c1c8d52555901b3773a07ea88234a3ec030978b7b4044bbaed10a3be1bbb"}
   :jp.nta/invoice-2tokurei
   {:title "２割特例 特設ページ｜国税庁"
    :issuer "国税庁（National Tax Agency Japan）"
@@ -325,7 +391,8 @@
    :deadline {:kind :statutory-period :anchor :tax-year :start-month-day "02-16" :due-month-day "03-15"}
    :submit-to {:agency :jp/tax-office :name "所轄税務署"}
    :unknowns [:jp/income-deduction-eligibility :jp/e-tax-or-paper-method :jp/tax-accountant-involvement]
-   :sources [:jp.law/shotoku-120 :jp.law/shotoku-143 :jp.law/tsusoku-10 :jp.nta/shotoku-2020 :jp.nta/shotoku-2070 :jp.law/zeirishi-52 :jp.law/denshichobo-7]}
+   :sources [:jp.law/shotoku-120 :jp.law/shotoku-143 :jp.law/tsusoku-10 :jp.nta/shotoku-2020 :jp.nta/shotoku-2070 :jp.law/zeirishi-52 :jp.law/denshichobo-7 :jp.law/tsusoku-rei-2 :jp.law/administrative-holidays-1 :jp.cao/national-holidays-2026-2027]
+   :tax/year-sources {2025 [:jp.nta/income-return-2025]}}
 
   ;; AWAI-4076: 所得税確定申告（白色申告）
   {:procedure/id :jp/shotoku-kakutei-shinkoku-shiroiro
@@ -338,7 +405,8 @@
    :deadline {:kind :statutory-period :anchor :tax-year :start-month-day "02-16" :due-month-day "03-15"}
    :submit-to {:agency :jp/tax-office :name "所轄税務署"}
    :unknowns [:jp/income-deduction-eligibility :jp/e-tax-or-paper-method :jp/tax-accountant-involvement]
-   :sources [:jp.law/shotoku-120 :jp.law/tsusoku-10 :jp.nta/shotoku-2020 :jp.law/zeirishi-52 :jp.law/denshichobo-7]}
+   :sources [:jp.law/shotoku-120 :jp.law/tsusoku-10 :jp.nta/shotoku-2020 :jp.law/zeirishi-52 :jp.law/denshichobo-7 :jp.law/tsusoku-rei-2 :jp.law/administrative-holidays-1 :jp.cao/national-holidays-2026-2027]
+   :tax/year-sources {2025 [:jp.nta/income-return-2025]}}
 
   ;; AWAI-4076: 所得税青色申告承認申請手続
   {:procedure/id :jp/aoiro-shinkoku-shonin-shinsei
@@ -347,10 +415,10 @@
    :applies-when #{:tax-return :aoiro-application}
    :tax/category :income-tax-approval
    :forms ["所得税の青色申告承認申請書"]
-   :deadline {:kind :statutory-deadline :anchor :tax-year :due-month-day "03-15"}
+   :deadline {:kind :blue-approval :anchor :blue-application-year :due-month-day "03-15"}
    :submit-to {:agency :jp/tax-office :name "所轄税務署"}
-   :unknowns [:jp/business-commencement-date-if-midyear]
-   :sources [:jp.law/shotoku-144 :jp.nta/shotoku-2070 :jp.law/zeirishi-52]}
+   :unknowns [:jp/blue-approval-exceptional-timing-not-encoded]
+   :sources [:jp.law/shotoku-144 :jp.nta/blue-approval-a1-8 :jp.law/zeirishi-52 :jp.law/tsusoku-10 :jp.law/tsusoku-rei-2 :jp.law/administrative-holidays-1 :jp.cao/national-holidays-2026-2027]}
 
   ;; AWAI-4076: 消費税確定申告（個人事業者）
   {:procedure/id :jp/shohi-kakutei-shinkoku
@@ -362,7 +430,7 @@
    :deadline {:kind :statutory-deadline :anchor :tax-year :due-month-day "03-31"}
    :submit-to {:agency :jp/tax-office :name "所轄税務署"}
    :unknowns [:jp/consumption-tax-calculation-method :jp/invoice-registration-status]
-   :sources [:jp.law/shohi-45 :jp.law/tsusoku-10 :jp.law/shohi-37 :jp.nta/shohi-6505 :jp.nta/invoice-2tokurei :jp.law/zeirishi-52 :jp.law/denshichobo-7]}
+   :sources [:jp.law/shohi-45 :jp.law/tsusoku-10 :jp.law/shohi-37 :jp.nta/shohi-6505 :jp.nta/invoice-2tokurei :jp.law/zeirishi-52 :jp.law/denshichobo-7 :jp.law/tsusoku-rei-2 :jp.law/administrative-holidays-1 :jp.cao/national-holidays-2026-2027]}
 
   ;; AWAI-4076: 消費税簡易課税制度選択届出手続
   {:procedure/id :jp/kani-kazei-sentaku-todoke
@@ -371,7 +439,8 @@
    :applies-when #{:tax-return :simplified-tax-selection}
    :tax/category :consumption-tax-selection
    :forms ["消費税簡易課税制度選択届出書"]
-   :deadline {:kind :statutory-deadline :anchor :tax-year :due-month-day "12-31"}
+   :deadline {:kind :simplified-election :anchor :intended-period-start}
    :submit-to {:agency :jp/tax-office :name "所轄税務署"}
-   :unknowns [:jp/base-period-sales-under-50m-yen-not-verified]
-   :sources [:jp.law/shohi-37 :jp.nta/shohi-6505 :jp.law/zeirishi-52]}]}
+   :unknowns [:jp/base-period-sales-under-50m-yen-not-verified
+              :jp/simplified-election-exceptional-timing-not-encoded]
+   :sources [:jp.law/shohi-37 :jp.nta/shohi-6505 :jp.nta/simplified-election-d1-22 :jp.nta/election-holiday-r07 :jp.law/zeirishi-52]}]}

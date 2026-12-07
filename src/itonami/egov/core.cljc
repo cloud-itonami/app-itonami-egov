@@ -119,24 +119,68 @@
                    :id id)))
         ids))
 
-(defn- deadline [{:keys [kind days anchor start-month-day due-month-day]} facts]
-  (let [base (get facts anchor)]
+(defn- tax-year-number [value]
+  (let [year (if (and (string? value) (re-matches #"[0-9]{4}" value))
+               (parse-int value)
+               value)]
+    (when (and (number? year) (<= 1 year 9998) (== year (long year)))
+      (long year))))
+
+(defn- year-date [year month-day]
+  (str (pad year 4) "-" month-day))
+
+(defn- tax-business-day [calendar nominal]
+  (loop [day (date->day nominal)]
+    (let [[year month date] (civil-from-days day)]
+      (when-let [holidays (get calendar year)]
+        (if (or (#{0 6} (mod (+ day 4) 7))
+                (contains? holidays (day->date day))
+                (and (= month 12) (<= 29 date))
+                (and (= month 1) (<= date 3)))
+          (recur (inc day))
+          (day->date day))))))
+
+(defn- statutory-tax-deadline [calendar nominal result]
+  (if-let [due (tax-business-day calendar nominal)]
+    (assoc result :due due :holiday-exception :tsusoku-10)
+    {:kind :unknown :reason :tax-calendar-unavailable :nominal-due nominal}))
+
+(defn- deadline [pack {:keys [kind days anchor start-month-day due-month-day]} facts]
+  (let [calendar (:pack/tax-holidays pack)
+        base (get facts anchor)]
     (case kind
       :within-days {:kind :within-days :days days :from base :due (add-days base days)}
       :before {:kind :before :due-before base}
-      :statutory-period (if (some? base)
-                          (let [y (if (number? base) base (parse-int (str base)))]
-                            {:kind :statutory-period
-                             :from (str (inc y) "-" start-month-day)
-                             :due (str (inc y) "-" due-month-day)
-                             :holiday-exception :tsusoku-10})
-                          {:kind :unknown})
-      :statutory-deadline (if (some? base)
-                            (let [y (if (number? base) base (parse-int (str base)))]
-                              {:kind :statutory-deadline
-                               :due (str (inc y) "-" due-month-day)
-                               :holiday-exception :tsusoku-10})
-                            {:kind :unknown})
+      (:statutory-period :statutory-deadline)
+      (if-let [year (tax-year-number base)]
+        (statutory-tax-deadline calendar (year-date (inc year) due-month-day)
+                               (cond-> {:kind kind}
+                                 start-month-day (assoc :from (year-date (inc year) start-month-day))))
+        {:kind :unknown :reason :tax-year-invalid})
+      :blue-approval
+      (let [year (tax-year-number base)
+            opened (date->day (:business-opened-on facts))]
+        (cond
+          (nil? year) {:kind :unknown :reason :blue-application-year-unconfirmed}
+          (nil? opened) {:kind :unknown :reason :business-opening-unconfirmed}
+          ;; 1月16日以降の新規開業等と相続承継は個別確認へ回す。
+          (or (not (false? (:inherited-business? facts)))
+              (< opened (date->day "0001-01-01"))
+              (>= opened (date->day (year-date year "01-16"))))
+          {:kind :unknown :reason :blue-approval-ordinary-rule-unconfirmed}
+          :else
+          (statutory-tax-deadline calendar (year-date year due-month-day)
+                                 {:kind :statutory-deadline})))
+      :simplified-election
+      (let [start (get-in facts [:consumption-tax anchor])
+            start-day (date->day start)]
+        (cond
+          (or (nil? start-day) (<= start-day (date->day "0001-01-01")))
+          {:kind :unknown :reason :election-period-start-unconfirmed}
+          (not= :ordinary (get-in facts [:consumption-tax :election-basis]))
+          {:kind :unknown :reason :simplified-election-ordinary-rule-unconfirmed}
+          ;; 課税期間の境界。休日でも翌課税期間へ繰り越さない。
+          :else {:kind :statutory-deadline :due (day->date (dec start-day))}))
       {:kind :unknown})))
 
 (defn- submit-to [where facts]
@@ -152,9 +196,10 @@
   (cond-> {:procedure/id (:procedure/id proc)
            :procedure/title (:procedure/title proc)
            :standing :candidate ; 候補であって、当局の判断ではない
-           :deadline (deadline (:deadline proc) facts)
+           :deadline (deadline pack (:deadline proc) facts)
            :submit-to (submit-to (:submit-to proc) facts)
-           :sources (source-refs pack (:sources proc))
+           :sources (source-refs pack (into (:sources proc)
+                                           (get-in proc [:tax/year-sources (tax-year-number (:tax-year facts))])))
            :unknowns (vec (:unknowns proc))}
     (seq (:forms proc)) (assoc :forms (vec (:forms proc)))))
 
@@ -285,8 +330,11 @@
   出生・死亡・外国人住民の住所届（国外からの転入）は :event :birth / :death /
   :foreign-resident-move で出し、:to を届出先の市町村、:born-on / :died-on / :moved-on を起算点とする。
   確定申告（AWAI-4076）は :event :tax-return（または :kakutei-shinkoku）で出し、
-  :tax-year（課税年、例: 2026）、:accounting-type（:blue / :white / :blue-new）、
-  :consumption-tax（{:taxable? true :method :simplified / :standard / :two-tenths-special}）などを渡す。"
+  :tax-year（1〜9998 の整数または西暦4桁の文字列）、:accounting-type（:blue / :white / :blue-new）、
+  :consumption-tax（{:taxable? true :method :simplified / :standard / :two-tenths-special}）などを渡す。
+  青色申告承認申請の通常期限には :blue-application-year、:business-opened-on、
+  :inherited-business? false が必要。簡易課税の選択届の通常の基準日は
+  :consumption-tax 内の :intended-period-start と :election-basis :ordinary で求める。"
   [{:keys [packs today grant facts]}]
   (let [{:keys [person from to moved-on born-on died-on address-confirmed? tax-year country]} facts
         event (or (:event facts) :move)]
@@ -318,6 +366,7 @@
       (contains? #{:tax-return :kakutei-shinkoku} event)
       (cond
         (nil? tax-year) (undetermined :tax-year-missing)
+        (nil? (tax-year-number tax-year)) (undetermined :tax-year-invalid)
         (false? address-confirmed?) (undetermined :ambiguous-address)
         :else
         (let [place (or to (:place facts) (when country {:country country :subdivision (:subdivision facts)}) {:country :jp})

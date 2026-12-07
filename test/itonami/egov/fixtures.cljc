@@ -1,13 +1,13 @@
 (ns itonami.egov.fixtures
   "架空データ。実在の人・法人・自治体は使わない。"
-  (:require [clojure.edn :as edn]))
+  (:require #?(:clj [clojure.edn :as edn]
+               :cljs [cljs.reader :as edn])
+            #?(:cljs ["node:fs" :as fs])))
 
 (def packs
-  [(edn/read-string (slurp "seido/jp.edn"))
-   (edn/read-string (slurp "seido/us.edn"))
-   (edn/read-string (slurp "seido/se.edn"))
-   (edn/read-string (slurp "seido/de.edn"))
-   (edn/read-string (slurp "seido/at.edn"))])
+  (mapv (fn [path]
+          (edn/read-string #?(:clj (slurp path) :cljs (fs/readFileSync path "utf8"))))
+        ["seido/jp.edn" "seido/us.edn" "seido/se.edn" "seido/de.edn" "seido/at.edn"]))
 
 (def today "2026-11-23")
 
@@ -105,6 +105,9 @@
    :tax-year 2026
    :accounting-type :blue-new
    :apply-blue? true
+   :blue-application-year 2026
+   :business-opened-on "2025-12-01"
+   :inherited-business? false
    :to {:country :jp :subdivision :jp.fixture/city-b}
    :address-confirmed? true})
 
@@ -164,7 +167,9 @@
    :accounting-type :blue
    :consumption-tax {:taxable? true
                      :method :standard
-                     :select-simplified? true}
+                     :select-simplified? true
+                     :intended-period-start "2027-01-01"
+                     :election-basis :ordinary}
    :to {:country :jp :subdivision :jp.fixture/city-b}
    :address-confirmed? true})
 
