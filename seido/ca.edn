@@ -1,0 +1,173 @@
+;; 制度パック: CA（Murakumo qwen4-35b-a3b 未検証ドラフト / AWAI-4437）
+;; Candidate-only administrative procedure draft for Canada (federal CRA plus initial provinces Ontario, British Columbia, and Quebec) covering address updates, corporate registered-office changes, and tax filing, with all primary statutory citations unverified and provincial subdivisions flagged as unknowns.
+;; FAIL-CLOSED: :review/status :unreviewed / :retrieval/status :murakumo-draft-unverified / :pack/auto-submit-allowed false
+;; 一次法令テキストは未取得のため :sha256 は nil（捏造禁止）。候補提示のみで自動提出・代理判断は不可。
+{
+ :pack/id :ca/federal-and-initial-provinces
+ :pack/version "2026.12.14-1"
+ :pack/jurisdiction [:ca]
+ :pack/language :en
+ :pack/requires-subdivision true
+ :pack/auto-submit-allowed false
+ :pack/subdivisions
+ {
+  :ca.province/ca-on {:name "Ontario (ca-on)" :fixture false}
+  :ca.province/ca-bc {:name "British Columbia (ca-bc)" :fixture false}
+  :ca.province/ca-qc {:name "Quebec (ca-qc)" :fixture false}
+ }
+ :pack/checked-on "2026-12-14"
+ :pack/review-by "2027-03-14"
+ :review/status :unreviewed
+ :review/reviewer nil
+ :review/reviewed-on nil
+ :retrieval/status :murakumo-draft-unverified
+ :generation/engine :murakumo/qwen4-35b-a3b
+ :generation/generated-at "2026-12-14T15:42:53.259Z"
+ :generation/prompt-sha256 "7475094a2a7d335b14bcc605c542cbce05edd0daf98c569082969e8c30337ada"
+ :generation/response-sha256 "81a7721de1f80a77c1f50488700bf9672481ae932619134be3b3602808e9c8b5"
+ :pack/regulated-professions
+ {
+  :ca.profession/law-society-upl
+  {:title "Law Society of Ontario / Law Society of British Columbia / Barreau du Québec — Unauthorized Practice of Law"
+   :statute-citation "Law Society Act, RSO 1990, c L-8, s 25 (Ontario); Legal Professions Act, SBC 2004, c 13, s 1 (British Columbia); Barreau Act, CQLR c B-1, r 1.0 (Quebec) — all citations UNVERIFIED"
+   :monopoly-scope #{:legal-representation :court-appearance}
+   :policy "Candidate-only boundary statement: Only licensed lawyers and paralegals (where applicable) may provide legal representation, court appearances, or legal opinions. This procedure pack does NOT provide legal advice, act as a legal representative, or facilitate unauthorized practice of law."}
+  :ca.profession/cpa-tax-representation
+  {:title "CPA Canada / Ordre des comptables professionnels agréés du Canada — Tax Representation and Audit"
+   :statute-citation "CPA Act, RSO 1990, c C-36 (Ontario); CPA Act, SBC 2004, c 13 (British Columbia); Profession des comptables agréés Act, CQLR c C-36 (Quebec) — all citations UNVERIFIED"
+   :monopoly-scope #{:tax-representation :audit-attestation}
+   :policy "Candidate-only boundary statement: Only licensed CPAs may perform audit engagements, prepare or sign financial statements for public reporting, or represent clients before the CRA or provincial tax authorities in tax matters. This procedure pack does NOT provide tax advice, act as a tax representative, or file returns on behalf of any person or entity."}
+  :ca.profession/quebec-notary
+  {:title "Chambre des notaires du Québec — Notarial Monopoly"
+   :statute-citation "Notarial Code, CQLR c N-1, r 1.0 — citation UNVERIFIED"
+   :monopoly-scope #{:notarial-act :legal-representation}
+   :policy "Candidate-only boundary statement: Only notaries (notaires) licensed by the Chambre des notaires du Québec may perform notarial acts within Quebec. This procedure pack does NOT perform notarial acts, provide notarial advice, or act as a notary public."}
+ }
+ :pack/known-gaps
+ [
+  "All primary statutory citations are UNVERIFIED — no SHA-256 hash verification has been performed against official government sources."
+  "Provincial health card (OHIP) address update procedure for Ontario is noted as a subdivision unknown — ServiceOntario portal flow not fully verified."
+  "MSP (Medical Services Plan) address update for British Columbia is noted as a subdivision unknown — specific form and portal flow not verified."
+  "RAMQ (Régie de l'assurance maladie du Québec) health card address update is noted as a subdivision unknown — specific procedure not verified."
+  "SAAQ (Société de l'assurance automobile du Québec) driver's licence address update is noted as a subdivision unknown — specific procedure not verified."
+  "ICBC (Insurance Corporation of British Columbia) driver's licence address update is noted as a subdivision unknown — specific procedure not verified."
+  "Revenu Québec TP-1 (individual income tax return) filing procedure is NOT covered in this pack — flagged as a known gap."
+  "T2 corporate tax return filing procedure is NOT covered in this pack — flagged as a known gap."
+  "Provincial corporate registry (Ontario Ministry of Government and Consumer Services, BC Companies Registry, Registre des entreprises du Québec) specific form numbers and fees are UNVERIFIED."
+  "No automatic submission, no real person PII, no credentials or secrets are included in this draft."
+ ]
+ :pack/sources
+ {
+  :ca.law/cra-address-change
+  {:title "Canada Revenue Agency — Changing Your Address"
+   :issuer "Canada Revenue Agency (CRA)"
+   :url "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/online-tax-filing.html"
+   :citation "CRA My Account / MyCRA portal address update guidance"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :ca.law/cra-t1-filing
+  {:title "Canada Revenue Agency — File Your Income Tax and Benefit Return"
+   :issuer "Canada Revenue Agency (CRA)"
+   :url "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-need-help-filing-income-tax.html"
+   :citation "Income Tax Act, RSC 1985, c 1 (4th Supp), s 150 (filing obligation) — UNVERIFIED"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :ca.law/corporations-canada
+  {:title "Corporations Canada — Change of Registered Office or Head Office"
+   :issuer "Innovation, Science and Economic Development Canada (ISED) / Corporations Canada"
+   :url "https://ised-isde.canada.ca/cc/lgcy/fdrlCrpSrch.html"
+   :citation "Canada Business Corporations Act, RSC 1985, c C-2, s 118 (registered office) — UNVERIFIED"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :ca.law/ontario-serviceontario
+  {:title "ServiceOntario — Health Card and Driver's Licence Address Change"
+   :issuer "Ministry of Health and Long-Term Care / Ministry of Transportation (Ontario)"
+   :url "https://www.ontario.ca/page/change-address-ohip"
+   :citation "Health Insurance Plan Act, RSO 1990, c H-6 — UNVERIFIED"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :ca.law/bc-icbc-msp
+  {:title "ICBC — Driver's Licence Address Change / ServiceBC — MSP Address Change"
+   :issuer "Insurance Corporation of British Columbia / Ministry of Health (British Columbia)"
+   :url "https://www.icbc.com/driver-licensing/your-licence/change-address"
+   :citation "Motor Vehicle Act, RSBC 1996, c 318 — UNVERIFIED"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :ca.law/quebec-ramq-saaq
+  {:title "RAMQ — Health Insurance Card Address Change / SAAQ — Driver's Licence Address Change"
+   :issuer "Régie de l'assurance maladie du Québec / Société de l'assurance automobile du Québec"
+   :url "https://www.ramq.gouv.qc.ca/en/citizens/health-insurance-card/change-address"
+   :citation "Health Insurance Act, CQLR c A-37 — UNVERIFIED"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :ca.law/ontario-corporations
+  {:title "Ontario Ministry of Government and Consumer Services — Corporation Change of Registered Office"
+   :issuer "Ministry of Government and Consumer Services (Ontario)"
+   :url "https://www.ontario.ca/page/change-address-registered-office"
+   :citation "Business Corporations Act, RSO 1990, c B-9, s 118 — UNVERIFIED"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :ca.law/bc-companies-registry
+  {:title "BC Companies Registry — Change of Registered Office and Records"
+   :issuer "Ministry of Finance / Companies Registry (British Columbia)"
+   :url "https://www.bceconomy.gov.bc.ca/companies-registry"
+   :citation "Company Act, SBC 2002, c 10, s 150 — UNVERIFIED"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :ca.law/quebec-registre-entreprises
+  {:title "Registre des entreprises du Québec — Change of Domicile"
+   :issuer "Registre des entreprises du Québec (REIQ)"
+   :url "https://www.registreentreprises.gouv.qc.ca"
+   :citation "Loi sur les sociétés par actions, CQLR c S-31.1 — UNVERIFIED"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+ }
+ :pack/procedures
+ [
+  {:procedure/id :ca/person-address-update
+   :procedure/title "Person Address Update — CRA, Provincial Health Card, and Driver's Licence"
+   :subject :person
+   :applies-when #{:move-within-municipality :move-between-municipalities}
+   :deadline {:kind :within-days :days 30 :anchor :moved-on :note "Candidate-only: CRA recommends updating address promptly after a move. Provincial health card and driver's licence deadlines vary by province and are UNVERIFIED."}
+   :submit-to {:agency :ca/cra :name "Canada Revenue Agency (CRA)"}
+   :forms ["CRA My Account online address update" "Form T1200 (if paper filing required)"]
+   :unknowns [:ca/primary-statute-unverified :ca/ontario-ohip-address-update-procedure-unverified :ca/bc-msp-address-update-procedure-unverified :ca/bc-icbc-driver-licence-address-update-procedure-unverified :ca/quebec-ramq-health-card-address-update-procedure-unverified :ca/quebec-saaq-driver-licence-address-update-procedure-unverified]
+   :sources [:ca.law/cra-address-change :ca.law/ontario-serviceontario :ca.law/bc-icbc-msp :ca.law/quebec-ramq-saaq]}
+  {:procedure/id :ca/corporation-registered-office-change
+   :procedure/title "Corporation Registered Office / Head Office Change — Federal and Provincial"
+   :subject :corporation
+   :applies-when #{:head-office-move :corporate-change}
+   :deadline {:kind :within-days :days 15 :anchor :event-date :note "Candidate-only: CBCA s 118 requires notice of change of registered office. Provincial deadlines vary and are UNVERIFIED."}
+   :submit-to {:agency :ca/corporations-canada :name "Corporations Canada (federal) / Provincial Corporate Registry (Ontario, BC, Quebec)"}
+   :forms ["Form 1A (CBCA — Notice of Change of Registered Office or Head Office)" "Ontario Form 100A (Notice of Change of Registered Office)" "BC Form 100 (Notice of Change of Registered Office and Records)" "Quebec Form D-1000 (Notice of Change of Domicile)"]
+   :unknowns [:ca/primary-statute-unverified :ca/ontario-corporations-registry-form-fees-unverified :ca/bc-companies-registry-form-fees-unverified :ca/quebec-reiq-form-fees-unverified]
+   :sources [:ca.law/corporations-canada :ca.law/ontario-corporations :ca.law/bc-companies-registry :ca.law/quebec-registre-entreprises]}
+  {:procedure/id :ca/person-t1-income-tax-filing
+   :procedure/title "Individual Income Tax Return (T1) Filing"
+   :subject :person
+   :applies-when :tax-return
+   :deadline {:kind :statutory-deadline :anchor :tax-year :due-month-day "04-30" :note "Candidate-only: T1 return generally due by April 30 following the tax year. Extended deadlines and penalties are UNVERIFIED."}
+   :submit-to {:agency :ca/cra :name "Canada Revenue Agency (CRA)"}
+   :forms ["Form T1 (Individual Income Tax and Benefit Return)" "T1 General Schedule" "T1 Supplementary"]
+   :unknowns [:ca/primary-statute-unverified :ca/quebec-tp-1-individual-tax-return-not-covered :ca/ontario-provincial-tax-credits-unverified :ca/bc-provincial-tax-credits-unverified]
+   :sources [:ca.law/cra-t1-filing]}
+  {:procedure/id :ca/corporation-t2-tax-filing
+   :procedure/title "Corporate Income Tax Return (T2) Filing"
+   :subject :corporation
+   :applies-when :tax-return
+   :deadline {:kind :statutory-deadline :anchor :tax-year :due-month-day "03-31" :note "Candidate-only: T2 return generally due by the last day of the 6th month following the end of the tax year (e.g., March 31 for a December year-end). Provincial corporate tax filings (e.g., Ontario CORP, BC T200, Quebec TP-100) are NOT covered and are UNVERIFIED."}
+   :submit-to {:agency :ca/cra :name "Canada Revenue Agency (CRA)"}
+   :forms ["Form T2 (Corporate Income Tax Return)" "T2 Schedule 1 (General Part)" "T2 Schedule 3 (Part IV Tax)"]
+   :unknowns [:ca/primary-statute-unverified :ca/quebec-tp-100-corporate-tax-return-not-covered :ca/ontario-corp-provincial-tax-return-not-covered :ca/bc-t200-provincial-tax-return-not-covered]
+   :sources [:ca.law/cra-t1-filing]}
+ ]
+}

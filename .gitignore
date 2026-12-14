@@ -5,3 +5,4 @@ target/
 # OSDK (Kanji #655 dual-maintenance): pnpm install output and compiled IR
 node_modules/
 osdk/ontology.json
+osdk/domain-ontology.json

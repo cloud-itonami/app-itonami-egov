@@ -1,16 +1,231 @@
-;; 制度パック: 米国（骨組みのみ）
-;; 連邦と州・地方の制度が重なるため、州を指定しない限り候補を出さない（AWAI-155）。
-;; 州ごとの手続きはまだ収録していない。
-{:pack/id :us/skeleton
- :pack/version "2026.11.18-1"
+;; 制度パック: US（Murakumo qwen4-35b-a3b 未検証ドラフト / AWAI-4437）
+;; Candidate-only administrative procedure draft covering US federal and initial state (CA, NY, DE) address changes, corporate registered-agent/annual-report filings, and individual income tax filing, with all statutory citations unverified and no SHA-256 integrity checks performed.
+;; FAIL-CLOSED: :review/status :unreviewed / :retrieval/status :murakumo-draft-unverified / :pack/auto-submit-allowed false
+;; 一次法令テキストは未取得のため :sha256 は nil（捏造禁止）。候補提示のみで自動提出・代理判断は不可。
+{
+ :pack/id :us/federal-and-initial-states
+ :pack/version "2026.12.14-1"
  :pack/jurisdiction [:us]
  :pack/language :en
  :pack/requires-subdivision true
- :pack/subdivisions {}
- :pack/checked-on "2026-11-18"
- :pack/review-by "2027-02-18"
+ :pack/auto-submit-allowed false
+ :pack/subdivisions
+ {
+  :us.state/us-ca {:name "California (us-ca)" :fixture false}
+  :us.state/us-ny {:name "New York (us-ny)" :fixture false}
+  :us.state/us-de {:name "Delaware (us-de)" :fixture false}
+ }
+ :pack/checked-on "2026-12-14"
+ :pack/review-by "2027-03-14"
  :review/status :unreviewed
  :review/reviewer nil
  :review/reviewed-on nil
- :pack/sources {}
- :pack/procedures []}
+ :retrieval/status :murakumo-draft-unverified
+ :generation/engine :murakumo/qwen4-35b-a3b
+ :generation/generated-at "2026-12-14T15:42:53.259Z"
+ :generation/prompt-sha256 "8106659ee6ca02af6e6a85ebaf2793adb1a567943779b94347d4eb4e3e5f66bf"
+ :generation/response-sha256 "64e231ef4d77ce3df903d772c0fa8a15553140280f42a854a6d9a7975b73b0cf"
+ :pack/regulated-professions
+ {
+  :us.profession/unauthorized-practice-of-law
+  {:title "Unauthorized Practice of Law (UPL) — State Bar Monopoly"
+   :statute-citation "California Business and Professions Code §6125 et seq.; New York Judiciary Law §475; Delaware Chancery Court Rules — all candidate-only, unverified"
+   :monopoly-scope #{:legal-representation}
+   :policy "Only licensed attorneys admitted to the bar of the relevant state may provide legal representation, render legal advice, or appear in court. Non-attorney software or administrative tools must not simulate, substitute for, or facilitate unauthorized legal practice. This pack does not provide legal advice."}
+  :us.profession/irs-circular-230-tax-representation
+  {:title "IRS Circular 230 — Authorized Tax Practice Monopoly"
+   :statute-citation "31 U.S.C. §330; Treasury Circular 230 (10 CFR Part 10) — candidate-only, unverified"
+   :monopoly-scope #{:tax-representation}
+   :policy "Only CPAs, Enrolled Agents (EA), enrolled attorneys, and other practitioners authorized under Circular 230 may represent taxpayers before the IRS in examinations, audits, or proceedings. This pack does not provide tax advice, prepare returns, or act as a tax representative."}
+  :us.profession/state-cpa-monopoly
+  {:title "State CPA Practice Act — Certified Public Accountant Monopoly"
+   :statute-citation "California Business and Professions Code §5000 et seq.; New York Education Law Article 15; Delaware Title 24, Chapter 1 — all candidate-only, unverified"
+   :monopoly-scope #{:tax-representation :legal-representation}
+   :policy "Only state-licensed CPAs may perform attest engagements, prepare certain financial statements under state law, or represent clients before state tax authorities in some jurisdictions. This pack does not provide accounting or tax preparation services."}
+ }
+ :pack/known-gaps
+ [
+  "No SHA-256 hash verification has been performed on any cited statute, form, or official portal page."
+  "All statutory citations are candidate-only and marked unverified; primary statute retrieval has not been executed."
+  "State-level subdivision coverage is limited to CA, NY, and DE; all other US states are uncovered and require explicit enumeration."
+  "requiresSubdivision=true is enforced: if a state is omitted from the request, the pack must fail-closed and not generate procedures for that state."
+  "No verification of current form versions (e.g., IRS Form 1040 revision year) has been performed."
+  "Corporate filing deadlines vary by state of incorporation and entity type; no comprehensive state-by-state deadline matrix is included."
+  "DMV address update procedures differ significantly by state; only CA, NY, and DE are provisionally covered."
+  "No verification of whether any cited state statute has been amended, repealed, or superseded since draft creation."
+ ]
+ :pack/sources
+ {
+  :us.law/usps-form-3746
+  {:title "USPS Form 3746 — Change of Address"
+   :issuer "United States Postal Service"
+   :url "https://about.usps.com/forms/ps3746.pdf"
+   :citation "USPS Form 3746 (Change of Address)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :us.law/irs-form-8822
+  {:title "IRS Form 8822 — Change of Address"
+   :issuer "Internal Revenue Service"
+   :url "https://www.irs.gov/forms-pubs/about-form-8822"
+   :citation "IRS Form 8822 (Change of Address)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :us.law/irs-form-1040
+  {:title "IRS Form 1040 — Individual Income Tax Return"
+   :issuer "Internal Revenue Service"
+   :url "https://www.irs.gov/forms-pubs/about-form-1040"
+   :citation "IRS Form 1040 (Individual Income Tax Return)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :us.law/irs-circular-230
+  {:title "Treasury Circular 230 — Regulations on Practice Before the IRS"
+   :issuer "U.S. Department of the Treasury"
+   :url "https://www.irs.gov/tax-professionals/roundup-of-circular-230-updates"
+   :citation "31 U.S.C. §330; Treasury Circular 230"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :us.law/ca-dmv-address-change
+  {:title "California DMV — Address Change"
+   :issuer "California Department of Motor Vehicles"
+   :url "https://www.dmv.ca.gov/portal/dmv/detail/online/dl"
+   :citation "California Vehicle Code §4600 et seq. (candidate-only, unverified)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :us.law/ny-dmv-address-change
+  {:title "New York DMV — Address Change"
+   :issuer "New York State Department of Motor Vehicles"
+   :url "https://dmv.ny.gov/dmv-records/change-address"
+   :citation "New York Vehicle and Traffic Law §170 et seq. (candidate-only, unverified)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :us.law/de-dmv-address-change
+  {:title "Delaware DMV — Address Change"
+   :issuer "Delaware Department of Motor Vehicles"
+   :url "https://dmv.delaware.gov/services/driver-license/address-change.shtml"
+   :citation "21 Del. C. §2101 et seq. (candidate-only, unverified)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :us.law/ca-sos-registered-agent
+  {:title "California Secretary of State — Registered Agent / Principal Office Change"
+   :issuer "California Secretary of State"
+   :url "https://bizfileonline.sos.ca.gov/"
+   :citation "California Corporations Code §2000 et seq. (candidate-only, unverified)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :us.law/ny-dos-annual-report
+  {:title "New York Department of State — Biennial Statement / Annual Report"
+   :issuer "New York Department of State, Division of Corporations"
+   :url "https://www.dos.ny.gov/corps/"
+   :citation "New York Business Corporation Law §101 et seq. (candidate-only, unverified)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :us.law/de-dos-annual-report
+  {:title "Delaware Secretary of State — Annual Report / Franchise Tax"
+   :issuer "Delaware Secretary of State, Division of Corporations"
+   :url "https://icis.corp.delaware.gov/ecorp/"
+   :citation "21 Del. C. §101 et seq. (candidate-only, unverified)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :us.law/ca-bpc-6125
+  {:title "California Business and Professions Code §6125 — Unauthorized Practice of Law"
+   :issuer "California Legislature"
+   :url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=6125"
+   :citation "Cal. Bus. & Prof. Code §6125"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :us.law/ny-judiciary-law-475
+  {:title "New York Judiciary Law §475 — Unauthorized Practice of Law"
+   :issuer "New York State Legislature"
+   :url "https://www.nysenate.gov/legislation/laws/JUD/475"
+   :citation "N.Y. Jud. Law §475"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+ }
+ :pack/procedures
+ [
+  {:procedure/id :us/person-address-change-usps
+   :procedure/title "USPS Change of Address — Individual Address Change"
+   :subject :person
+   :applies-when #{:move-within-municipality :move-between-municipalities}
+   :deadline {:kind :within-days :days 10 :anchor :moved-on :note "USPS recommends filing at least 10 days before the move; forward mail as soon as possible."}
+   :submit-to {:agency :us/usps :name "United States Postal Service"}
+   :forms ["USPS Form 3746 (Change of Address)" "Online: https://about.usps.com/forms/ps3746.pdf"]
+   :unknowns [:us/primary-statute-unverified :us/fee-structure-unverified :us/online-vs-paper-processing-unverified]
+   :sources [:us.law/usps-form-3746]}
+  {:procedure/id :us/person-address-change-irs
+   :procedure/title "IRS Form 8822 — Change of Address with IRS"
+   :subject :person
+   :applies-when #{:move-within-municipality :move-between-municipalities}
+   :deadline {:kind :promptly :note "IRS recommends updating address as soon as possible after a move to ensure receipt of tax correspondence and refunds."}
+   :submit-to {:agency :us/irs :name "Internal Revenue Service"}
+   :forms ["IRS Form 8822 (Change of Address)"]
+   :unknowns [:us/primary-statute-unverified :us/online-vs-paper-processing-unverified]
+   :sources [:us.law/irs-form-8822]}
+  {:procedure/id :us/person-address-change-dmv-ca
+   :procedure/title "California DMV — Driver License Address Change"
+   :subject :person
+   :applies-when #{:move-within-municipality :move-between-municipalities}
+   :deadline {:kind :within-days :days 10 :anchor :moved-on :note "California Vehicle Code requires address change within 10 days of moving (candidate-only, unverified)."}
+   :submit-to {:agency :us/ca-dmv :name "California Department of Motor Vehicles"}
+   :forms ["DL 300 (Driver License Application or Change of Address)"]
+   :unknowns [:us/primary-statute-unverified :us/fee-structure-unverified :us/online-vs-in-person-unverified]
+   :sources [:us.law/ca-dmv-address-change]}
+  {:procedure/id :us/person-address-change-dmv-ny
+   :procedure/title "New York DMV — Driver License Address Change"
+   :subject :person
+   :applies-when #{:move-within-municipality :move-between-municipalities}
+   :deadline {:kind :within-days :days 10 :anchor :moved-on :note "New York Vehicle and Traffic Law requires address change within 10 days (candidate-only, unverified)."}
+   :submit-to {:agency :us/ny-dmv :name "New York State Department of Motor Vehicles"}
+   :forms ["MV-44 (Application for Driver License or Non-Driver License)"]
+   :unknowns [:us/primary-statute-unverified :us/fee-structure-unverified :us/online-vs-in-person-unverified]
+   :sources [:us.law/ny-dmv-address-change]}
+  {:procedure/id :us/person-address-change-dmv-de
+   :procedure/title "Delaware DMV — Driver License Address Change"
+   :subject :person
+   :applies-when #{:move-within-municipality :move-between-municipalities}
+   :deadline {:kind :within-days :days 30 :anchor :moved-on :note "Delaware law requires address change within 30 days (candidate-only, unverified)."}
+   :submit-to {:agency :us/de-dmv :name "Delaware Department of Motor Vehicles"}
+   :forms ["DL-001 (Driver License Application)"]
+   :unknowns [:us/primary-statute-unverified :us/fee-structure-unverified :us/online-vs-in-person-unverified]
+   :sources [:us.law/de-dmv-address-change]}
+  {:procedure/id :us/corporation-registered-agent-change
+   :procedure/title "Corporate Registered Agent / Principal Office Change"
+   :subject :corporation
+   :applies-when #{:head-office-move :corporate-change}
+   :deadline {:kind :promptly :note "Registered agent and principal office changes should be filed promptly after the change occurs; specific deadlines vary by state."}
+   :submit-to {:agency :us/state-sos :name "State Secretary of State (CA, NY, DE)"}
+   :forms ["California: Form S-342 (Statement of Information) or registered agent change filing" "New York: Form DOS-1000 (Statement of Change of Registered Agent)" "Delaware: Form D-101 (Change of Registered Agent/Office)"]
+   :unknowns [:us/primary-statute-unverified :us/fee-structure-unverified :us/state-specific-deadlines-unverified]
+   :sources [:us.law/ca-sos-registered-agent :us.law/ny-dos-annual-report :us.law/de-dos-annual-report]}
+  {:procedure/id :us/corporation-annual-report-franchise-tax
+   :procedure/title "Corporate Annual Report / Franchise Tax Filing"
+   :subject :corporation
+   :applies-when #{:head-office-move :corporate-change}
+   :deadline {:kind :statutory-deadline :anchor :event-date :due-month-day "04-15" :note "California: Statement of Information due by the last day of the month in which the anniversary month falls (candidate-only). Delaware: Annual Report due by August 15 (candidate-only). New York: Biennial Statement due every two years (candidate-only). All deadlines unverified."}
+   :submit-to {:agency :us/state-sos :name "State Secretary of State (CA, NY, DE)"}
+   :forms ["California: Form S-342 (Statement of Information)" "New York: Biennial Statement (online filing)" "Delaware: Annual Report (online filing)"]
+   :unknowns [:us/primary-statute-unverified :us/fee-structure-unverified :us/state-specific-deadlines-unverified :us/franchise-tax-calculation-unverified]
+   :sources [:us.law/ca-sos-registered-agent :us.law/ny-dos-annual-report :us.law/de-dos-annual-report]}
+  {:procedure/id :us/person-income-tax-filing
+   :procedure/title "Individual Income Tax Return — IRS Form 1040"
+   :subject :person
+   :applies-when :tax-return
+   :deadline {:kind :statutory-deadline :anchor :tax-year :due-month-day "04-15" :note "Federal individual income tax return due by April 15 of the following tax year (candidate-only, unverified for any extensions or special circumstances)."}
+   :submit-to {:agency :us/irs :name "Internal Revenue Service"}
+   :forms ["IRS Form 1040 (Individual Income Tax Return)" "IRS Form 1040-SR (for taxpayers age 65 or older)"]
+   :unknowns [:us/primary-statute-unverified :us/state-tax-filing-requirements-unverified :us/extension-availability-unverified :us/refund-processing-timelines-unverified]
+   :sources [:us.law/irs-form-1040]}
+ ]
+}

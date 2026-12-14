@@ -7,7 +7,16 @@
 (def packs
   (mapv (fn [path]
           (edn/read-string #?(:clj (slurp path) :cljs (fs/readFileSync path "utf8"))))
-        ["seido/jp.edn" "seido/us.edn" "seido/se.edn" "seido/de.edn" "seido/at.edn"]))
+        ["seido/jp.edn"
+         "seido/us.edn"
+         "seido/gb.edn"
+         "seido/ee.edn"
+         "seido/ca.edn"
+         "seido/cn.edn"
+         "seido/tw.edn"
+         "seido/se.edn"
+         "seido/de.edn"
+         "seido/at.edn"]))
 
 (def today "2026-11-23")
 

@@ -1,0 +1,192 @@
+;; 制度パック: CN（Murakumo qwen4-35b-a3b 未検証ドラフト / AWAI-4437）
+;; Candidate-only administrative procedure draft covering PRC hukou/residence-permit registration, corporate domicile change, and individual income tax annual settlement across national and Beijing/Shanghai subdivisions; all statutory citations are unverified and no SHA-256 integrity checks have been performed.
+;; FAIL-CLOSED: :review/status :unreviewed / :retrieval/status :murakumo-draft-unverified / :pack/auto-submit-allowed false
+;; 一次法令テキストは未取得のため :sha256 は nil（捏造禁止）。候補提示のみで自動提出・代理判断は不可。
+{
+ :pack/id :cn/national-and-municipalities
+ :pack/version "2026.12.14-1"
+ :pack/jurisdiction [:cn]
+ :pack/language :zh-Hans
+ :pack/requires-subdivision true
+ :pack/auto-submit-allowed false
+ :pack/scrutiny :charter-rider-2g
+ :pack/subdivisions
+ {
+  :cn.division/cn-bj {:name "Beijing Municipality (北京市 / cn-bj)" :fixture false}
+  :cn.division/cn-sh {:name "Shanghai Municipality (上海市 / cn-sh)" :fixture false}
+ }
+ :pack/checked-on "2026-12-14"
+ :pack/review-by "2027-03-14"
+ :review/status :unreviewed
+ :review/reviewer nil
+ :review/reviewed-on nil
+ :retrieval/status :murakumo-draft-unverified
+ :generation/engine :murakumo/qwen4-35b-a3b
+ :generation/generated-at "2026-12-14T15:42:53.259Z"
+ :generation/prompt-sha256 "999a7504e040db3638a06f49e036ada5fde15fc434139e83c977569ac0917642"
+ :generation/response-sha256 "249e691cb6262411dcafb2e93ead816f0591d1a3d18a0c57e98833b1ddf4c7b7"
+ :pack/regulated-professions
+ {
+  :cn.profession/prc-lawyer
+  {:title "执业律师 (Licensed PRC Lawyer)"
+   :statute-citation "中华人民共和国律师法 (PRC Lawyers Law), Art. 25 & Art. 28"
+   :monopoly-scope #{:legal-representation :court-advocacy :legal-opinion}
+   :policy "Only licensed lawyers registered with provincial judicial bureaus may act as legal representatives in litigation, provide formal legal opinions, or conduct court advocacy. This pack does not constitute legal advice and does not authorize any proxy filing or legal representation."}
+  :cn.profession/prc-cpa
+  {:title "注册会计师 (Certified Public Accountant, CPA)"
+   :statute-citation "中华人民共和国注册会计师法 (PRC CPA Law), Art. 19 & Art. 20"
+   :monopoly-scope #{:audit-opinion :internal-control-review}
+   :policy "Only CPA firms registered with the Ministry of Finance may issue audit reports or internal-control review opinions. This pack does not constitute audit advice and does not authorize any proxy filing or assurance engagement."}
+  :cn.profession/prc-tax-agent
+  {:title "涉税专业服务机构 / 税务师 (Tax Agent / Tax-Related Professional Service Organization)"
+   :statute-citation "国家税务总局关于税务师行业监管办法 (STA Regulatory Measures for Tax Agent Industry), 2017 Announcement No. 65"
+   :monopoly-scope #{:tax-representation :tax-appeal-agency}
+   :policy "Tax agents registered with STA may act as tax representatives in administrative tax matters. This pack does not constitute tax advice and does not authorize any proxy tax filing or tax appeal representation."}
+  :cn.profession/prc-notary
+  {:title "公证员 (Notary Public)"
+   :statute-citation "中华人民共和国公证法 (PRC Notary Law), Art. 18 & Art. 23"
+   :monopoly-scope #{:notarial-certification :document-authentication}
+   :policy "Only notaries registered with provincial justice bureaus may issue notarial certificates. This pack does not constitute notarial certification and does not authorize any document authentication."}
+ }
+ :pack/known-gaps
+ [
+  "No primary statutory text has been retrieved or SHA-256 verified for any cited law or regulation."
+  "Subdivision-level implementation rules for Beijing (cn-bj) and Shanghai (cn-sh) — including local PSB residence-permit regulations, local SAMR domicile-change procedures, and local STA tax-settlement portals — are not covered and remain unverified."
+  "Hukou transfer procedures between provinces (跨省迁移) involve multi-agency coordination not fully captured in this draft."
+  "The exact form numbers and current versions of residence-permit application forms and tax-settlement forms may have changed since last official publication."
+  "No verification of whether the cited STA announcements remain in force or have been superseded."
+  "Corporate domicile change in Shanghai may require additional district-level pre-approvals not reflected here."
+  "Individual income tax annual settlement portal (个人所得税年度汇算) procedures may differ between national and provincial tax bureaus."
+ ]
+ :pack/sources
+ {
+  :cn.law/hukou-regulations
+  {:title "中国国务院户口登记条例 (PRC State Council Regulations on Household Registration)"
+   :issuer "国务院 (State Council)"
+   :url "https://www.gov.cn/zhengce/content/2016-02/content_5042000.htm"
+   :citation "户口登记条例 (1958, amended 2016)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :cn.law/beijing-residence-permit
+  {:title "北京市居住登记卡 / 居住证办理规定 (Beijing Residence Permit Regulations)"
+   :issuer "北京市公安局 (Beijing Municipal Public Security Bureau)"
+   :url "https://gaj.beijing.gov.cn/"
+   :citation "北京市居住登记卡/居住证办理工作规范"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :cn.law/shanghai-residence-permit
+  {:title "上海市居住证办理规定 (Shanghai Residence Permit Regulations)"
+   :issuer "上海市公安局 (Shanghai Municipal Public Security Bureau)"
+   :url "https://gaj.sh.gov.cn/"
+   :citation "上海市居住证办理工作规范"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :cn.law/company-registration
+  {:title "中华人民共和国公司登记管理条例 (PRC Company Registration Administration Regulations)"
+   :issuer "国家市场监督管理总局 (State Administration for Market Regulation, SAMR)"
+   :url "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/"
+   :citation "公司登记管理条例 (2016 revision)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :cn.law/samr-credit-system
+  {:title "国家企业信用信息公示系统 (National Enterprise Credit Information Publicity System)"
+   :issuer "国家市场监督管理总局 (SAMR)"
+   :url "https://www.gsxt.gov.cn/"
+   :citation "企业信息公示暂行条例"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :cn.law/iit-annual-settlement
+  {:title "个人所得税综合所得汇算清缴办法 (Individual Income Tax Comprehensive Income Annual Settlement Measures)"
+   :issuer "国家税务总局 (State Taxation Administration, STA)"
+   :url "https://www.chinatax.gov.cn/chinatax/n810341/n810755/index.html"
+   :citation "STA Announcement on Annual Settlement of Comprehensive Income"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :cn.law/lawyers-law
+  {:title "中华人民共和国律师法 (PRC Lawyers Law)"
+   :issuer "全国人民代表大会常务委员会 (NPC Standing Committee)"
+   :url "http://www.npc.gov.cn/npc/c30834/201904/2e2e2e2e2e2e4e2e2e2e2e2e4e2e.html"
+   :citation "律师法 (2017 revision)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :cn.law/cpa-law
+  {:title "中华人民共和国注册会计师法 (PRC Certified Public Accountants Law)"
+   :issuer "全国人民代表大会常务委员会 (NPC Standing Committee)"
+   :url "http://www.npc.gov.cn/npc/c30834/201904/2e2e2e2e2e2e4e2e2e2e2e2e4e2e.html"
+   :citation "注册会计师法 (2014 revision)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :cn.law/tax-agent-regulation
+  {:title "国家税务总局关于税务师行业监管办法 (STA Tax Agent Industry Regulatory Measures)"
+   :issuer "国家税务总局 (State Taxation Administration)"
+   :url "https://www.chinatax.gov.cn/chinatax/n810341/n810755/index.html"
+   :citation "STA Announcement No. 65 (2017)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :cn.law/notary-law
+  {:title "中华人民共和国公证法 (PRC Notary Law)"
+   :issuer "全国人民代表大会常务委员会 (NPC Standing Committee)"
+   :url "http://www.npc.gov.cn/npc/c30834/201904/2e2e2e2e2e2e4e2e2e2e2e2e4e2e.html"
+   :citation "公证法 (2017 revision)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+ }
+ :pack/procedures
+ [
+  {:procedure/id :cn/hukou-move-within-municipality
+   :procedure/title "户口迁移 — 市内迁移 (Hukou Transfer — Within Same Municipality)"
+   :subject :person
+   :applies-when :move-within-municipality
+   :deadline {:kind :within-days :days 30 :anchor :moved-on :note "Hukou transfer within same city typically requires completion within 30 days of move; local PSB rules may vary."}
+   :submit-to {:agency :cn/psb :name "户籍所在地派出所 (Local Police Station / Household Registration Office)"}
+   :forms ["户口迁移申请表" "迁入地入户申请"]
+   :unknowns [:cn/primary-statute-unverified :cn/bj-local-rules-unverified :cn/sh-local-rules-unverified]
+   :sources [:cn.law/hukou-regulations :cn.law/beijing-residence-permit :cn.law/shanghai-residence-permit]}
+  {:procedure/id :cn/hukou-move-between-municipalities
+   :procedure/title "户口迁移 — 跨市/跨省迁移 (Hukou Transfer — Between Cities / Provinces)"
+   :subject :person
+   :applies-when :move-between-municipalities
+   :deadline {:kind :within-days :days 30 :anchor :moved-on :note "Cross-city/cross-province hukou transfer requires migration certificate from origin PSB and registration at destination PSB; typically within 30 days."}
+   :submit-to {:agency :cn/psb :name "迁入地公安机关户籍管理部门 (Destination PSB Household Registration Department)"}
+   :forms ["户口迁移证" "迁入地入户申请"]
+   :unknowns [:cn/primary-statute-unverified :cn/bj-local-rules-unverified :cn/sh-local-rules-unverified]
+   :sources [:cn.law/hukou-regulations :cn.law/beijing-residence-permit :cn.law/shanghai-residence-permit]}
+  {:procedure/id :cn/residence-permit-registration
+   :procedure/title "居住证办理 / 暂住登记 (Residence Permit / Temporary Accommodation Registration)"
+   :subject :person
+   :applies-when #{:move-within-municipality :move-between-municipalities}
+   :deadline {:kind :within-days :days 7 :anchor :moved-on :note "Temporary accommodation registration (暂住登记) typically required within 7 days of arrival; residence permit (居住证) application requires 6 months of continuous residence in most cities."}
+   :submit-to {:agency :cn/psb :name "居住地社区事务受理服务中心 / 公安派出所 (Community Affairs Service Center / Local PSB)"}
+   :forms ["北京市居住登记卡申请表" "上海市居住证申请表"]
+   :unknowns [:cn/primary-statute-unverified :cn/bj-local-rules-unverified :cn/sh-local-rules-unverified]
+   :sources [:cn.law/beijing-residence-permit :cn.law/shanghai-residence-permit]}
+  {:procedure/id :cn/corporate-domicile-change
+   :procedure/title "公司住所变更登记 (Corporate Domicile / Registered Address Change Registration)"
+   :subject :corporation
+   :applies-when #{:head-office-move :corporate-change}
+   :deadline {:kind :within-days :days 30 :anchor :event-date :note "Company Registration Administration Regulations require domicile change registration within 30 days of the change event."}
+   :submit-to {:agency :cn/samr :name "市场监督管理局 (Market Supervision Administration / SAMR local branch)"}
+   :forms ["公司登记（备案）申请书" "住所变更提交材料清单"]
+   :unknowns [:cn/primary-statute-unverified :cn/bj-local-rules-unverified :cn/sh-local-rules-unverified]
+   :sources [:cn.law/company-registration :cn.law/samr-credit-system]}
+  {:procedure/id :cn/iit-annual-settlement
+   :procedure/title "个人所得税综合所得汇算清缴 (Individual Income Tax Comprehensive Income Annual Settlement)"
+   :subject :person
+   :applies-when :tax-return
+   :deadline {:kind :statutory-deadline :anchor :tax-year :due-month-day "03-31" :note "Annual settlement for comprehensive income (wages, salaries, labor remuneration, royalties) is due by March 31 of the following tax year."}
+   :submit-to {:agency :cn/sta :name "国家税务总局 / 主管税务机关 (State Taxation Administration / Local Tax Bureau)"}
+   :forms ["个人所得税年度自行纳税申报表" "综合所得汇算清缴申报表"]
+   :unknowns [:cn/primary-statute-unverified :cn/bj-local-rules-unverified :cn/sh-local-rules-unverified]
+   :sources [:cn.law/iit-annual-settlement]}
+ ]
+}

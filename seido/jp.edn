@@ -19,6 +19,15 @@
  :review/status :unreviewed
  :review/reviewer nil
  :review/reviewed-on nil
+ :pack/auto-submit-allowed false
+ ;; AWAI-4437 / AWAI-4436: 法務省商業登記電子証明書・商業登記オンライン申請の詳細は Touki へ委譲（重複実装しない）
+ :pack/related-apps
+ {:moj-commercial-registry-ecert {:repo "cloud-itonami/app-itonami-touki"
+                                  :issue "AWAI-4436"
+                                  :scope "MOJ commercial registry electronic certificates & corporate registry filing"}}
+ :pack/known-gaps
+ ["実在市区町村ごとの窓口・独自様式は未収録（架空市A/Bのみ）"
+  "会社法第916条（管轄外本店移転）と法務省商業登記電子証明書は cloud-itonami/app-itonami-touki (AWAI-4436) を参照"]
 
  ;; 内閣府CSVの2026・2027年の祝日・休日。未収録年の休日補正は未確定。
  :pack/tax-holidays

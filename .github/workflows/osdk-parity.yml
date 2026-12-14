@@ -26,9 +26,17 @@ jobs:
         with:
           node-version: '24'
           cache: pnpm
+      - name: Check zero .sh/.mjs scripts
+        run: pnpm run check:no-sh-mjs
       - name: EDN <-> .osdk.mts lossless parity
         run: pnpm osdk:parity
-      - name: Install @osdk/maker
+      - name: Install OSDK & Vitest devDependencies
         run: pnpm install --frozen-lockfile
       - name: Compile ontology.mts with @osdk/maker
         run: pnpm osdk:compile
+      - name: Compile domain-ontology.mts with @osdk/maker
+        run: pnpm run osdk:domain:compile
+      - name: Generate typed OSDK SDK with @osdk/generator
+        run: pnpm run osdk:domain:generate
+      - name: Run OSDK Vitest suite
+        run: pnpm test

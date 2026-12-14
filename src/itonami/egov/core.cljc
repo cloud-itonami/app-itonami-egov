@@ -114,9 +114,10 @@
 (defn- source-refs [pack ids]
   (mapv (fn [id]
           (let [s (get-in pack [:pack/sources id])]
-            (assoc (select-keys s [:title :issuer :url :law-revision-id :in-force-from
-                                   :retrieved-on :sha256])
-                   :id id)))
+            (cond-> (assoc (select-keys s [:title :issuer :url :law-revision-id :in-force-from
+                                           :retrieved-on :sha256])
+                           :id id)
+              (:retrieval/status s) (assoc :retrieval/status (:retrieval/status s)))))
         ids))
 
 (defn- tax-year-number [value]
@@ -145,12 +146,13 @@
     (assoc result :due due :holiday-exception :tsusoku-10)
     {:kind :unknown :reason :tax-calendar-unavailable :nominal-due nominal}))
 
-(defn- deadline [pack {:keys [kind days anchor start-month-day due-month-day]} facts]
+(defn- deadline [pack {:keys [kind days anchor start-month-day due-month-day note]} facts]
   (let [calendar (:pack/tax-holidays pack)
         base (get facts anchor)]
     (case kind
       :within-days {:kind :within-days :days days :from base :due (add-days base days)}
       :before {:kind :before :due-before base}
+      :promptly (cond-> {:kind :promptly} note (assoc :note note))
       (:statutory-period :statutory-deadline)
       (if-let [year (tax-year-number base)]
         (statutory-tax-deadline calendar (year-date (inc year) due-month-day)
@@ -275,51 +277,53 @@
   計算ロジックや仕訳は扱わず（app-itonami-kaikei の責務）、手続きの候補・期限・提出先・出典・不明点を整える。"
   [pack facts]
   (let [{:keys [accounting-type apply-blue? consumption-tax]} facts
-        all-procs (:pack/procedures pack)
-        by-id (into {} (map (juxt :procedure/id identity)) all-procs)
-        blue-req? (or (= :blue accounting-type) (= :aoiro accounting-type))
-        white-req? (or (= :white accounting-type) (= :shiroiro accounting-type))
-        apply-blue-req? (or apply-blue? (= :blue-new accounting-type))
-        procs (cond-> []
-                ;; 新規青色申告承認申請
-                apply-blue-req?
-                (conj (by-id :jp/aoiro-shinkoku-shonin-shinsei))
+        all-procs (:pack/procedures pack)]
+    (if (not= [:jp] (:pack/jurisdiction pack))
+      (vec (filter #(and (= :person (:subject %)) (applies? (:applies-when %) :tax-return)) all-procs))
+      (let [by-id (into {} (map (juxt :procedure/id identity)) all-procs)
+            blue-req? (or (= :blue accounting-type) (= :aoiro accounting-type))
+            white-req? (or (= :white accounting-type) (= :shiroiro accounting-type))
+            apply-blue-req? (or apply-blue? (= :blue-new accounting-type))
+            procs (cond-> []
+                    ;; 新規青色申告承認申請
+                    apply-blue-req?
+                    (conj (by-id :jp/aoiro-shinkoku-shonin-shinsei))
 
-                ;; 所得税確定申告（青色申告）
-                (or blue-req? apply-blue-req?)
-                (conj (by-id :jp/shotoku-kakutei-shinkoku-aoiro))
+                    ;; 所得税確定申告（青色申告）
+                    (or blue-req? apply-blue-req?)
+                    (conj (by-id :jp/shotoku-kakutei-shinkoku-aoiro))
 
-                ;; 所得税確定申告（白色申告）
-                white-req?
-                (conj (by-id :jp/shotoku-kakutei-shinkoku-shiroiro))
+                    ;; 所得税確定申告（白色申告）
+                    white-req?
+                    (conj (by-id :jp/shotoku-kakutei-shinkoku-shiroiro))
 
-                ;; 区分未指定の場合は青色・白色の両方を候補とし、不明点に指定なしを追加
-                (and (not blue-req?) (not white-req?) (not apply-blue-req?))
-                (into [(update (by-id :jp/shotoku-kakutei-shinkoku-aoiro) :unknowns conj :jp/accounting-type-unspecified)
-                       (update (by-id :jp/shotoku-kakutei-shinkoku-shiroiro) :unknowns conj :jp/accounting-type-unspecified)])
+                    ;; 区分未指定の場合は青色・白色の両方を候補とし、不明点に指定なしを追加
+                    (and (not blue-req?) (not white-req?) (not apply-blue-req?))
+                    (into [(update (by-id :jp/shotoku-kakutei-shinkoku-aoiro) :unknowns conj :jp/accounting-type-unspecified)
+                           (update (by-id :jp/shotoku-kakutei-shinkoku-shiroiro) :unknowns conj :jp/accounting-type-unspecified)])
 
-                ;; 消費税確定申告
-                (:taxable? consumption-tax)
-                (conj
-                  (let [method (:method consumption-tax)
-                        proc (by-id :jp/shohi-kakutei-shinkoku)
-                        refined-proc (cond
-                                       (= :two-tenths-special method)
-                                       (update proc :unknowns conj :jp/two-tenths-special-eligibility-criteria-unconfirmed)
+                    ;; 消費税確定申告
+                    (:taxable? consumption-tax)
+                    (conj
+                      (let [method (:method consumption-tax)
+                            proc (by-id :jp/shohi-kakutei-shinkoku)
+                            refined-proc (cond
+                                           (= :two-tenths-special method)
+                                           (update proc :unknowns conj :jp/two-tenths-special-eligibility-criteria-unconfirmed)
 
-                                       (and (= :simplified method) (not (:selected-in-advance? consumption-tax)))
-                                       (update proc :unknowns conj :jp/simplified-tax-prior-notification-unconfirmed)
+                                           (and (= :simplified method) (not (:selected-in-advance? consumption-tax)))
+                                           (update proc :unknowns conj :jp/simplified-tax-prior-notification-unconfirmed)
 
-                                       (nil? method)
-                                       (update proc :unknowns conj :jp/consumption-tax-calculation-method-unspecified)
+                                           (nil? method)
+                                           (update proc :unknowns conj :jp/consumption-tax-calculation-method-unspecified)
 
-                                       :else proc)]
-                    refined-proc))
+                                           :else proc)]
+                        refined-proc))
 
-                ;; 簡易課税制度選択届出
-                (:select-simplified? consumption-tax)
-                (conj (by-id :jp/kani-kazei-sentaku-todoke)))]
-    (vec (remove nil? procs))))
+                    ;; 簡易課税制度選択届出
+                    (:select-simplified? consumption-tax)
+                    (conj (by-id :jp/kani-kazei-sentaku-todoke)))]
+        (vec (remove nil? procs))))))
 
 (defn shakai-plan
   "候補手続きを出す。facts の例（住所変更）:

@@ -10,7 +10,7 @@ export const SOURCE_METADATA = {
   "schemaKind": "record-map",
   "formCount": 1,
   "dualMaintenanceMode": "mts-canonical-edn-retained",
-  "generatedAt": "2026-12-07T17:34:20.531Z"
+  "generatedAt": "2026-12-14T15:42:53.259Z"
 } as const;
 
 export const OSDK_OBJECT_API_NAMES = [
@@ -392,8 +392,7 @@ export const OSDK_SEED_RECORDS = [
       "artifactId": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn",
       "title": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn#:capabilities[4]",
       "capability": ":submit_to_authority",
-      "decision": ":blocked",
-      "note": ""
+      "decision": ":blocked"
     }
   },
   {
@@ -403,8 +402,7 @@ export const OSDK_SEED_RECORDS = [
       "artifactId": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn",
       "title": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn#:capabilities[5]",
       "capability": ":issue_administrative_decision",
-      "decision": ":blocked",
-      "note": ""
+      "decision": ":blocked"
     }
   },
   {
@@ -414,8 +412,7 @@ export const OSDK_SEED_RECORDS = [
       "artifactId": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn",
       "title": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn#:capabilities[6]",
       "capability": ":determine_eligibility",
-      "decision": ":blocked",
-      "note": ""
+      "decision": ":blocked"
     }
   },
   {
@@ -425,8 +422,7 @@ export const OSDK_SEED_RECORDS = [
       "artifactId": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn",
       "title": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn#:capabilities[7]",
       "capability": ":external_messaging",
-      "decision": ":blocked",
-      "note": ""
+      "decision": ":blocked"
     }
   },
   {
@@ -436,8 +432,7 @@ export const OSDK_SEED_RECORDS = [
       "artifactId": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn",
       "title": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn#:capabilities[8]",
       "capability": ":publish",
-      "decision": ":blocked",
-      "note": ""
+      "decision": ":blocked"
     }
   },
   {
@@ -447,8 +442,7 @@ export const OSDK_SEED_RECORDS = [
       "artifactId": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn",
       "title": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn#:capabilities[9]",
       "capability": ":spend",
-      "decision": ":blocked",
-      "note": ""
+      "decision": ":blocked"
     }
   },
   {
@@ -458,8 +452,7 @@ export const OSDK_SEED_RECORDS = [
       "artifactId": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn",
       "title": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn#:capabilities[10]",
       "capability": ":transfer_funds",
-      "decision": ":blocked",
-      "note": ""
+      "decision": ":blocked"
     }
   },
   {
@@ -469,8 +462,7 @@ export const OSDK_SEED_RECORDS = [
       "artifactId": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn",
       "title": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn#:capabilities[11]",
       "capability": ":storage_upload",
-      "decision": ":blocked",
-      "note": ""
+      "decision": ":blocked"
     }
   },
   {
@@ -480,8 +472,7 @@ export const OSDK_SEED_RECORDS = [
       "artifactId": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn",
       "title": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn#:capabilities[12]",
       "capability": ":delete_data",
-      "decision": ":blocked",
-      "note": ""
+      "decision": ":blocked"
     }
   },
   {
@@ -491,8 +482,7 @@ export const OSDK_SEED_RECORDS = [
       "artifactId": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn",
       "title": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn#:capabilities[13]",
       "capability": ":manage_services",
-      "decision": ":blocked",
-      "note": ""
+      "decision": ":blocked"
     }
   },
   {
@@ -502,8 +492,7 @@ export const OSDK_SEED_RECORDS = [
       "artifactId": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn",
       "title": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn#:capabilities[14]",
       "capability": ":delegate_task",
-      "decision": ":blocked",
-      "note": ""
+      "decision": ":blocked"
     }
   },
   {
@@ -513,8 +502,7 @@ export const OSDK_SEED_RECORDS = [
       "artifactId": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn",
       "title": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn#:capabilities[15]",
       "capability": ":git_push",
-      "decision": ":blocked",
-      "note": ""
+      "decision": ":blocked"
     }
   },
   {
@@ -524,8 +512,7 @@ export const OSDK_SEED_RECORDS = [
       "artifactId": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn",
       "title": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn#:capabilities[16]",
       "capability": ":git_merge",
-      "decision": ":blocked",
-      "note": ""
+      "decision": ":blocked"
     }
   },
   {
@@ -535,8 +522,7 @@ export const OSDK_SEED_RECORDS = [
       "artifactId": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn",
       "title": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn#:capabilities[17]",
       "capability": ":use_signing_identity",
-      "decision": ":blocked",
-      "note": ""
+      "decision": ":blocked"
     }
   },
   {
@@ -546,8 +532,7 @@ export const OSDK_SEED_RECORDS = [
       "artifactId": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn",
       "title": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn#:capabilities[18]",
       "capability": ":export_private_keys",
-      "decision": ":blocked",
-      "note": ""
+      "decision": ":blocked"
     }
   },
   {
@@ -557,8 +542,7 @@ export const OSDK_SEED_RECORDS = [
       "artifactId": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn",
       "title": "cloud-itonami/app-itonami-egov::hermes/profiles/matsuri/itonami.edn#:capabilities[19]",
       "capability": ":enable_cron",
-      "decision": ":blocked",
-      "note": ""
+      "decision": ":blocked"
     }
   }
 ] as const;

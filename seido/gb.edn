@@ -1,0 +1,158 @@
+;; 制度パック: GB（Murakumo qwen4-35b-a3b 未検証ドラフト / AWAI-4437）
+;; Candidate-only administrative procedure pack draft for the United Kingdom (England & Wales, Scotland, Northern Ireland) covering individual move notifications, corporate registered office changes, and HMRC Self Assessment filing, with all statutory citations and SHA-256 verifications unconfirmed and no legal or tax advice provided.
+;; FAIL-CLOSED: :review/status :unreviewed / :retrieval/status :murakumo-draft-unverified / :pack/auto-submit-allowed false
+;; 一次法令テキストは未取得のため :sha256 は nil（捏造禁止）。候補提示のみで自動提出・代理判断は不可。
+{
+ :pack/id :gb/uk-administrative-procedures
+ :pack/version "2026.12.14-1"
+ :pack/jurisdiction [:gb]
+ :pack/language :en
+ :pack/requires-subdivision false
+ :pack/auto-submit-allowed false
+ :pack/subdivisions
+ {
+  :gb.nation/england-wales {:name "England and Wales" :fixture false}
+  :gb.nation/scotland {:name "Scotland" :fixture false}
+  :gb.nation/northern-ireland {:name "Northern Ireland" :fixture false}
+ }
+ :pack/checked-on "2026-12-14"
+ :pack/review-by "2027-03-14"
+ :review/status :unreviewed
+ :review/reviewer nil
+ :review/reviewed-on nil
+ :retrieval/status :murakumo-draft-unverified
+ :generation/engine :murakumo/qwen4-35b-a3b
+ :generation/generated-at "2026-12-14T15:42:53.259Z"
+ :generation/prompt-sha256 "3e428934a623d26d8c00f61f8d4ddb087380e16b998532e7f73f4e3fcf90b52b"
+ :generation/response-sha256 "0b49c3708cc041d8e7f9c1cd124f96e588302bc01c162266650a5ddef229fafb"
+ :pack/regulated-professions
+ {
+  :gb.profession/reserved-legal-activities
+  {:title "Reserved Legal Activities under the Legal Services Act 2007"
+   :statute-citation "Legal Services Act 2007, ss.12–14 (reserved legal activities: conduct of litigation, reserved instrument activities, probate activities, notarial services, administration of oaths)"
+   :monopoly-scope #{:legal-representation :probate-administration :notarial-services :administration-of-oaths}
+   :policy "Candidate-only boundary statement. Reserved legal activities under the Legal Services Act 2007 may only be performed by qualified persons registered with the SRA, Law Society, Master of the Rolls, or other relevant approving bodies. This pack does not provide legal advice, legal representation, or act as a proxy filer for any reserved activity."}
+  :gb.profession/tax-representation
+  {:title "Tax Agent / Tax Representation Boundary (HMRC)"
+   :statute-citation "Finance Act 2004, s.13 (conditions for tax agents); HMRC guidance on agent authorisation"
+   :monopoly-scope #{:tax-representation}
+   :policy "Candidate-only boundary statement. Acting as a tax agent or representing a taxpayer before HMRC requires appropriate authorisation and professional standing. This pack does not provide tax advice, act as a tax agent, or submit returns on behalf of any individual or entity."}
+ }
+ :pack/known-gaps
+ [
+  "No SHA-256 hash verification has been performed for any cited statute or official guidance document; all citations are unverified and may require reconfirmation against current legislation."
+  "Northern Ireland uses the Driver and Vehicle Licensing Agency (DVA) rather than DVLA for driving licence and vehicle registration matters; the DVA-specific procedures and form references are not covered in this draft."
+  "Scotland-specific variations for Council Tax and Electoral Register procedures (e.g., different local authority structures, Scottish Electoral Register rules under the Representation of the People (Scotland) Regulations 2001) are not detailed."
+  "Companies House filing requirements for Scottish and Northern Ireland incorporated entities (e.g., different confirmation statement rules or registered office requirements) are not fully differentiated from England & Wales."
+  "HMRC Self Assessment deadline variations for Scotland (e.g., earlier tax year start on 6 April vs 1 May in some contexts) and Northern Ireland (e.g., different tax credit treatment) are not exhaustively mapped."
+  "The exact current form numbers and online submission pathways for each procedure may have changed since the last verification; users must confirm with official government portals before use."
+ ]
+ :pack/sources
+ {
+  :gb.law/local-government-act-1972
+  {:title "Local Government Act 1972 (Council Tax and Electoral Register provisions)"
+   :issuer "Legislation.gov.uk (Parliament of the United Kingdom)"
+   :url "https://www.legislation.gov.uk/ukpga/1972/58"
+   :citation "Local Government Act 1972, ss.89–101 (Council Tax); Representation of the People Act 1983, ss.8–10 (Electoral Register)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :gb.law/dvla-v5c-address-change
+  {:title "DVLA Guidance: Changing Your Address on Your Driving Licence and V5C"
+   :issuer "Driver and Vehicle Licensing Agency (DVLA)"
+   :url "https://www.gov.uk/change-address-driving-licence"
+   :citation "DVLA online service; V5C (Form V62); driving licence address change"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :gb.law/companies-act-2006
+  {:title "Companies Act 2006 (Registered Office and Confirmation Statement)"
+   :issuer "Legislation.gov.uk (Parliament of the United Kingdom)"
+   :url "https://www.legislation.gov.uk/ukpga/2006/32"
+   :citation "Companies Act 2006, ss.16–17 (registered office); ss.989–992 (confirmation statement); Companies House Form AD01; Form CS01"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :gb.law/hmrc-self-assessment
+  {:title "HMRC Self Assessment Tax Return Guidance"
+   :issuer "HM Revenue & Customs (HMRC)"
+   :url "https://www.gov.uk/self-assessment-tax-returns"
+   :citation "Income Tax (Earnings and Pensions) Act 2003; Income Tax (Trading and Other Income) Act 2005; Self Assessment return filing requirements"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :gb.law/legal-services-act-2007
+  {:title "Legal Services Act 2007"
+   :issuer "Legislation.gov.uk (Parliament of the United Kingdom)"
+   :url "https://www.legislation.gov.uk/ukpga/2007/29"
+   :citation "Legal Services Act 2007, ss.12–14 (reserved legal activities)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :gb.law/electoral-register-update
+  {:title "Electoral Commission: How to Update Your Electoral Registration"
+   :issuer "Electoral Commission"
+   :url "https://www.electoralcommission.org.uk/i-am-a/voter/register-to-vote"
+   :citation "Representation of the People Act 1983; Electoral Registration and Administration Act 2013"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+ }
+ :pack/procedures
+ [
+  {:procedure/id :gb/council-tax-address-change
+   :procedure/title "Council Tax Change of Address Notification"
+   :subject :person
+   :applies-when #{:move-within-municipality :move-between-municipalities}
+   :deadline {:kind :within-days :days 14 :anchor :moved-on :note "Notify your new local council within 14 days of moving; the old council will be notified automatically in many areas."}
+   :submit-to {:agency :gb/local-council :name "Local Council (Billing Department)"}
+   :forms ["Council Tax change of address form (varies by council)" "Online council tax address change portal"]
+   :unknowns [:gb/primary-statute-unverified :gb/council-tax-form-variant-by-council-unverified]
+   :sources [:gb.law/local-government-act-1972]}
+  {:procedure/id :gb/electoral-register-address-update
+   :procedure/title "Electoral Register Address Update"
+   :subject :person
+   :applies-when #{:move-within-municipality :move-between-municipalities}
+   :deadline {:kind :within-days :days 10 :anchor :moved-on :note "Update your electoral registration with your new local council as soon as possible after moving; you remain registered at your old address until you notify the change."}
+   :submit-to {:agency :gb/local-council :name "Local Council Electoral Registration Office"}
+   :forms ["Electoral Register form of address change (online or paper)" "Canvass form (if prompted by council)"]
+   :unknowns [:gb/primary-statute-unverified :gb/scotland-electoral-register-variation-unverified :gb/northern-ireland-electoral-register-variation-unverified]
+   :sources [:gb.law/local-government-act-1972 :gb.law/electoral-register-update]}
+  {:procedure/id :gb/dvla-driving-licence-v5c-address-change
+   :procedure/title "DVLA Driving Licence and V5C Vehicle Registration Address Change"
+   :subject :person
+   :applies-when #{:move-within-municipality :move-between-municipalities}
+   :deadline {:kind :promptly :note "Update your driving licence address with DVLA as soon as you move; update V5C vehicle registration with DVLA within 5 working days of moving."}
+   :submit-to {:agency :gb/dvla :name "Driver and Vehicle Licensing Agency (DVLA)"}
+   :forms ["Online DVLA address change service" "V62 (V5C vehicle registration change of address form)" "D780 (driving licence address change form)"]
+   :unknowns [:gb/primary-statute-unverified :gb/northern-ireland-dva-not-dvla-unverified :gb/dvla-form-number-current-verification-unverified]
+   :sources [:gb.law/dvla-v5c-address-change]}
+  {:procedure/id :gb/companies-house-registered-office-change
+   :procedure/title "Companies House Registered Office Address Change (Form AD01)"
+   :subject :corporation
+   :applies-when #{:head-office-move :corporate-change}
+   :deadline {:kind :within-days :days 14 :anchor :event-date :note "File Form AD01 with Companies House within 14 days of changing the registered office address."}
+   :submit-to {:agency :gb/companies-house :name "Companies House"}
+   :forms ["Form AD01 (Change of Registered Office Address)"]
+   :unknowns [:gb/primary-statute-unverified :gb/scottish-registered-office-variation-unverified :gb/northern-ireland-registered-office-variation-unverified]
+   :sources [:gb.law/companies-act-2006]}
+  {:procedure/id :gb/companies-house-confirmation-statement
+   :procedure/title "Companies House Confirmation Statement (Form CS01)"
+   :subject :corporation
+   :applies-when #{:head-office-move :corporate-change}
+   :deadline {:kind :statutory-deadline :anchor :event-date :due-month-day "04-30" :note "Confirmation statement must be filed within 14 days of the confirmation statement date (anniversary of incorporation or last filing); due date varies by company."}
+   :submit-to {:agency :gb/companies-house :name "Companies House"}
+   :forms ["Form CS01 (Confirmation Statement)"]
+   :unknowns [:gb/primary-statute-unverified :gb/scottish-confirmation-statement-variation-unverified :gb/northern-ireland-confirmation-statement-variation-unverified]
+   :sources [:gb.law/companies-act-2006]}
+  {:procedure/id :gb/hmrc-self-assessment-tax-return
+   :procedure/title "HMRC Self Assessment Tax Return Filing"
+   :subject :person
+   :applies-when :tax-return
+   :deadline {:kind :statutory-deadline :anchor :tax-year :due-month-day "01-31" :note "Paper Self Assessment returns must be filed by 31 January following the end of the tax year; online filing deadline is 31 May."}
+   :submit-to {:agency :gb/hmrc :name "HM Revenue & Customs (HMRC)"}
+   :forms ["SA100 (Self Assessment main return)" "SA100-S (Self Assessment supplementary pages)" "Online Self Assessment portal"]
+   :unknowns [:gb/primary-statute-unverified :gb/scotland-tax-year-variation-unverified :gb/northern-ireland-tax-credit-variation-unverified :gb/hmrc-form-number-current-verification-unverified]
+   :sources [:gb.law/hmrc-self-assessment]}
+ ]
+}
