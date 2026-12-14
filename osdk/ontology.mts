@@ -1,5 +1,5 @@
 // Auto-generated Palantir OSDK (@osdk/maker) ontology for cloud-itonami/app-itonami-egov
-// Source: EDN-to-Palantir-OSDK (.mts) converter (Kanji Item #655)
+// Source: EDN-to-Palantir-OSDK (.mts) converter (Kanji Item #655 + AWAI-4437 7-jurisdiction sync)
 // Dual-maintenance mode: .mts is canonical; original .edn retained until repo cutover
 import {
   defineCreateObjectAction,
@@ -29,7 +29,7 @@ export const ednArtifactIndex = defineObject({
   },
 });
 
-// Source: docs/evidence/jp-address-change-fixture-run.edn (namespace: run)
+// Source: docs/evidence/jp-address-change-fixture-run.edn (root)
 export const objEvidenceJpAddressChangeFixtureRunRecord = defineObject({
   apiName: "EvidenceJpAddressChangeFixtureRunRecord",
   displayName: "EvidenceJpAddressChangeFixtureRun Record",
@@ -49,7 +49,7 @@ export const objEvidenceJpAddressChangeFixtureRunRecord = defineObject({
   },
 });
 
-// Source: hermes/profiles/kaisha/itonami.edn (namespace: org)
+// Source: hermes/profiles/kaisha/itonami.edn (root)
 export const objKaishaItonamiRecord = defineObject({
   apiName: "KaishaItonamiRecord",
   displayName: "KaishaItonami Record",
@@ -82,7 +82,7 @@ export const objKaishaItonamiRecord = defineObject({
   },
 });
 
-// Source: hermes/profiles/kaisha/itonami.edn (namespace: :capabilities)
+// Source: hermes/profiles/kaisha/itonami.edn (:capabilities)
 export const objKaishaItonamiCapabilitiesItem = defineObject({
   apiName: "KaishaItonamiCapabilitiesItem",
   displayName: "KaishaItonami :capabilities Item",
@@ -99,7 +99,7 @@ export const objKaishaItonamiCapabilitiesItem = defineObject({
   },
 });
 
-// Source: hermes/profiles/kaisha/yakuwari.edn (namespace: yakuwari)
+// Source: hermes/profiles/kaisha/yakuwari.edn (root)
 export const objKaishaYakuwariRecord = defineObject({
   apiName: "KaishaYakuwariRecord",
   displayName: "KaishaYakuwari Record",
@@ -115,7 +115,7 @@ export const objKaishaYakuwariRecord = defineObject({
   },
 });
 
-// Source: hermes/profiles/kaisha/yakuwari.edn (namespace: :yakuwari/capabilities)
+// Source: hermes/profiles/kaisha/yakuwari.edn (:yakuwari/capabilities)
 export const objKaishaYakuwariYakuwariCapabilitiesItem = defineObject({
   apiName: "KaishaYakuwariYakuwariCapabilitiesItem",
   displayName: "KaishaYakuwari :yakuwari/capabilities Item",
@@ -132,7 +132,7 @@ export const objKaishaYakuwariYakuwariCapabilitiesItem = defineObject({
   },
 });
 
-// Source: hermes/profiles/kaisha/yakuwari.edn (namespace: :yakuwari/runners)
+// Source: hermes/profiles/kaisha/yakuwari.edn (:yakuwari/runners)
 export const objKaishaYakuwariYakuwariRunnersItem = defineObject({
   apiName: "KaishaYakuwariYakuwariRunnersItem",
   displayName: "KaishaYakuwari :yakuwari/runners Item",
@@ -148,7 +148,7 @@ export const objKaishaYakuwariYakuwariRunnersItem = defineObject({
   },
 });
 
-// Source: hermes/profiles/matsuri/itonami.edn (namespace: org)
+// Source: hermes/profiles/matsuri/itonami.edn (root)
 export const objMatsuriItonamiRecord = defineObject({
   apiName: "MatsuriItonamiRecord",
   displayName: "MatsuriItonami Record",
@@ -181,7 +181,7 @@ export const objMatsuriItonamiRecord = defineObject({
   },
 });
 
-// Source: hermes/profiles/matsuri/itonami.edn (namespace: :capabilities)
+// Source: hermes/profiles/matsuri/itonami.edn (:capabilities)
 export const objMatsuriItonamiCapabilitiesItem = defineObject({
   apiName: "MatsuriItonamiCapabilitiesItem",
   displayName: "MatsuriItonami :capabilities Item",
@@ -198,7 +198,7 @@ export const objMatsuriItonamiCapabilitiesItem = defineObject({
   },
 });
 
-// Source: hermes/profiles/matsuri/yakuwari.edn (namespace: yakuwari)
+// Source: hermes/profiles/matsuri/yakuwari.edn (root)
 export const objMatsuriYakuwariRecord = defineObject({
   apiName: "MatsuriYakuwariRecord",
   displayName: "MatsuriYakuwari Record",
@@ -214,7 +214,7 @@ export const objMatsuriYakuwariRecord = defineObject({
   },
 });
 
-// Source: hermes/profiles/matsuri/yakuwari.edn (namespace: :yakuwari/capabilities)
+// Source: hermes/profiles/matsuri/yakuwari.edn (:yakuwari/capabilities)
 export const objMatsuriYakuwariYakuwariCapabilitiesItem = defineObject({
   apiName: "MatsuriYakuwariYakuwariCapabilitiesItem",
   displayName: "MatsuriYakuwari :yakuwari/capabilities Item",
@@ -231,7 +231,7 @@ export const objMatsuriYakuwariYakuwariCapabilitiesItem = defineObject({
   },
 });
 
-// Source: hermes/profiles/matsuri/yakuwari.edn (namespace: :yakuwari/runners)
+// Source: hermes/profiles/matsuri/yakuwari.edn (:yakuwari/runners)
 export const objMatsuriYakuwariYakuwariRunnersItem = defineObject({
   apiName: "MatsuriYakuwariYakuwariRunnersItem",
   displayName: "MatsuriYakuwari :yakuwari/runners Item",
@@ -247,7 +247,7 @@ export const objMatsuriYakuwariYakuwariRunnersItem = defineObject({
   },
 });
 
-// Source: hermes/profiles/shakai/itonami.edn (namespace: org)
+// Source: hermes/profiles/shakai/itonami.edn (root)
 export const objShakaiItonamiRecord = defineObject({
   apiName: "ShakaiItonamiRecord",
   displayName: "ShakaiItonami Record",
@@ -280,7 +280,7 @@ export const objShakaiItonamiRecord = defineObject({
   },
 });
 
-// Source: hermes/profiles/shakai/itonami.edn (namespace: :capabilities)
+// Source: hermes/profiles/shakai/itonami.edn (:capabilities)
 export const objShakaiItonamiCapabilitiesItem = defineObject({
   apiName: "ShakaiItonamiCapabilitiesItem",
   displayName: "ShakaiItonami :capabilities Item",
@@ -297,7 +297,7 @@ export const objShakaiItonamiCapabilitiesItem = defineObject({
   },
 });
 
-// Source: hermes/profiles/shakai/yakuwari.edn (namespace: yakuwari)
+// Source: hermes/profiles/shakai/yakuwari.edn (root)
 export const objShakaiYakuwariRecord = defineObject({
   apiName: "ShakaiYakuwariRecord",
   displayName: "ShakaiYakuwari Record",
@@ -313,7 +313,7 @@ export const objShakaiYakuwariRecord = defineObject({
   },
 });
 
-// Source: hermes/profiles/shakai/yakuwari.edn (namespace: :yakuwari/capabilities)
+// Source: hermes/profiles/shakai/yakuwari.edn (:yakuwari/capabilities)
 export const objShakaiYakuwariYakuwariCapabilitiesItem = defineObject({
   apiName: "ShakaiYakuwariYakuwariCapabilitiesItem",
   displayName: "ShakaiYakuwari :yakuwari/capabilities Item",
@@ -330,7 +330,7 @@ export const objShakaiYakuwariYakuwariCapabilitiesItem = defineObject({
   },
 });
 
-// Source: hermes/profiles/shakai/yakuwari.edn (namespace: :yakuwari/runners)
+// Source: hermes/profiles/shakai/yakuwari.edn (:yakuwari/runners)
 export const objShakaiYakuwariYakuwariRunnersItem = defineObject({
   apiName: "ShakaiYakuwariYakuwariRunnersItem",
   displayName: "ShakaiYakuwari :yakuwari/runners Item",
@@ -346,7 +346,7 @@ export const objShakaiYakuwariYakuwariRunnersItem = defineObject({
   },
 });
 
-// Source: seido/at.edn (namespace: pack)
+// Source: seido/at.edn (root)
 export const objSeidoAtRecord = defineObject({
   apiName: "SeidoAtRecord",
   displayName: "SeidoAt Record",
@@ -373,7 +373,7 @@ export const objSeidoAtRecord = defineObject({
   },
 });
 
-// Source: seido/at.edn (namespace: :pack/procedures)
+// Source: seido/at.edn (:pack/procedures)
 export const objSeidoAtPackProceduresItem = defineObject({
   apiName: "SeidoAtPackProceduresItem",
   displayName: "SeidoAt :pack/procedures Item",
@@ -395,7 +395,124 @@ export const objSeidoAtPackProceduresItem = defineObject({
   },
 });
 
-// Source: seido/de.edn (namespace: pack)
+// Source: seido/ca.edn (root)
+export const objSeidoCaRecord = defineObject({
+  apiName: "SeidoCaRecord",
+  displayName: "SeidoCa Record",
+  pluralDisplayName: "SeidoCa Records",
+  primaryKeyPropertyApiName: "recordId",
+  titlePropertyApiName: "title",
+  properties: {
+    recordId: string, // :osdk/record-id
+    artifactId: string, // :osdk/artifact-id
+    title: string, // :osdk/title
+    packId: string, // :pack/id
+    packVersion: string, // :pack/version
+    packJurisdiction: string, // :pack/jurisdiction
+    packLanguage: string, // :pack/language
+    packRequiresSubdivision: boolean, // :pack/requires-subdivision
+    packAutoSubmitAllowed: boolean, // :pack/auto-submit-allowed
+    packSubdivisions: string, // :pack/subdivisions
+    packCheckedOn: string, // :pack/checked-on
+    packReviewBy: string, // :pack/review-by
+    reviewStatus: string, // :review/status
+    reviewReviewer: string, // :review/reviewer
+    reviewReviewedOn: string, // :review/reviewed-on
+    retrievalStatus: string, // :retrieval/status
+    generationEngine: string, // :generation/engine
+    generationGeneratedAt: string, // :generation/generated-at
+    generationPromptSha256: string, // :generation/prompt-sha256
+    generationResponseSha256: string, // :generation/response-sha256
+    packRegulatedProfessions: string, // :pack/regulated-professions
+    packKnownGaps: string, // :pack/known-gaps
+    packSources: string, // :pack/sources
+    packProcedures: string, // :pack/procedures
+  },
+});
+
+// Source: seido/ca.edn (:pack/procedures)
+export const objSeidoCaPackProceduresItem = defineObject({
+  apiName: "SeidoCaPackProceduresItem",
+  displayName: "SeidoCa :pack/procedures Item",
+  pluralDisplayName: "SeidoCa :pack/procedures Items",
+  primaryKeyPropertyApiName: "recordId",
+  titlePropertyApiName: "title",
+  properties: {
+    recordId: string, // :osdk/record-id
+    artifactId: string, // :osdk/artifact-id
+    title: string, // :osdk/title
+    procedureId: string, // :procedure/id
+    procedureTitle: string, // :procedure/title
+    subject: string, // :subject
+    appliesWhen: string, // :applies-when
+    deadline: string, // :deadline
+    submitTo: string, // :submit-to
+    forms: string, // :forms
+    unknowns: string, // :unknowns
+    sources: string, // :sources
+  },
+});
+
+// Source: seido/cn.edn (root)
+export const objSeidoCnRecord = defineObject({
+  apiName: "SeidoCnRecord",
+  displayName: "SeidoCn Record",
+  pluralDisplayName: "SeidoCn Records",
+  primaryKeyPropertyApiName: "recordId",
+  titlePropertyApiName: "title",
+  properties: {
+    recordId: string, // :osdk/record-id
+    artifactId: string, // :osdk/artifact-id
+    title: string, // :osdk/title
+    packId: string, // :pack/id
+    packVersion: string, // :pack/version
+    packJurisdiction: string, // :pack/jurisdiction
+    packLanguage: string, // :pack/language
+    packRequiresSubdivision: boolean, // :pack/requires-subdivision
+    packAutoSubmitAllowed: boolean, // :pack/auto-submit-allowed
+    packScrutiny: string, // :pack/scrutiny
+    packSubdivisions: string, // :pack/subdivisions
+    packCheckedOn: string, // :pack/checked-on
+    packReviewBy: string, // :pack/review-by
+    reviewStatus: string, // :review/status
+    reviewReviewer: string, // :review/reviewer
+    reviewReviewedOn: string, // :review/reviewed-on
+    retrievalStatus: string, // :retrieval/status
+    generationEngine: string, // :generation/engine
+    generationGeneratedAt: string, // :generation/generated-at
+    generationPromptSha256: string, // :generation/prompt-sha256
+    generationResponseSha256: string, // :generation/response-sha256
+    packRegulatedProfessions: string, // :pack/regulated-professions
+    packKnownGaps: string, // :pack/known-gaps
+    packSources: string, // :pack/sources
+    packProcedures: string, // :pack/procedures
+  },
+});
+
+// Source: seido/cn.edn (:pack/procedures)
+export const objSeidoCnPackProceduresItem = defineObject({
+  apiName: "SeidoCnPackProceduresItem",
+  displayName: "SeidoCn :pack/procedures Item",
+  pluralDisplayName: "SeidoCn :pack/procedures Items",
+  primaryKeyPropertyApiName: "recordId",
+  titlePropertyApiName: "title",
+  properties: {
+    recordId: string, // :osdk/record-id
+    artifactId: string, // :osdk/artifact-id
+    title: string, // :osdk/title
+    procedureId: string, // :procedure/id
+    procedureTitle: string, // :procedure/title
+    subject: string, // :subject
+    appliesWhen: string, // :applies-when
+    deadline: string, // :deadline
+    submitTo: string, // :submit-to
+    forms: string, // :forms
+    unknowns: string, // :unknowns
+    sources: string, // :sources
+  },
+});
+
+// Source: seido/de.edn (root)
 export const objSeidoDeRecord = defineObject({
   apiName: "SeidoDeRecord",
   displayName: "SeidoDe Record",
@@ -422,7 +539,7 @@ export const objSeidoDeRecord = defineObject({
   },
 });
 
-// Source: seido/de.edn (namespace: :pack/procedures)
+// Source: seido/de.edn (:pack/procedures)
 export const objSeidoDePackProceduresItem = defineObject({
   apiName: "SeidoDePackProceduresItem",
   displayName: "SeidoDe :pack/procedures Item",
@@ -444,7 +561,123 @@ export const objSeidoDePackProceduresItem = defineObject({
   },
 });
 
-// Source: seido/jp.edn (namespace: pack)
+// Source: seido/ee.edn (root)
+export const objSeidoEeRecord = defineObject({
+  apiName: "SeidoEeRecord",
+  displayName: "SeidoEe Record",
+  pluralDisplayName: "SeidoEe Records",
+  primaryKeyPropertyApiName: "recordId",
+  titlePropertyApiName: "title",
+  properties: {
+    recordId: string, // :osdk/record-id
+    artifactId: string, // :osdk/artifact-id
+    title: string, // :osdk/title
+    packId: string, // :pack/id
+    packVersion: string, // :pack/version
+    packJurisdiction: string, // :pack/jurisdiction
+    packLanguage: string, // :pack/language
+    packRequiresSubdivision: boolean, // :pack/requires-subdivision
+    packAutoSubmitAllowed: boolean, // :pack/auto-submit-allowed
+    packSubdivisions: string, // :pack/subdivisions
+    packCheckedOn: string, // :pack/checked-on
+    packReviewBy: string, // :pack/review-by
+    reviewStatus: string, // :review/status
+    reviewReviewer: string, // :review/reviewer
+    reviewReviewedOn: string, // :review/reviewed-on
+    retrievalStatus: string, // :retrieval/status
+    generationEngine: string, // :generation/engine
+    generationGeneratedAt: string, // :generation/generated-at
+    generationPromptSha256: string, // :generation/prompt-sha256
+    generationResponseSha256: string, // :generation/response-sha256
+    packRegulatedProfessions: string, // :pack/regulated-professions
+    packKnownGaps: string, // :pack/known-gaps
+    packSources: string, // :pack/sources
+    packProcedures: string, // :pack/procedures
+  },
+});
+
+// Source: seido/ee.edn (:pack/procedures)
+export const objSeidoEePackProceduresItem = defineObject({
+  apiName: "SeidoEePackProceduresItem",
+  displayName: "SeidoEe :pack/procedures Item",
+  pluralDisplayName: "SeidoEe :pack/procedures Items",
+  primaryKeyPropertyApiName: "recordId",
+  titlePropertyApiName: "title",
+  properties: {
+    recordId: string, // :osdk/record-id
+    artifactId: string, // :osdk/artifact-id
+    title: string, // :osdk/title
+    procedureId: string, // :procedure/id
+    procedureTitle: string, // :procedure/title
+    subject: string, // :subject
+    appliesWhen: string, // :applies-when
+    deadline: string, // :deadline
+    submitTo: string, // :submit-to
+    forms: string, // :forms
+    unknowns: string, // :unknowns
+    sources: string, // :sources
+  },
+});
+
+// Source: seido/gb.edn (root)
+export const objSeidoGbRecord = defineObject({
+  apiName: "SeidoGbRecord",
+  displayName: "SeidoGb Record",
+  pluralDisplayName: "SeidoGb Records",
+  primaryKeyPropertyApiName: "recordId",
+  titlePropertyApiName: "title",
+  properties: {
+    recordId: string, // :osdk/record-id
+    artifactId: string, // :osdk/artifact-id
+    title: string, // :osdk/title
+    packId: string, // :pack/id
+    packVersion: string, // :pack/version
+    packJurisdiction: string, // :pack/jurisdiction
+    packLanguage: string, // :pack/language
+    packRequiresSubdivision: boolean, // :pack/requires-subdivision
+    packAutoSubmitAllowed: boolean, // :pack/auto-submit-allowed
+    packSubdivisions: string, // :pack/subdivisions
+    packCheckedOn: string, // :pack/checked-on
+    packReviewBy: string, // :pack/review-by
+    reviewStatus: string, // :review/status
+    reviewReviewer: string, // :review/reviewer
+    reviewReviewedOn: string, // :review/reviewed-on
+    retrievalStatus: string, // :retrieval/status
+    generationEngine: string, // :generation/engine
+    generationGeneratedAt: string, // :generation/generated-at
+    generationPromptSha256: string, // :generation/prompt-sha256
+    generationResponseSha256: string, // :generation/response-sha256
+    packRegulatedProfessions: string, // :pack/regulated-professions
+    packKnownGaps: string, // :pack/known-gaps
+    packSources: string, // :pack/sources
+    packProcedures: string, // :pack/procedures
+  },
+});
+
+// Source: seido/gb.edn (:pack/procedures)
+export const objSeidoGbPackProceduresItem = defineObject({
+  apiName: "SeidoGbPackProceduresItem",
+  displayName: "SeidoGb :pack/procedures Item",
+  pluralDisplayName: "SeidoGb :pack/procedures Items",
+  primaryKeyPropertyApiName: "recordId",
+  titlePropertyApiName: "title",
+  properties: {
+    recordId: string, // :osdk/record-id
+    artifactId: string, // :osdk/artifact-id
+    title: string, // :osdk/title
+    procedureId: string, // :procedure/id
+    procedureTitle: string, // :procedure/title
+    subject: string, // :subject
+    appliesWhen: string, // :applies-when
+    deadline: string, // :deadline
+    submitTo: string, // :submit-to
+    forms: string, // :forms
+    unknowns: string, // :unknowns
+    sources: string, // :sources
+  },
+});
+
+// Source: seido/jp.edn (root)
 export const objSeidoJpRecord = defineObject({
   apiName: "SeidoJpRecord",
   displayName: "SeidoJp Record",
@@ -466,6 +699,9 @@ export const objSeidoJpRecord = defineObject({
     reviewStatus: string, // :review/status
     reviewReviewer: string, // :review/reviewer
     reviewReviewedOn: string, // :review/reviewed-on
+    packAutoSubmitAllowed: boolean, // :pack/auto-submit-allowed
+    packRelatedApps: string, // :pack/related-apps
+    packKnownGaps: string, // :pack/known-gaps
     packTaxHolidays: string, // :pack/tax-holidays
     packRegulatedProfessions: string, // :pack/regulated-professions
     packElectronicPreservationRequirements: string, // :pack/electronic-preservation-requirements
@@ -474,7 +710,7 @@ export const objSeidoJpRecord = defineObject({
   },
 });
 
-// Source: seido/jp.edn (namespace: :pack/procedures)
+// Source: seido/jp.edn (:pack/procedures)
 export const objSeidoJpPackProceduresItem = defineObject({
   apiName: "SeidoJpPackProceduresItem",
   displayName: "SeidoJp :pack/procedures Item",
@@ -500,7 +736,7 @@ export const objSeidoJpPackProceduresItem = defineObject({
   },
 });
 
-// Source: seido/se.edn (namespace: pack)
+// Source: seido/se.edn (root)
 export const objSeidoSeRecord = defineObject({
   apiName: "SeidoSeRecord",
   displayName: "SeidoSe Record",
@@ -527,7 +763,7 @@ export const objSeidoSeRecord = defineObject({
   },
 });
 
-// Source: seido/se.edn (namespace: :pack/procedures)
+// Source: seido/se.edn (:pack/procedures)
 export const objSeidoSePackProceduresItem = defineObject({
   apiName: "SeidoSePackProceduresItem",
   displayName: "SeidoSe :pack/procedures Item",
@@ -549,7 +785,65 @@ export const objSeidoSePackProceduresItem = defineObject({
   },
 });
 
-// Source: seido/us.edn (namespace: pack)
+// Source: seido/tw.edn (root)
+export const objSeidoTwRecord = defineObject({
+  apiName: "SeidoTwRecord",
+  displayName: "SeidoTw Record",
+  pluralDisplayName: "SeidoTw Records",
+  primaryKeyPropertyApiName: "recordId",
+  titlePropertyApiName: "title",
+  properties: {
+    recordId: string, // :osdk/record-id
+    artifactId: string, // :osdk/artifact-id
+    title: string, // :osdk/title
+    packId: string, // :pack/id
+    packVersion: string, // :pack/version
+    packJurisdiction: string, // :pack/jurisdiction
+    packLanguage: string, // :pack/language
+    packRequiresSubdivision: boolean, // :pack/requires-subdivision
+    packAutoSubmitAllowed: boolean, // :pack/auto-submit-allowed
+    packSubdivisions: string, // :pack/subdivisions
+    packCheckedOn: string, // :pack/checked-on
+    packReviewBy: string, // :pack/review-by
+    reviewStatus: string, // :review/status
+    reviewReviewer: string, // :review/reviewer
+    reviewReviewedOn: string, // :review/reviewed-on
+    retrievalStatus: string, // :retrieval/status
+    generationEngine: string, // :generation/engine
+    generationGeneratedAt: string, // :generation/generated-at
+    generationPromptSha256: string, // :generation/prompt-sha256
+    generationResponseSha256: string, // :generation/response-sha256
+    packRegulatedProfessions: string, // :pack/regulated-professions
+    packKnownGaps: string, // :pack/known-gaps
+    packSources: string, // :pack/sources
+    packProcedures: string, // :pack/procedures
+  },
+});
+
+// Source: seido/tw.edn (:pack/procedures)
+export const objSeidoTwPackProceduresItem = defineObject({
+  apiName: "SeidoTwPackProceduresItem",
+  displayName: "SeidoTw :pack/procedures Item",
+  pluralDisplayName: "SeidoTw :pack/procedures Items",
+  primaryKeyPropertyApiName: "recordId",
+  titlePropertyApiName: "title",
+  properties: {
+    recordId: string, // :osdk/record-id
+    artifactId: string, // :osdk/artifact-id
+    title: string, // :osdk/title
+    procedureId: string, // :procedure/id
+    procedureTitle: string, // :procedure/title
+    subject: string, // :subject
+    appliesWhen: string, // :applies-when
+    deadline: string, // :deadline
+    submitTo: string, // :submit-to
+    forms: string, // :forms
+    unknowns: string, // :unknowns
+    sources: string, // :sources
+  },
+});
+
+// Source: seido/us.edn (root)
 export const objSeidoUsRecord = defineObject({
   apiName: "SeidoUsRecord",
   displayName: "SeidoUs Record",
@@ -565,18 +859,49 @@ export const objSeidoUsRecord = defineObject({
     packJurisdiction: string, // :pack/jurisdiction
     packLanguage: string, // :pack/language
     packRequiresSubdivision: boolean, // :pack/requires-subdivision
+    packAutoSubmitAllowed: boolean, // :pack/auto-submit-allowed
     packSubdivisions: string, // :pack/subdivisions
     packCheckedOn: string, // :pack/checked-on
     packReviewBy: string, // :pack/review-by
     reviewStatus: string, // :review/status
     reviewReviewer: string, // :review/reviewer
     reviewReviewedOn: string, // :review/reviewed-on
+    retrievalStatus: string, // :retrieval/status
+    generationEngine: string, // :generation/engine
+    generationGeneratedAt: string, // :generation/generated-at
+    generationPromptSha256: string, // :generation/prompt-sha256
+    generationResponseSha256: string, // :generation/response-sha256
+    packRegulatedProfessions: string, // :pack/regulated-professions
+    packKnownGaps: string, // :pack/known-gaps
     packSources: string, // :pack/sources
     packProcedures: string, // :pack/procedures
   },
 });
 
-// ── Directed Links (25) ─────────────────────────────────
+// Source: seido/us.edn (:pack/procedures)
+export const objSeidoUsPackProceduresItem = defineObject({
+  apiName: "SeidoUsPackProceduresItem",
+  displayName: "SeidoUs :pack/procedures Item",
+  pluralDisplayName: "SeidoUs :pack/procedures Items",
+  primaryKeyPropertyApiName: "recordId",
+  titlePropertyApiName: "title",
+  properties: {
+    recordId: string, // :osdk/record-id
+    artifactId: string, // :osdk/artifact-id
+    title: string, // :osdk/title
+    procedureId: string, // :procedure/id
+    procedureTitle: string, // :procedure/title
+    subject: string, // :subject
+    appliesWhen: string, // :applies-when
+    deadline: string, // :deadline
+    submitTo: string, // :submit-to
+    forms: string, // :forms
+    unknowns: string, // :unknowns
+    sources: string, // :sources
+  },
+});
+
+// ── Directed Links (36) ─────────────────────────────────
 export const link1 = defineLink({
   apiName: "artifact-to-evidence-jp-address-change-fixture-run-record-1",
   one: { object: ednArtifactIndex, metadata: { apiName: "itemsEvidenceJpAddressChangeFixtureRunRecord" } },
@@ -686,55 +1011,115 @@ export const link18 = defineLink({
   manyForeignKeyProperty: "artifactId",
 });
 export const link19 = defineLink({
-  apiName: "artifact-to-seido-de-record-19",
+  apiName: "artifact-to-seido-ca-record-19",
+  one: { object: ednArtifactIndex, metadata: { apiName: "itemsSeidoCaRecord" } },
+  toMany: { object: objSeidoCaRecord, metadata: { apiName: "sourceArtifact" } },
+  manyForeignKeyProperty: "artifactId",
+});
+export const link20 = defineLink({
+  apiName: "artifact-to-seido-ca-pack-procedures-item-20",
+  one: { object: ednArtifactIndex, metadata: { apiName: "itemsSeidoCaPackProceduresItem" } },
+  toMany: { object: objSeidoCaPackProceduresItem, metadata: { apiName: "sourceArtifact" } },
+  manyForeignKeyProperty: "artifactId",
+});
+export const link21 = defineLink({
+  apiName: "artifact-to-seido-cn-record-21",
+  one: { object: ednArtifactIndex, metadata: { apiName: "itemsSeidoCnRecord" } },
+  toMany: { object: objSeidoCnRecord, metadata: { apiName: "sourceArtifact" } },
+  manyForeignKeyProperty: "artifactId",
+});
+export const link22 = defineLink({
+  apiName: "artifact-to-seido-cn-pack-procedures-item-22",
+  one: { object: ednArtifactIndex, metadata: { apiName: "itemsSeidoCnPackProceduresItem" } },
+  toMany: { object: objSeidoCnPackProceduresItem, metadata: { apiName: "sourceArtifact" } },
+  manyForeignKeyProperty: "artifactId",
+});
+export const link23 = defineLink({
+  apiName: "artifact-to-seido-de-record-23",
   one: { object: ednArtifactIndex, metadata: { apiName: "itemsSeidoDeRecord" } },
   toMany: { object: objSeidoDeRecord, metadata: { apiName: "sourceArtifact" } },
   manyForeignKeyProperty: "artifactId",
 });
-export const link20 = defineLink({
-  apiName: "artifact-to-seido-de-pack-procedures-item-20",
+export const link24 = defineLink({
+  apiName: "artifact-to-seido-de-pack-procedures-item-24",
   one: { object: ednArtifactIndex, metadata: { apiName: "itemsSeidoDePackProceduresItem" } },
   toMany: { object: objSeidoDePackProceduresItem, metadata: { apiName: "sourceArtifact" } },
   manyForeignKeyProperty: "artifactId",
 });
-export const link21 = defineLink({
-  apiName: "artifact-to-seido-jp-record-21",
+export const link25 = defineLink({
+  apiName: "artifact-to-seido-ee-record-25",
+  one: { object: ednArtifactIndex, metadata: { apiName: "itemsSeidoEeRecord" } },
+  toMany: { object: objSeidoEeRecord, metadata: { apiName: "sourceArtifact" } },
+  manyForeignKeyProperty: "artifactId",
+});
+export const link26 = defineLink({
+  apiName: "artifact-to-seido-ee-pack-procedures-item-26",
+  one: { object: ednArtifactIndex, metadata: { apiName: "itemsSeidoEePackProceduresItem" } },
+  toMany: { object: objSeidoEePackProceduresItem, metadata: { apiName: "sourceArtifact" } },
+  manyForeignKeyProperty: "artifactId",
+});
+export const link27 = defineLink({
+  apiName: "artifact-to-seido-gb-record-27",
+  one: { object: ednArtifactIndex, metadata: { apiName: "itemsSeidoGbRecord" } },
+  toMany: { object: objSeidoGbRecord, metadata: { apiName: "sourceArtifact" } },
+  manyForeignKeyProperty: "artifactId",
+});
+export const link28 = defineLink({
+  apiName: "artifact-to-seido-gb-pack-procedures-item-28",
+  one: { object: ednArtifactIndex, metadata: { apiName: "itemsSeidoGbPackProceduresItem" } },
+  toMany: { object: objSeidoGbPackProceduresItem, metadata: { apiName: "sourceArtifact" } },
+  manyForeignKeyProperty: "artifactId",
+});
+export const link29 = defineLink({
+  apiName: "artifact-to-seido-jp-record-29",
   one: { object: ednArtifactIndex, metadata: { apiName: "itemsSeidoJpRecord" } },
   toMany: { object: objSeidoJpRecord, metadata: { apiName: "sourceArtifact" } },
   manyForeignKeyProperty: "artifactId",
 });
-export const link22 = defineLink({
-  apiName: "artifact-to-seido-jp-pack-procedures-item-22",
+export const link30 = defineLink({
+  apiName: "artifact-to-seido-jp-pack-procedures-item-30",
   one: { object: ednArtifactIndex, metadata: { apiName: "itemsSeidoJpPackProceduresItem" } },
   toMany: { object: objSeidoJpPackProceduresItem, metadata: { apiName: "sourceArtifact" } },
   manyForeignKeyProperty: "artifactId",
 });
-export const link23 = defineLink({
-  apiName: "artifact-to-seido-se-record-23",
+export const link31 = defineLink({
+  apiName: "artifact-to-seido-se-record-31",
   one: { object: ednArtifactIndex, metadata: { apiName: "itemsSeidoSeRecord" } },
   toMany: { object: objSeidoSeRecord, metadata: { apiName: "sourceArtifact" } },
   manyForeignKeyProperty: "artifactId",
 });
-export const link24 = defineLink({
-  apiName: "artifact-to-seido-se-pack-procedures-item-24",
+export const link32 = defineLink({
+  apiName: "artifact-to-seido-se-pack-procedures-item-32",
   one: { object: ednArtifactIndex, metadata: { apiName: "itemsSeidoSePackProceduresItem" } },
   toMany: { object: objSeidoSePackProceduresItem, metadata: { apiName: "sourceArtifact" } },
   manyForeignKeyProperty: "artifactId",
 });
-export const link25 = defineLink({
-  apiName: "artifact-to-seido-us-record-25",
+export const link33 = defineLink({
+  apiName: "artifact-to-seido-tw-record-33",
+  one: { object: ednArtifactIndex, metadata: { apiName: "itemsSeidoTwRecord" } },
+  toMany: { object: objSeidoTwRecord, metadata: { apiName: "sourceArtifact" } },
+  manyForeignKeyProperty: "artifactId",
+});
+export const link34 = defineLink({
+  apiName: "artifact-to-seido-tw-pack-procedures-item-34",
+  one: { object: ednArtifactIndex, metadata: { apiName: "itemsSeidoTwPackProceduresItem" } },
+  toMany: { object: objSeidoTwPackProceduresItem, metadata: { apiName: "sourceArtifact" } },
+  manyForeignKeyProperty: "artifactId",
+});
+export const link35 = defineLink({
+  apiName: "artifact-to-seido-us-record-35",
   one: { object: ednArtifactIndex, metadata: { apiName: "itemsSeidoUsRecord" } },
   toMany: { object: objSeidoUsRecord, metadata: { apiName: "sourceArtifact" } },
   manyForeignKeyProperty: "artifactId",
 });
-
-// ── Typed OSDK Actions ─────────────────────────────────────────────
-export const registerEdnArtifactIndex = defineCreateObjectAction({
-  objectType: ednArtifactIndex,
-  apiName: "register-edn-artifact-index",
-  displayName: "Register EDN Artifact Index",
-  primaryKeyOption: "userInput",
+export const link36 = defineLink({
+  apiName: "artifact-to-seido-us-pack-procedures-item-36",
+  one: { object: ednArtifactIndex, metadata: { apiName: "itemsSeidoUsPackProceduresItem" } },
+  toMany: { object: objSeidoUsPackProceduresItem, metadata: { apiName: "sourceArtifact" } },
+  manyForeignKeyProperty: "artifactId",
 });
+
+// ── Actions (72) ─────────────────────────────────
 export const createEvidenceJpAddressChangeFixtureRunRecord = defineCreateObjectAction({
   objectType: objEvidenceJpAddressChangeFixtureRunRecord,
   apiName: "create-evidence-jp-address-change-fixture-run-record",
@@ -933,6 +1318,50 @@ export const modifySeidoAtPackProceduresItem = defineModifyObjectAction({
   apiName: "modify-seido-at-pack-procedures-item",
   displayName: "Modify SeidoAt :pack/procedures Item",
 });
+export const createSeidoCaRecord = defineCreateObjectAction({
+  objectType: objSeidoCaRecord,
+  apiName: "create-seido-ca-record",
+  displayName: "Create SeidoCa Record",
+  primaryKeyOption: "userInput",
+});
+export const modifySeidoCaRecord = defineModifyObjectAction({
+  objectType: objSeidoCaRecord,
+  apiName: "modify-seido-ca-record",
+  displayName: "Modify SeidoCa Record",
+});
+export const createSeidoCaPackProceduresItem = defineCreateObjectAction({
+  objectType: objSeidoCaPackProceduresItem,
+  apiName: "create-seido-ca-pack-procedures-item",
+  displayName: "Create SeidoCa :pack/procedures Item",
+  primaryKeyOption: "userInput",
+});
+export const modifySeidoCaPackProceduresItem = defineModifyObjectAction({
+  objectType: objSeidoCaPackProceduresItem,
+  apiName: "modify-seido-ca-pack-procedures-item",
+  displayName: "Modify SeidoCa :pack/procedures Item",
+});
+export const createSeidoCnRecord = defineCreateObjectAction({
+  objectType: objSeidoCnRecord,
+  apiName: "create-seido-cn-record",
+  displayName: "Create SeidoCn Record",
+  primaryKeyOption: "userInput",
+});
+export const modifySeidoCnRecord = defineModifyObjectAction({
+  objectType: objSeidoCnRecord,
+  apiName: "modify-seido-cn-record",
+  displayName: "Modify SeidoCn Record",
+});
+export const createSeidoCnPackProceduresItem = defineCreateObjectAction({
+  objectType: objSeidoCnPackProceduresItem,
+  apiName: "create-seido-cn-pack-procedures-item",
+  displayName: "Create SeidoCn :pack/procedures Item",
+  primaryKeyOption: "userInput",
+});
+export const modifySeidoCnPackProceduresItem = defineModifyObjectAction({
+  objectType: objSeidoCnPackProceduresItem,
+  apiName: "modify-seido-cn-pack-procedures-item",
+  displayName: "Modify SeidoCn :pack/procedures Item",
+});
 export const createSeidoDeRecord = defineCreateObjectAction({
   objectType: objSeidoDeRecord,
   apiName: "create-seido-de-record",
@@ -954,6 +1383,50 @@ export const modifySeidoDePackProceduresItem = defineModifyObjectAction({
   objectType: objSeidoDePackProceduresItem,
   apiName: "modify-seido-de-pack-procedures-item",
   displayName: "Modify SeidoDe :pack/procedures Item",
+});
+export const createSeidoEeRecord = defineCreateObjectAction({
+  objectType: objSeidoEeRecord,
+  apiName: "create-seido-ee-record",
+  displayName: "Create SeidoEe Record",
+  primaryKeyOption: "userInput",
+});
+export const modifySeidoEeRecord = defineModifyObjectAction({
+  objectType: objSeidoEeRecord,
+  apiName: "modify-seido-ee-record",
+  displayName: "Modify SeidoEe Record",
+});
+export const createSeidoEePackProceduresItem = defineCreateObjectAction({
+  objectType: objSeidoEePackProceduresItem,
+  apiName: "create-seido-ee-pack-procedures-item",
+  displayName: "Create SeidoEe :pack/procedures Item",
+  primaryKeyOption: "userInput",
+});
+export const modifySeidoEePackProceduresItem = defineModifyObjectAction({
+  objectType: objSeidoEePackProceduresItem,
+  apiName: "modify-seido-ee-pack-procedures-item",
+  displayName: "Modify SeidoEe :pack/procedures Item",
+});
+export const createSeidoGbRecord = defineCreateObjectAction({
+  objectType: objSeidoGbRecord,
+  apiName: "create-seido-gb-record",
+  displayName: "Create SeidoGb Record",
+  primaryKeyOption: "userInput",
+});
+export const modifySeidoGbRecord = defineModifyObjectAction({
+  objectType: objSeidoGbRecord,
+  apiName: "modify-seido-gb-record",
+  displayName: "Modify SeidoGb Record",
+});
+export const createSeidoGbPackProceduresItem = defineCreateObjectAction({
+  objectType: objSeidoGbPackProceduresItem,
+  apiName: "create-seido-gb-pack-procedures-item",
+  displayName: "Create SeidoGb :pack/procedures Item",
+  primaryKeyOption: "userInput",
+});
+export const modifySeidoGbPackProceduresItem = defineModifyObjectAction({
+  objectType: objSeidoGbPackProceduresItem,
+  apiName: "modify-seido-gb-pack-procedures-item",
+  displayName: "Modify SeidoGb :pack/procedures Item",
 });
 export const createSeidoJpRecord = defineCreateObjectAction({
   objectType: objSeidoJpRecord,
@@ -999,6 +1472,28 @@ export const modifySeidoSePackProceduresItem = defineModifyObjectAction({
   apiName: "modify-seido-se-pack-procedures-item",
   displayName: "Modify SeidoSe :pack/procedures Item",
 });
+export const createSeidoTwRecord = defineCreateObjectAction({
+  objectType: objSeidoTwRecord,
+  apiName: "create-seido-tw-record",
+  displayName: "Create SeidoTw Record",
+  primaryKeyOption: "userInput",
+});
+export const modifySeidoTwRecord = defineModifyObjectAction({
+  objectType: objSeidoTwRecord,
+  apiName: "modify-seido-tw-record",
+  displayName: "Modify SeidoTw Record",
+});
+export const createSeidoTwPackProceduresItem = defineCreateObjectAction({
+  objectType: objSeidoTwPackProceduresItem,
+  apiName: "create-seido-tw-pack-procedures-item",
+  displayName: "Create SeidoTw :pack/procedures Item",
+  primaryKeyOption: "userInput",
+});
+export const modifySeidoTwPackProceduresItem = defineModifyObjectAction({
+  objectType: objSeidoTwPackProceduresItem,
+  apiName: "modify-seido-tw-pack-procedures-item",
+  displayName: "Modify SeidoTw :pack/procedures Item",
+});
 export const createSeidoUsRecord = defineCreateObjectAction({
   objectType: objSeidoUsRecord,
   apiName: "create-seido-us-record",
@@ -1009,4 +1504,15 @@ export const modifySeidoUsRecord = defineModifyObjectAction({
   objectType: objSeidoUsRecord,
   apiName: "modify-seido-us-record",
   displayName: "Modify SeidoUs Record",
+});
+export const createSeidoUsPackProceduresItem = defineCreateObjectAction({
+  objectType: objSeidoUsPackProceduresItem,
+  apiName: "create-seido-us-pack-procedures-item",
+  displayName: "Create SeidoUs :pack/procedures Item",
+  primaryKeyOption: "userInput",
+});
+export const modifySeidoUsPackProceduresItem = defineModifyObjectAction({
+  objectType: objSeidoUsPackProceduresItem,
+  apiName: "modify-seido-us-pack-procedures-item",
+  displayName: "Modify SeidoUs :pack/procedures Item",
 });

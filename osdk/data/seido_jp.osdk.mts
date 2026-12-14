@@ -5,12 +5,12 @@
 export const SOURCE_METADATA = {
   "repoId": "cloud-itonami/app-itonami-egov",
   "relativePath": "seido/jp.edn",
-  "sourceSha256": "3e304a5a5d97584951e3d4f1df23432055eefcd5cb87f7fb0eb4c7e37ed3b86a",
+  "sourceSha256": "e91df175b59008a5d2f42a4906628ca6c515cc13873f71094fe7bf5822920d8e",
   "artifactKind": "data-record",
   "schemaKind": "record-map",
   "formCount": 1,
   "dualMaintenanceMode": "mts-canonical-edn-retained",
-  "generatedAt": "2026-12-07T17:34:20.531Z"
+  "generatedAt": "2026-12-14T15:42:53.259Z"
 } as const;
 
 export const OSDK_OBJECT_API_NAMES = [
@@ -137,6 +137,13 @@ export const EDN_KEY_MAPPING = [
     "localName": "in-force-from",
     "osdkProperty": "inForceFrom",
     "occurrences": 20
+  },
+  {
+    "ednKey": ":issue",
+    "keyKind": "keyword",
+    "localName": "issue",
+    "osdkProperty": "issue",
+    "occurrences": 1
   },
   {
     "ednKey": ":issuer",
@@ -447,6 +454,13 @@ export const EDN_KEY_MAPPING = [
     "occurrences": 3
   },
   {
+    "ednKey": ":moj-commercial-registry-ecert",
+    "keyKind": "keyword",
+    "localName": "moj-commercial-registry-ecert",
+    "osdkProperty": "mojCommercialRegistryEcert",
+    "occurrences": 1
+  },
+  {
     "ednKey": ":monopoly-scope",
     "keyKind": "keyword",
     "localName": "monopoly-scope",
@@ -465,6 +479,14 @@ export const EDN_KEY_MAPPING = [
     "keyKind": "keyword",
     "localName": "overview",
     "osdkProperty": "overview",
+    "occurrences": 1
+  },
+  {
+    "ednKey": ":pack/auto-submit-allowed",
+    "keyKind": "keyword",
+    "namespace": "pack",
+    "localName": "auto-submit-allowed",
+    "osdkProperty": "packAutoSubmitAllowed",
     "occurrences": 1
   },
   {
@@ -500,6 +522,14 @@ export const EDN_KEY_MAPPING = [
     "occurrences": 1
   },
   {
+    "ednKey": ":pack/known-gaps",
+    "keyKind": "keyword",
+    "namespace": "pack",
+    "localName": "known-gaps",
+    "osdkProperty": "packKnownGaps",
+    "occurrences": 1
+  },
+  {
     "ednKey": ":pack/language",
     "keyKind": "keyword",
     "namespace": "pack",
@@ -521,6 +551,14 @@ export const EDN_KEY_MAPPING = [
     "namespace": "pack",
     "localName": "regulated-professions",
     "osdkProperty": "packRegulatedProfessions",
+    "occurrences": 1
+  },
+  {
+    "ednKey": ":pack/related-apps",
+    "keyKind": "keyword",
+    "namespace": "pack",
+    "localName": "related-apps",
+    "osdkProperty": "packRelatedApps",
     "occurrences": 1
   },
   {
@@ -595,6 +633,13 @@ export const EDN_KEY_MAPPING = [
     "occurrences": 12
   },
   {
+    "ednKey": ":repo",
+    "keyKind": "keyword",
+    "localName": "repo",
+    "osdkProperty": "repo",
+    "occurrences": 1
+  },
+  {
     "ednKey": ":retrieved-on",
     "keyKind": "keyword",
     "localName": "retrieved-on",
@@ -630,6 +675,13 @@ export const EDN_KEY_MAPPING = [
     "keyKind": "keyword",
     "localName": "scanner-storage",
     "osdkProperty": "scannerStorage",
+    "occurrences": 1
+  },
+  {
+    "ednKey": ":scope",
+    "keyKind": "keyword",
+    "localName": "scope",
+    "osdkProperty": "scope",
     "occurrences": 1
   },
   {
@@ -762,6 +814,9 @@ export const OSDK_SEED_RECORDS = [
       "reviewStatus": ":unreviewed",
       "reviewReviewer": "",
       "reviewReviewedOn": "",
+      "packAutoSubmitAllowed": false,
+      "packRelatedApps": "{\":moj-commercial-registry-ecert\":{\":repo\":\"cloud-itonami/app-itonami-touki\",\":issue\":\"AWAI-4436\",\":scope\":\"MOJ commercial registry electronic certificates & corporate registry filing\"}}",
+      "packKnownGaps": "[\"実在市区町村ごとの窓口・独自様式は未収録（架空市A/Bのみ）\",\"会社法第916条（管轄外本店移転）と法務省商業登記電子証明書は cloud-itonami/app-itonami-touki (AWAI-4436) を参照\"]",
       "packTaxHolidays": "{\"2026\":[\"2026-01-01\",\"2026-01-12\",\"2026-02-11\",\"2026-02-23\",\"2026-03-20\",\"2026-04-29\",\"2026-05-03\",\"2026-05-04\",\"2026-05-05\",\"2026-05-06\",\"2026-07-20\",\"2026-08-11\",\"2026-09-21\",\"2026-09-22\",\"2026-09-23\",\"2026-10-12\",\"2026-11-03\",\"2026-11-23\"],\"2027\":[\"2027-01-01\",\"2027-01-11\",\"2027-02-11\",\"2027-02-23\",\"2027-03-21\",\"2027-03-22\",\"2027-04-29\",\"2027-05-03\",\"2027-05-04\",\"2027-05-05\",\"2027-07-19\",\"2027-08-11\",\"2027-09-20\",\"2027-09-23\",\"2027-10-11\",\"2027-11-03\",\"2027-11-23\"]}",
       "packRegulatedProfessions": "{\":jp.profession/zeirishi\":{\":statute\":\":jp.law/zeirishi-52\",\":title\":\"税理士業務の制限（税理士法 第52条）\",\":monopoly-scope\":[\":tax-representation\",\":tax-document-preparation\",\":tax-consultation\"],\":policy\":\"税務代理・税務書類作成・個別税務相談は行わない。本人が自ら行う申告手続の候補・期限・提出先の案内に限る。\"}}",
       "packElectronicPreservationRequirements": "{\":statute-books-and-scanners\":\":jp.law/denshichobo-4\",\":statute-electronic-transactions\":\":jp.law/denshichobo-7\",\":overview\":\"電子計算機を使用して作成する国税関係帳簿書類の保存方法等の特例に関する法律（電子帳簿保存法）に基づく概要\",\":categories\":{\":electronic-transactions\":{\":mandatory?\":true,\":summary\":\"電子取引（メール・クラウド等で授受したPDFの請求書・領収書等）は電子データのまま保存することが義務。紙保存への出力代替不可。真実性・可視性の確保が必要。\"},\":electronic-books\":{\":mandatory?\":false,\":summary\":\"最初からPC等で作成した国税関係帳簿書類のデータ保存は任意。優良電子帳簿は過少申告加算税の軽減等の特典あり。\"},\":scanner-storage\":{\":mandatory?\":false,\":summary\":\"紙で受領または作成した書類をスキャナ等で読み取って保存する制度（任意）。\"}}}",
@@ -781,12 +836,7 @@ export const OSDK_SEED_RECORDS = [
       "appliesWhen": ":move-between-municipalities",
       "deadline": "{\":kind\":\":before\",\":anchor\":\":moved-on\"}",
       "submitTo": ":from-municipality",
-      "sources": "[\":jp.law/jumin-24\"]",
-      "unknowns": "",
-      "taxCategory": "",
-      "taxAccountingType": "",
-      "forms": "",
-      "taxYearSources": ""
+      "sources": "[\":jp.law/jumin-24\"]"
     }
   },
   {
@@ -801,12 +851,7 @@ export const OSDK_SEED_RECORDS = [
       "appliesWhen": ":move-between-municipalities",
       "deadline": "{\":kind\":\":within-days\",\":days\":14,\":anchor\":\":moved-on\"}",
       "submitTo": ":to-municipality",
-      "sources": "[\":jp.law/jumin-22\"]",
-      "unknowns": "",
-      "taxCategory": "",
-      "taxAccountingType": "",
-      "forms": "",
-      "taxYearSources": ""
+      "sources": "[\":jp.law/jumin-22\"]"
     }
   },
   {
@@ -821,12 +866,7 @@ export const OSDK_SEED_RECORDS = [
       "appliesWhen": ":move-within-municipality",
       "deadline": "{\":kind\":\":within-days\",\":days\":14,\":anchor\":\":moved-on\"}",
       "submitTo": ":to-municipality",
-      "sources": "[\":jp.law/jumin-23\"]",
-      "unknowns": "",
-      "taxCategory": "",
-      "taxAccountingType": "",
-      "forms": "",
-      "taxYearSources": ""
+      "sources": "[\":jp.law/jumin-23\"]"
     }
   },
   {
@@ -842,11 +882,7 @@ export const OSDK_SEED_RECORDS = [
       "deadline": "{\":kind\":\":within-days\",\":days\":14,\":anchor\":\":moved-on\"}",
       "submitTo": ":registry-office",
       "sources": "[\":jp.law/kaisha-915\"]",
-      "unknowns": "[\":jp/honten-iten-across-registry-offices\"]",
-      "taxCategory": "",
-      "taxAccountingType": "",
-      "forms": "",
-      "taxYearSources": ""
+      "unknowns": "[\":jp/honten-iten-across-registry-offices\"]"
     }
   },
   {
@@ -862,11 +898,7 @@ export const OSDK_SEED_RECORDS = [
       "deadline": "{\":kind\":\":within-days\",\":days\":14,\":anchor\":\":born-on\"}",
       "submitTo": ":to-municipality",
       "sources": "[\":jp.law/koseki-49\"]",
-      "unknowns": "[\":jp/birth-abroad-3-month-period-not-encoded\"]",
-      "taxCategory": "",
-      "taxAccountingType": "",
-      "forms": "",
-      "taxYearSources": ""
+      "unknowns": "[\":jp/birth-abroad-3-month-period-not-encoded\"]"
     }
   },
   {
@@ -882,11 +914,7 @@ export const OSDK_SEED_RECORDS = [
       "deadline": "{\":kind\":\":within-days\",\":days\":7,\":anchor\":\":died-on\"}",
       "submitTo": ":to-municipality",
       "sources": "[\":jp.law/koseki-86\"]",
-      "unknowns": "[\":jp/death-abroad-period-not-encoded\",\":jp/death-deadline-anchor-is-knowledge-date\"]",
-      "taxCategory": "",
-      "taxAccountingType": "",
-      "forms": "",
-      "taxYearSources": ""
+      "unknowns": "[\":jp/death-abroad-period-not-encoded\",\":jp/death-deadline-anchor-is-knowledge-date\"]"
     }
   },
   {
@@ -902,11 +930,7 @@ export const OSDK_SEED_RECORDS = [
       "deadline": "{\":kind\":\":within-days\",\":days\":14,\":anchor\":\":moved-on\"}",
       "submitTo": ":to-municipality",
       "sources": "[\":jp.law/jumin-30-46\"]",
-      "unknowns": "[\":jp/foreign-resident-category-table-not-encoded\"]",
-      "taxCategory": "",
-      "taxAccountingType": "",
-      "forms": "",
-      "taxYearSources": ""
+      "unknowns": "[\":jp/foreign-resident-category-table-not-encoded\"]"
     }
   },
   {
@@ -964,9 +988,7 @@ export const OSDK_SEED_RECORDS = [
       "sources": "[\":jp.law/shotoku-144\",\":jp.nta/blue-approval-a1-8\",\":jp.law/zeirishi-52\",\":jp.law/tsusoku-10\",\":jp.law/tsusoku-rei-2\",\":jp.law/administrative-holidays-1\",\":jp.cao/national-holidays-2026-2027\"]",
       "unknowns": "[\":jp/blue-approval-exceptional-timing-not-encoded\"]",
       "taxCategory": ":income-tax-approval",
-      "taxAccountingType": "",
-      "forms": "[\"所得税の青色申告承認申請書\"]",
-      "taxYearSources": ""
+      "forms": "[\"所得税の青色申告承認申請書\"]"
     }
   },
   {
@@ -984,9 +1006,7 @@ export const OSDK_SEED_RECORDS = [
       "sources": "[\":jp.law/shohi-45\",\":jp.law/tsusoku-10\",\":jp.law/shohi-37\",\":jp.nta/shohi-6505\",\":jp.nta/invoice-2tokurei\",\":jp.law/zeirishi-52\",\":jp.law/denshichobo-7\",\":jp.law/tsusoku-rei-2\",\":jp.law/administrative-holidays-1\",\":jp.cao/national-holidays-2026-2027\"]",
       "unknowns": "[\":jp/consumption-tax-calculation-method\",\":jp/invoice-registration-status\"]",
       "taxCategory": ":consumption-tax",
-      "taxAccountingType": "",
-      "forms": "[\"消費税及び地方消費税確定申告書\",\"付表\"]",
-      "taxYearSources": ""
+      "forms": "[\"消費税及び地方消費税確定申告書\",\"付表\"]"
     }
   },
   {
@@ -1004,9 +1024,7 @@ export const OSDK_SEED_RECORDS = [
       "sources": "[\":jp.law/shohi-37\",\":jp.nta/shohi-6505\",\":jp.nta/simplified-election-d1-22\",\":jp.nta/election-holiday-r07\",\":jp.law/zeirishi-52\"]",
       "unknowns": "[\":jp/base-period-sales-under-50m-yen-not-verified\",\":jp/simplified-election-exceptional-timing-not-encoded\"]",
       "taxCategory": ":consumption-tax-selection",
-      "taxAccountingType": "",
-      "forms": "[\"消費税簡易課税制度選択届出書\"]",
-      "taxYearSources": ""
+      "forms": "[\"消費税簡易課税制度選択届出書\"]"
     }
   }
 ] as const;
@@ -1176,6 +1194,72 @@ export const CANONICAL_EDN_FORMS = [
           "name": "reviewed-on"
         },
         null
+      ],
+      [
+        {
+          "$edn": "kw",
+          "ns": "pack",
+          "name": "auto-submit-allowed"
+        },
+        false
+      ],
+      [
+        {
+          "$edn": "kw",
+          "ns": "pack",
+          "name": "related-apps"
+        },
+        {
+          "$edn": "map",
+          "entries": [
+            [
+              {
+                "$edn": "kw",
+                "name": "moj-commercial-registry-ecert"
+              },
+              {
+                "$edn": "map",
+                "entries": [
+                  [
+                    {
+                      "$edn": "kw",
+                      "name": "repo"
+                    },
+                    "cloud-itonami/app-itonami-touki"
+                  ],
+                  [
+                    {
+                      "$edn": "kw",
+                      "name": "issue"
+                    },
+                    "AWAI-4436"
+                  ],
+                  [
+                    {
+                      "$edn": "kw",
+                      "name": "scope"
+                    },
+                    "MOJ commercial registry electronic certificates & corporate registry filing"
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "$edn": "kw",
+          "ns": "pack",
+          "name": "known-gaps"
+        },
+        {
+          "$edn": "vec",
+          "items": [
+            "実在市区町村ごとの窓口・独自様式は未収録（架空市A/Bのみ）",
+            "会社法第916条（管轄外本店移転）と法務省商業登記電子証明書は cloud-itonami/app-itonami-touki (AWAI-4436) を参照"
+          ]
+        }
       ],
       [
         {

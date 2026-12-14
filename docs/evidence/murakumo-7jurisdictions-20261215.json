@@ -1,0 +1,279 @@
+{
+  "schema": "itonami.egov.murakumo-generation-receipt.v1",
+  "issue": "AWAI-4437",
+  "parentIssue": "AWAI-155",
+  "mode": "validate-and-execute",
+  "generatedAt": "2026-12-14T15:42:53.259Z",
+  "checkedOn": "2026-12-14",
+  "reviewBy": "2027-03-14",
+  "endpoint": "http://127.0.0.1:18236/v1/chat/completions",
+  "model": "qwen4-35b-a3b",
+  "greenCrossPolicy": "ADR-2608130100-loopback-only-fail-closed",
+  "credentialCardsPolicy": "ADR-0093-zero-secrets",
+  "invariants": {
+    "reviewStatus": "unreviewed",
+    "retrievalStatus": "murakumo-draft-unverified",
+    "autoSubmitAllowed": false,
+    "fabricatedStatuteSha256Count": 0
+  },
+  "jurisdictions": {
+    "jp": {
+      "jurisdiction": "jp",
+      "strategy": "preserve-verified-egov-api-v2-non-destructive",
+      "procedureCount": 12,
+      "verifiedSourceSha256Count": 26,
+      "preservedIntact": true,
+      "toukiReference": "cloud-itonami/app-itonami-touki (AWAI-4436)",
+      "ednSha256": "e91df175b59008a5d2f42a4906628ca6c515cc13873f71094fe7bf5822920d8e",
+      "reviewStatus": "unreviewed",
+      "autoSubmitAllowed": false
+    },
+    "us": {
+      "jurisdiction": "us",
+      "packId": ":us/federal-and-initial-states",
+      "strategy": "live-murakumo-structured-generation",
+      "model": "qwen4-35b-a3b",
+      "endpoint": "http://127.0.0.1:18236/v1/chat/completions",
+      "latencyMs": 65476,
+      "usage": {
+        "prompt_tokens": 1052,
+        "completion_tokens": 4413,
+        "total_tokens": 5465,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024,
+          "prefix_tokens": 1024,
+          "state_source": "disk",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 1024
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "promptSha256": "8106659ee6ca02af6e6a85ebaf2793adb1a567943779b94347d4eb4e3e5f66bf",
+      "responseSha256": "64e231ef4d77ce3df903d772c0fa8a15553140280f42a854a6d9a7975b73b0cf",
+      "ednPath": "seido/us.edn",
+      "ednSha256": "66a3c0f9840c2b2e2499f9e57ee097c75a3eb31d2845e606ecac848bc744ad80",
+      "reviewStatus": "unreviewed",
+      "retrievalStatus": "murakumo-draft-unverified",
+      "autoSubmitAllowed": false,
+      "requiresSubdivision": true,
+      "subdivisionCount": 3,
+      "sourceCount": 12,
+      "procedureCount": 8,
+      "regulatedProfessionCount": 3,
+      "knownGapCount": 8
+    },
+    "gb": {
+      "jurisdiction": "gb",
+      "packId": ":gb/uk-administrative-procedures",
+      "strategy": "live-murakumo-structured-generation",
+      "model": "qwen4-35b-a3b",
+      "endpoint": "http://127.0.0.1:18236/v1/chat/completions",
+      "latencyMs": 50463,
+      "usage": {
+        "prompt_tokens": 1035,
+        "completion_tokens": 3205,
+        "total_tokens": 4240,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024,
+          "prefix_tokens": 1024,
+          "state_source": "disk",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 1024
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "promptSha256": "3e428934a623d26d8c00f61f8d4ddb087380e16b998532e7f73f4e3fcf90b52b",
+      "responseSha256": "0b49c3708cc041d8e7f9c1cd124f96e588302bc01c162266650a5ddef229fafb",
+      "ednPath": "seido/gb.edn",
+      "ednSha256": "7600fdb4668471774f04c83cc9d199abdb649a559894033873455b96fd7d51da",
+      "reviewStatus": "unreviewed",
+      "retrievalStatus": "murakumo-draft-unverified",
+      "autoSubmitAllowed": false,
+      "requiresSubdivision": false,
+      "subdivisionCount": 3,
+      "sourceCount": 6,
+      "procedureCount": 6,
+      "regulatedProfessionCount": 2,
+      "knownGapCount": 6
+    },
+    "ee": {
+      "jurisdiction": "ee",
+      "packId": ":ee/estonia-administrative-procedures",
+      "strategy": "live-murakumo-structured-generation",
+      "model": "qwen4-35b-a3b",
+      "endpoint": "http://127.0.0.1:18236/v1/chat/completions",
+      "latencyMs": 65246,
+      "usage": {
+        "prompt_tokens": 1046,
+        "completion_tokens": 4092,
+        "total_tokens": 5138,
+        "prompt_tokens_details": {
+          "cached_tokens": 192,
+          "prefix_tokens": 224,
+          "state_source": "disk",
+          "lost_state": false,
+          "reuse_end": "kv_without_state",
+          "reuse_end_tokens": 32
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "promptSha256": "91069d574dac604c6da87e830d69fea0e29f23a9fda24dfe8c0121f4ecaed9cd",
+      "responseSha256": "0243d1ec431030a977d1db01f212a966c351da35d85f9b9087fc325d066c75b5",
+      "ednPath": "seido/ee.edn",
+      "ednSha256": "f5d53207ae83b0194fbe19b05d2df3cfa66b96fac6e82e1e72bc8218f2730e3f",
+      "reviewStatus": "unreviewed",
+      "retrievalStatus": "murakumo-draft-unverified",
+      "autoSubmitAllowed": false,
+      "requiresSubdivision": false,
+      "subdivisionCount": 3,
+      "sourceCount": 10,
+      "procedureCount": 5,
+      "regulatedProfessionCount": 3,
+      "knownGapCount": 8
+    },
+    "ca": {
+      "jurisdiction": "ca",
+      "packId": ":ca/federal-and-initial-provinces",
+      "strategy": "live-murakumo-structured-generation",
+      "model": "qwen4-35b-a3b",
+      "endpoint": "http://127.0.0.1:18236/v1/chat/completions",
+      "latencyMs": 55121,
+      "usage": {
+        "prompt_tokens": 1077,
+        "completion_tokens": 3600,
+        "total_tokens": 4677,
+        "prompt_tokens_details": {
+          "cached_tokens": 1056,
+          "prefix_tokens": 1056,
+          "state_source": "disk",
+          "lost_state": false,
+          "reuse_end": "prefix_end",
+          "reuse_end_tokens": 1056
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "promptSha256": "7475094a2a7d335b14bcc605c542cbce05edd0daf98c569082969e8c30337ada",
+      "responseSha256": "81a7721de1f80a77c1f50488700bf9672481ae932619134be3b3602808e9c8b5",
+      "ednPath": "seido/ca.edn",
+      "ednSha256": "3ae54806c3170126aab7bbb2fd222ffcf7dbd049fcbb338ed2402235dd2ecb99",
+      "reviewStatus": "unreviewed",
+      "retrievalStatus": "murakumo-draft-unverified",
+      "autoSubmitAllowed": false,
+      "requiresSubdivision": true,
+      "subdivisionCount": 3,
+      "sourceCount": 9,
+      "procedureCount": 4,
+      "regulatedProfessionCount": 3,
+      "knownGapCount": 10
+    },
+    "cn": {
+      "jurisdiction": "cn",
+      "packId": ":cn/national-and-municipalities",
+      "strategy": "live-murakumo-structured-generation",
+      "model": "qwen4-35b-a3b",
+      "endpoint": "http://127.0.0.1:18236/v1/chat/completions",
+      "latencyMs": 54127,
+      "usage": {
+        "prompt_tokens": 1054,
+        "completion_tokens": 3467,
+        "total_tokens": 4521,
+        "prompt_tokens_details": {
+          "cached_tokens": 192,
+          "prefix_tokens": 224,
+          "state_source": "disk",
+          "lost_state": false,
+          "reuse_end": "kv_without_state",
+          "reuse_end_tokens": 32
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "promptSha256": "999a7504e040db3638a06f49e036ada5fde15fc434139e83c977569ac0917642",
+      "responseSha256": "249e691cb6262411dcafb2e93ead816f0591d1a3d18a0c57e98833b1ddf4c7b7",
+      "ednPath": "seido/cn.edn",
+      "ednSha256": "04d221ac5a706c03c4c54e1686d04bdd28759d092a1baef907bbe659d5df345e",
+      "reviewStatus": "unreviewed",
+      "retrievalStatus": "murakumo-draft-unverified",
+      "autoSubmitAllowed": false,
+      "requiresSubdivision": true,
+      "scrutiny": "charter-rider-2g",
+      "subdivisionCount": 2,
+      "sourceCount": 10,
+      "procedureCount": 5,
+      "regulatedProfessionCount": 4,
+      "knownGapCount": 7
+    },
+    "tw": {
+      "jurisdiction": "tw",
+      "packId": ":tw/taiwan-administrative-procedures",
+      "strategy": "live-murakumo-structured-generation",
+      "model": "qwen4-35b-a3b",
+      "endpoint": "http://127.0.0.1:18236/v1/chat/completions",
+      "latencyMs": 53904,
+      "usage": {
+        "prompt_tokens": 1073,
+        "completion_tokens": 3565,
+        "total_tokens": 4638,
+        "prompt_tokens_details": {
+          "cached_tokens": 192,
+          "prefix_tokens": 224,
+          "state_source": "disk",
+          "lost_state": false,
+          "reuse_end": "kv_without_state",
+          "reuse_end_tokens": 32
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "promptSha256": "e6910f1b5c94af51d17a9ade8d4f223b69cecb11d7dbbc8e64476dadcb6f4d1c",
+      "responseSha256": "6f6195839a7e97e4634c23fab89c800d1df22c16e3a2e1894c54e0258e77e41d",
+      "ednPath": "seido/tw.edn",
+      "ednSha256": "8267e4dcb8eeea1648aebcad886173fb7d0cb560f6870c541f62e08ab9188304",
+      "reviewStatus": "unreviewed",
+      "retrievalStatus": "murakumo-draft-unverified",
+      "autoSubmitAllowed": false,
+      "requiresSubdivision": false,
+      "subdivisionCount": 3,
+      "sourceCount": 11,
+      "procedureCount": 5,
+      "regulatedProfessionCount": 3,
+      "knownGapCount": 10
+    }
+  },
+  "osdkSync": {
+    "filesSynced": [
+      "docs/evidence/jp-address-change-fixture-run.edn",
+      "hermes/profiles/kaisha/itonami.edn",
+      "hermes/profiles/kaisha/yakuwari.edn",
+      "hermes/profiles/matsuri/itonami.edn",
+      "hermes/profiles/matsuri/yakuwari.edn",
+      "hermes/profiles/shakai/itonami.edn",
+      "hermes/profiles/shakai/yakuwari.edn",
+      "seido/at.edn",
+      "seido/ca.edn",
+      "seido/cn.edn",
+      "seido/de.edn",
+      "seido/ee.edn",
+      "seido/gb.edn",
+      "seido/jp.edn",
+      "seido/se.edn",
+      "seido/tw.edn",
+      "seido/us.edn"
+    ],
+    "moduleCount": 17,
+    "objectCount": 36,
+    "linkCount": 36
+  }
+}

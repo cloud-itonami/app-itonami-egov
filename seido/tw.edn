@@ -1,0 +1,198 @@
+;; 制度パック: TW（Murakumo qwen4-35b-a3b 未検証ドラフト / AWAI-4437）
+;; Candidate-only administrative procedure draft for the Republic of China (Taiwan) covering household registration address change, corporate registration change, individual and corporate income tax filing, and regulated-profession signing boundaries; all statutory citations are unverified and no SHA-256 integrity checks have been performed.
+;; FAIL-CLOSED: :review/status :unreviewed / :retrieval/status :murakumo-draft-unverified / :pack/auto-submit-allowed false
+;; 一次法令テキストは未取得のため :sha256 は nil（捏造禁止）。候補提示のみで自動提出・代理判断は不可。
+{
+ :pack/id :tw/taiwan-administrative-procedures
+ :pack/version "2026.12.14-1"
+ :pack/jurisdiction [:tw]
+ :pack/language :zh-Hant
+ :pack/requires-subdivision false
+ :pack/auto-submit-allowed false
+ :pack/subdivisions
+ {
+  :tw.municipality/tw-tpe {:name "Taipei City (臺北市 / tw-tpe)" :fixture false}
+  :tw.municipality/tw-ntpc {:name "New Taipei City (新北市 / tw-ntpc)" :fixture false}
+  :tw.fixture/district-a {:name "Fictional District A (測試用)" :fixture true}
+ }
+ :pack/checked-on "2026-12-14"
+ :pack/review-by "2027-03-14"
+ :review/status :unreviewed
+ :review/reviewer nil
+ :review/reviewed-on nil
+ :retrieval/status :murakumo-draft-unverified
+ :generation/engine :murakumo/qwen4-35b-a3b
+ :generation/generated-at "2026-12-14T15:42:53.259Z"
+ :generation/prompt-sha256 "e6910f1b5c94af51d17a9ade8d4f223b69cecb11d7dbbc8e64476dadcb6f4d1c"
+ :generation/response-sha256 "6f6195839a7e97e4634c23fab89c800d1df22c16e3a2e1894c54e0258e77e41d"
+ :pack/regulated-professions
+ {
+  :tw.profession/attorney
+  {:title "律師 (Attorney / 執業律師)"
+   :statute-citation "律師法 (Attorney Act), Article 1 & Article 2 — candidate-only, unverified"
+   :monopoly-scope #{:legal-representation :court-appearance :legal-document-drafting}
+   :policy "Only licensed attorneys may provide legal representation, appear in court, or draft legal instruments on behalf of clients. This pack does not constitute legal advice and does not authorise any automated legal filing or signing by an agent."}
+  :tw.profession/cpa
+  {:title "會計師 (Certified Public Accountant / 執業會計師)"
+   :statute-citation "會計師法 (CPA Act), Article 1 & Article 2 — candidate-only, unverified"
+   :monopoly-scope #{:tax-representation :audit-certification :financial-statement-signing}
+   :policy "Only licensed CPAs may perform audit, tax agent, and certified financial-statement signing functions. This pack does not constitute tax advice and does not authorise any automated tax filing or signing by an agent."}
+  :tw.profession/notary-public
+  {:title "公證人 (Notary Public / 公證人)"
+   :statute-citation "公證法 (Notary Act), Article 1 — candidate-only, unverified"
+   :monopoly-scope #{:notarisation :document-certification}
+   :policy "Only licensed notaries public may perform notarisation and document certification under the Notary Act. This pack does not authorise any automated notarisation or certification by an agent."}
+ }
+ :pack/known-gaps
+ [
+  "No primary statutory text has been retrieved or SHA-256 verified for any cited law or regulation."
+  "Household Registration Act Article 30 exact wording and current amendment status are unverified."
+  "Company Act (公司法) Article 90 and related provisions on registered address change deadlines are unverified."
+  "Income Tax Act (所得稅法) filing deadline provisions (Articles 71, 75, etc.) are unverified."
+  "MOICA Citizen Digital Certificate (自然人憑證) technical specifications and MOEACA (數位發展部) signing policy boundaries are not fully documented."
+  "Sub-provincial (直轄市 vs 非直轄市) household registration procedural differences are not covered."
+  "Corporate registration change via 經濟部商業發展署 (formerly 經濟部商業司) online system requirements are unverified."
+  "Electronic filing (電子申報) technical requirements and MOF e-Tax portal API boundaries are unverified."
+  "No verification of whether the 戶籍遷徙登記 form (遷徙登記申請書) has been updated since last known version."
+  "Attorney Act and CPA Act current amendment status and effective dates are unverified."
+ ]
+ :pack/sources
+ {
+  :tw.law/household-registration-act
+  {:title "戶籍法 (Household Registration Act)"
+   :issuer "內政部 (Ministry of the Interior)"
+   :url "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0020001"
+   :citation "戶籍法, Article 30 (candidate-only, unverified)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :tw.law/company-act
+  {:title "公司法 (Company Act)"
+   :issuer "經濟部 (Ministry of Economic Affairs)"
+   :url "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0020001"
+   :citation "公司法, Article 90 (candidate-only, unverified)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :tw.law/income-tax-act
+  {:title "所得稅法 (Income Tax Act)"
+   :issuer "財政部 (Ministry of Finance)"
+   :url "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0060001"
+   :citation "所得稅法, Articles 71 & 75 (candidate-only, unverified)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :tw.law/attorney-act
+  {:title "律師法 (Attorney Act)"
+   :issuer "法務部 (Ministry of Justice)"
+   :url "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030001"
+   :citation "律師法 (candidate-only, unverified)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :tw.law/cpa-act
+  {:title "會計師法 (Certified Public Accountants Act)"
+   :issuer "金融監督管理委員會 (Financial Supervisory Commission)"
+   :url "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0050001"
+   :citation "會計師法 (candidate-only, unverified)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :tw.law/notary-act
+  {:title "公證法 (Notary Act)"
+   :issuer "司法院 (Judicial Yuan)"
+   :url "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030002"
+   :citation "公證法 (candidate-only, unverified)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :tw.portal/moi-household-registration
+  {:title "內政部戶政司全球資訊網 (MOI Household Registration Bureau)"
+   :issuer "內政部 (Ministry of the Interior)"
+   :url "https://www.rirs.gov.tw/"
+   :citation "Official household registration portal (candidate-only, unverified)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :tw.portal/moea-corporate-registration
+  {:title "經濟部商業發展署 (MOEA Commercial Development Administration)"
+   :issuer "經濟部 (Ministry of Economic Affairs)"
+   :url "https://www.dgbas.gov.tw/"
+   :citation "Corporate registration portal (candidate-only, unverified)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :tw.portal/mof-etax
+  {:title "財政部電子申報繳稅服務網 (MOF e-Tax Filing & Payment Service)"
+   :issuer "財政部 (Ministry of Finance)"
+   :url "https://www.etax.nat.gov.tw/"
+   :citation "Electronic tax filing portal (candidate-only, unverified)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :tw.portal/moica-digital-cert
+  {:title "內政部自然人憑證服務入口網 (MOICA Citizen Digital Certificate Portal)"
+   :issuer "內政部 (Ministry of the Interior)"
+   :url "https://www.moca.gov.tw/"
+   :citation "Citizen Digital Certificate portal (candidate-only, unverified)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+  :tw.portal/moeaca-digital
+  {:title "數位發展部 (Ministry of Digital Development and Communication)"
+   :issuer "數位發展部 (Ministry of Digital Development and Communication)"
+   :url "https://moda.gov.tw/"
+   :citation "Digital signing and e-government policy portal (candidate-only, unverified)"
+   :retrieval/status :murakumo-draft-unverified
+   :retrieved-on nil
+   :sha256 nil}
+ }
+ :pack/procedures
+ [
+  {:procedure/id :tw/household-registration-move-in
+   :procedure/title "戶籍遷徙登記 — Household Registration Move-In / Address Change"
+   :subject :person
+   :applies-when #{:move-within-municipality :move-between-municipalities}
+   :deadline {:kind :within-days :days 30 :anchor :moved-on :note "Household Registration Act Article 30 (candidate-only, unverified): address change registration must be filed within 30 days of the actual move."}
+   :submit-to {:agency :tw/moi-household-registration :name "戶籍地戶政事務所 (Local Household Registration Office of the jurisdiction of the new address)"}
+   :forms ["遷徙登記申請書 (Household Registration Move Registration Application Form)" "戶籍謄本 (Household Registration Certificate) — may be required as supporting document"]
+   :unknowns [:tw/primary-statute-unverified :tw/household-registration-form-version-unverified :tw/sub-provincial-differences-unverified]
+   :sources [:tw.law/household-registration-act :tw.portal/moi-household-registration]}
+  {:procedure/id :tw/corporate-domicile-change
+   :procedure/title "公司登記地址變更 — Corporate Domicile / Registered Address Change"
+   :subject :corporation
+   :applies-when #{:head-office-move :corporate-change}
+   :deadline {:kind :within-days :days 15 :anchor :event-date :note "Company Act Article 90 (candidate-only, unverified): registered address change must be filed with the competent authority within 15 days of the change."}
+   :submit-to {:agency :tw/moea-corporate-registration :name "經濟部商業發展署 (Commercial Development Administration, MOEA) — or competent local business registration office"}
+   :forms ["公司變更登記申請書 (Company Change Registration Application Form)" "股東同意書 / 董事會決議錄 (Shareholder Consent / Board Resolution) — if required by company type"]
+   :unknowns [:tw/primary-statute-unverified :tw/company-act-article-90-wording-unverified :tw/corporate-registration-online-system-requirements-unverified]
+   :sources [:tw.law/company-act :tw.portal/moea-corporate-registration]}
+  {:procedure/id :tw/individual-income-tax-filing
+   :procedure/title "綜合所得稅結算申報 — Individual Income Tax Annual Return Filing"
+   :subject :person
+   :applies-when :tax-return
+   :deadline {:kind :statutory-deadline :anchor :tax-year :due-month-day "05-31" :note "Income Tax Act Article 75 (candidate-only, unverified): individual income tax annual return is generally due by May 31 of the following tax year. Exact deadline may be extended by MOF announcement."}
+   :submit-to {:agency :tw/mof-etax :name "財政部國稅局 / 國稅局 (National Tax Administration, MOF) — via e-Tax portal or local tax office"}
+   :forms ["綜合所得稅結算申報書 (Individual Income Tax Annual Return Form)" "綜合所得稅結算申報書 (Electronic Filing Version)"]
+   :unknowns [:tw/primary-statute-unverified :tw/income-tax-act-article-75-wording-unverified :tw/mof-annual-deadline-extension-unverified]
+   :sources [:tw.law/income-tax-act :tw.portal/mof-etax]}
+  {:procedure/id :tw/corporate-income-tax-filing
+   :procedure/title "營利事業所得稅結算申報 — Profit-Seeking Enterprise Income Tax Annual Return Filing"
+   :subject :corporation
+   :applies-when :tax-return
+   :deadline {:kind :statutory-deadline :anchor :tax-year :due-month-day "05-31" :note "Income Tax Act Article 75 (candidate-only, unverified): profit-seeking enterprise income tax annual return is generally due by May 31 of the following tax year. Exact deadline may be extended by MOF announcement."}
+   :submit-to {:agency :tw/mof-etax :name "財政部國稅局 / 國稅局 (National Tax Administration, MOF) — via e-Tax portal or local tax office"}
+   :forms ["營利事業所得稅結算申報書 (Profit-Seeking Enterprise Income Tax Annual Return Form)" "營利事業所得稅結算申報書 (Electronic Filing Version)"]
+   :unknowns [:tw/primary-statute-unverified :tw/income-tax-act-article-75-wording-unverified :tw/mof-annual-deadline-extension-unverified]
+   :sources [:tw.law/income-tax-act :tw.portal/mof-etax]}
+  {:procedure/id :tw/digital-certificate-signing-boundary
+   :procedure/title "自然人憑證 / 電子簽章 — Citizen Digital Certificate & Electronic Signing Boundary"
+   :subject :person
+   :applies-when #{:tax-return :document-signing}
+   :deadline {:kind :promptly :note "No fixed deadline; signing must occur at the time of document execution. Agent/proxy automated signing is prohibited without proper authorization."}
+   :submit-to {:agency :tw/moica-digital-cert :name "內政部自然人憑證服務中心 (MOICA Citizen Digital Certificate Service Center)"}
+   :forms ["自然人憑證申請書 (Citizen Digital Certificate Application Form)"]
+   :unknowns [:tw/primary-statute-unverified :tw/moeaca-signing-policy-boundaries-unverified :tw/electronic-signature-act-current-status-unverified]
+   :sources [:tw.portal/moica-digital-cert :tw.portal/moeaca-digital]}
+ ]
+}

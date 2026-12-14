@@ -537,3 +537,67 @@
       (is (= :not-this-agency (:reason r))
           "市役所市民課は税務署の手続きを扱わない"))))
 
+;; ===========================================================================
+;; AWAI-4437: 7 法域（JP / US / GB / EE / CA / CN / TW）Murakumo パック検証
+;; ===========================================================================
+
+(def ^:private today-7jur "2026-12-15")
+
+(deftest seven-jurisdictions-murakumo-packs-invariants
+  (testing "Murakumo 生成パック (US/GB/EE/CA/CN/TW) はすべて未レビュー・未検証・自動提出不可・SHA-256 捏造ゼロ"
+    (doseq [cc [:us :gb :ee :ca :cn :tw]]
+      (let [pack (c/find-pack f/packs cc)]
+        (is (some? pack) (str "pack missing for " cc))
+        (is (= :unreviewed (:review/status pack)))
+        (is (= :murakumo-draft-unverified (:retrieval/status pack)))
+        (is (false? (:pack/auto-submit-allowed pack)))
+        (is (= :murakumo/qwen4-35b-a3b (:generation/engine pack)))
+        (is (string? (:generation/prompt-sha256 pack)))
+        (is (string? (:generation/response-sha256 pack)))
+        (is (seq (:pack/regulated-professions pack)))
+        (is (seq (:pack/known-gaps pack)))
+        (is (every? #(nil? (:sha256 %)) (vals (:pack/sources pack)))
+            (str "fabricated sha256 forbidden for " cc)))))
+  (testing "CN パックは charter-rider-2g と requires-subdivision true を明示する"
+    (let [cn (c/find-pack f/packs :cn)]
+      (is (= :charter-rider-2g (:pack/scrutiny cn)))
+      (is (true? (:pack/requires-subdivision cn)))))
+  (testing "US / CA / CN は州・省未指定で fail-closed (:subdivision-required)"
+    (doseq [cc [:us :ca :cn]]
+      (let [r (plan :today today-7jur
+                    :facts {:person f/person :event :move
+                            :from {:country cc} :to {:country cc}
+                            :moved-on "2026-12-10" :address-confirmed? true})]
+        (is (= :undetermined (:status r)))
+        (is (= :subdivision-required (:reason r))))))
+  (testing "7 法域すべてで住所変更・法人変更・確定申告候補が candidate-only / withheld-unreviewed-pack で返る"
+    (doseq [[cc from-sub to-sub] [[:us :us.state/us-ca :us.state/us-ny]
+                                  [:gb :gb.nation/england-wales :gb.nation/scotland]
+                                  [:ee :ee.municipality/tallinn :ee.municipality/tartu]
+                                  [:ca :ca.province/ca-on :ca.province/ca-bc]
+                                  [:cn :cn.division/cn-bj :cn.division/cn-sh]
+                                  [:tw :tw.municipality/tw-tpe :tw.municipality/tw-ntpc]]]
+      (let [move-res (plan :today today-7jur
+                           :facts {:person f/person :event :move
+                                   :from {:country cc :subdivision from-sub}
+                                   :to {:country cc :subdivision to-sub}
+                                   :moved-on "2026-12-10" :address-confirmed? true})
+            corp-res (c/kaisha-plan {:packs f/packs :today today-7jur :grant f/org-grant
+                                     :facts {:organization f/org :form :corporation :event :head-office-move
+                                             :from {:country cc :subdivision from-sub}
+                                             :to {:country cc :subdivision to-sub}
+                                             :moved-on "2026-12-10" :address-confirmed? true
+                                             :representative-confirmed? true}})
+            tax-res (plan :today today-7jur
+                          :facts {:person f/person :event :tax-return
+                                  :tax-year 2026
+                                  :to {:country cc :subdivision to-sub}
+                                  :address-confirmed? true})]
+        (is (= :candidates (:status move-res)) (str "move failed for " cc))
+        (is (= :withheld-unreviewed-pack (:submission-proposal move-res)))
+        (is (every? #(= :candidate (:standing %)) (:candidates move-res)))
+        (is (= :candidates (:status corp-res)) (str "corp failed for " cc))
+        (is (= :withheld-unreviewed-pack (:submission-proposal corp-res)))
+        (is (= :candidates (:status tax-res)) (str "tax failed for " cc))
+        (is (some? (:regulated-professions tax-res)))))))
+

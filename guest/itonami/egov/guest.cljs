@@ -24,7 +24,19 @@
         :born-on "出生日" :died-on "死亡日" :place "届出先"
         :nationalities "国籍（複数可）" :nationality/jp "日本" :nationality/kr "韓国" :nationality/cn "中国" :nationality/us "米国" :nationality/other "その他"
         :residence-status "在留状態（確認済み）" :residence/unknown "未選択" :residence/medium-long-term-resident "中長期在留者等" :residence/permanent-resident "永住者" :residence/special-permanent-resident "特別永住者" :residence/other-confirmed "その他（確認済み）"
-        :country/jp "日本" :country/us "米国（州は未指定）" :country/se "スウェーデン" :country/de "ドイツ" :country/at "オーストリア" :other "パックにない市町村"
+        :country/jp "日本 (JP)" :country/us "米国 (US)" :country/gb "英国 (GB)" :country/ee "エストニア (EE)"
+        :country/ca "カナダ (CA)" :country/cn "中国 (CN)" :country/tw "台湾 (TW)"
+        :country/se "スウェーデン (SE)" :country/de "ドイツ (DE)" :country/at "オーストリア (AT)"
+        :subdivision-none "未指定（州・省なし）" :other "パックにない市町村・州"
+        :event/tax-return "確定申告・個人所得税" :tax-year "課税年"
+        :murakumo-badge "Murakumo ドラフト（未検証 / :unreviewed）"
+        :no-auto-submit "候補専用・自動提出不可（autoSubmitAllowed=false）"
+        :scrutiny-2g "審査区分: charter-rider-2g"
+        :professions-title "資格独占・業務境界（代理申請・法律/税務助言は不可）"
+        :known-gaps-title "既知の未確認事項（Known Gaps）"
+        :deadline/promptly "速やかに（法令条文は未検証）"
+        :deadline/statutory "法定申告期限（対象年ベース・休日特例は未収録または別途確認）"
+        :unverified-source "一次法令未取得（sha256 未検証）"
         :intro "住所変更・出生・死亡・外国人住民の住所届の事実を入れると、必要になりそうな手続きを出典つきで出します。"
         :candidate "候補" :due "期限" :submit-to "提出先" :source "出典" :verify "出典を確認"
         :verifying "確認中…" :verified "取得時と一致" :changed "出典が更新されています。制度パックの見直しが必要です"
@@ -37,7 +49,7 @@
         :item/principal-ref "本人の参照" :item/address "住所" :item/moved-on "異動日" :item/procedures "手続き"
         :recipient/city-b "架空市B 市民課（テスト用）"
         :packet-made "受け渡し票を作りました（この端末内のテスト用。送信はしていません）" :hand-to-matsuri "Matsuri タブで開く"
-        :form "組織形態" :form/kk "株式会社" :form/ippan "一般社団法人" :rep "代表権を確認した（代表者本人か、期限内の委任）"
+        :form "組織形態" :form/kk "株式会社 (JP)" :form/corp "法人 / Corporation (国際)" :form/ippan "一般社団法人" :rep "代表権を確認した（代表者本人か、期限内の委任）"
         :agency "機関" :role "担当者の役割" :role/intake "受付" :role/viewer "閲覧のみ" :prepare "受付準備をする"
         :no-packet "受け渡し票がまだありません。Shakai タブで作ってください。"
         :ready "受付準備まで。受理・不受理・審査の決定は担当者が行います。" :decision-none "決定: なし" :handoff "引継ぎ先: 審査担当"
@@ -51,7 +63,19 @@
         :born-on "Birth date" :died-on "Death date" :place "Place of filing"
         :nationalities "Nationalities (multiple allowed)" :nationality/jp "Japan" :nationality/kr "South Korea" :nationality/cn "China" :nationality/us "United States" :nationality/other "Other"
         :residence-status "Residence status (confirmed)" :residence/unknown "Not selected" :residence/medium-long-term-resident "Medium-to-long-term resident" :residence/permanent-resident "Permanent resident" :residence/special-permanent-resident "Special permanent resident" :residence/other-confirmed "Other (confirmed)"
-        :country/jp "Japan" :country/us "United States (no state)" :country/se "Sweden" :country/de "Germany" :country/at "Austria" :other "Municipality not in the pack"
+        :country/jp "Japan (JP)" :country/us "United States (US)" :country/gb "United Kingdom (GB)" :country/ee "Estonia (EE)"
+        :country/ca "Canada (CA)" :country/cn "China (CN)" :country/tw "Taiwan (TW)"
+        :country/se "Sweden (SE)" :country/de "Germany (DE)" :country/at "Austria (AT)"
+        :subdivision-none "Unspecified (no state/province)" :other "Municipality/state not in pack"
+        :event/tax-return "Individual tax return" :tax-year "Tax year"
+        :murakumo-badge "Murakumo draft (unverified / :unreviewed)"
+        :no-auto-submit "Candidate-only · Zero auto-submission (autoSubmitAllowed=false)"
+        :scrutiny-2g "Scrutiny: charter-rider-2g"
+        :professions-title "Regulated profession boundary (no legal/tax advice or proxy filing)"
+        :known-gaps-title "Known gaps (unverified primary sources)"
+        :deadline/promptly "Promptly (statute text unverified)"
+        :deadline/statutory "Statutory filing deadline (tax-year based; verify official calendar)"
+        :unverified-source "Primary statute not yet fetched (sha256 unverified)"
         :intro "Enter the facts of an address change, birth, death or foreign-resident address notification to see likely procedures with their sources."
         :candidate "Candidate" :due "Deadline" :submit-to "Submit to" :source "Source" :verify "Check source"
         :verifying "Checking…" :verified "Matches the recorded source" :changed "The source changed. The institution pack needs review"
@@ -64,7 +88,7 @@
         :item/principal-ref "Your reference" :item/address "Address" :item/moved-on "Move date" :item/procedures "Procedures"
         :recipient/city-b "Fictional City B residents' office (test)"
         :packet-made "Packet made (test handoff on this device; nothing was sent)" :hand-to-matsuri "Open in Matsuri"
-        :form "Entity form" :form/kk "Kabushiki kaisha" :form/ippan "General incorporated association" :rep "Representation confirmed (the representative or a valid delegation)"
+        :form "Entity form" :form/kk "Kabushiki kaisha (JP)" :form/corp "Corporation (International)" :form/ippan "General incorporated association" :rep "Representation confirmed (the representative or a valid delegation)"
         :agency "Agency" :role "Staff role" :role/intake "Intake" :role/viewer "View only" :prepare "Prepare intake"
         :no-packet "No packet yet. Make one in the Shakai tab."
         :ready "Prepared for intake only. A person decides acceptance and review." :decision-none "Decision: none" :handoff "Handed to: case reviewer"
@@ -172,10 +196,11 @@
 (defonce state
   (atom {:tab :shakai
          :shakai {:country :jp :event :move :from :jp.fixture/city-a :to :jp.fixture/city-b
-                  :moved-on "2026-11-20" :born-on "2026-11-20" :died-on "2026-11-20"
+                  :moved-on "2026-12-15" :born-on "2026-12-15" :died-on "2026-12-15" :tax-year "2026"
                   :confirmed true :nationalities #{:jp} :residence-status :unknown}
          :plan nil :checks {} :packet nil
-         :kaisha {:form :kabushiki-kaisha :rep false :moved-on "2026-11-20"} :kaisha-result nil
+         :kaisha {:country :jp :subdivision :jp.fixture/city-b :form :kabushiki-kaisha :rep false :moved-on "2026-12-15"}
+         :kaisha-result nil
          :matsuri {:agency :jp.fixture/city-b-office :role :intake} :intake nil}))
 
 (def agencies
@@ -187,12 +212,15 @@
                             :jurisdiction {:country :jp :subdivision :jp.fixture/city-b} :confirmed? false}})
 
 (defn- place [country sub]
-  (if (= country :us) {:country :us} {:country country :subdivision sub}))
+  (if (or (nil? sub) (= :none sub))
+    {:country country}
+    {:country country :subdivision sub}))
 
-(defn- shakai-facts [{:keys [country event from to moved-on born-on died-on confirmed nationalities residence-status]}]
+(defn- shakai-facts [{:keys [country event from to moved-on born-on died-on tax-year confirmed nationalities residence-status]}]
   (case (or event :move)
     :birth {:person "local-user" :event :birth :born-on born-on :to (place country to)}
     :death {:person "local-user" :event :death :died-on died-on :to (place country to)}
+    :tax-return {:person "local-user" :event :tax-return :tax-year tax-year :to (place country to) :address-confirmed? confirmed}
     :foreign-resident-move {:person "local-user" :event :foreign-resident-move
                             :to (place country to) :moved-on moved-on
                             :nationalities (when (seq nationalities) (set nationalities))
@@ -222,13 +250,16 @@
                                       :expires (consent-expiry)}}))))
 
 (defn run-kaisha! []
-  (let [{:keys [form rep moved-on]} (:kaisha @state)]
+  (let [{:keys [country subdivision form rep moved-on]} (:kaisha @state)
+        c-code (or country :jp)
+        to-place (place c-code subdivision)
+        from-place (if (= :jp c-code) {:country :jp :subdivision :jp.fixture/city-a} to-place)]
     (swap! state assoc :kaisha-result
            (c/kaisha-plan {:packs packs :today (today)
                            :grant {:actor :self :principal "local-org" :scope #{:plan}}
                            :facts {:organization "local-org" :form form :event :head-office-move
-                                   :from {:country :jp :subdivision :jp.fixture/city-a}
-                                   :to {:country :jp :subdivision :jp.fixture/city-b}
+                                   :from from-place
+                                   :to to-place
                                    :moved-on moved-on :address-confirmed? true
                                    :representative-confirmed? rep}}))))
 
@@ -289,11 +320,13 @@
 (defn- stop-view [r]
   (banner (str (t (:status r)) ": " (reason (:reason r))) (= :blocked (:status r))))
 
-(defn- deadline-text [{:keys [kind due due-before days]}]
+(defn- deadline-text [{:keys [kind due due-before days note nominal-due]}]
   (case kind
     :within-days (tf :deadline/within {:due due :days days})
     :before (tf :deadline/before {:date due-before})
-    "?"))
+    :promptly (or note (t :deadline/promptly))
+    (:statutory-period :statutory-deadline) (or due (t :deadline/statutory))
+    (if nominal-due (str nominal-due " (" (t :deadline/statutory) ")") "?")))
 
 (defn- place-name [sub]
   (or (some #(get-in % [:pack/subdivisions sub :name]) packs) (str sub)))
@@ -310,44 +343,89 @@
                                                             (:name s) (:name s)
                                                             :else (str s)))))
      (for [src (:sources cand)]
-       (let [st (get checks (:id src))]
-         (h :div {:class "row"}
-            (h :p {:class "muted small"} (tf :source-line {:title (:title src) :issuer (:issuer src) :date (:retrieved-on src)}))
+       (let [st (get checks (:id src))
+             unverified? (= :murakumo-draft-unverified (:retrieval/status src))]
+         (h :div {:class "row wrap"}
+            (h :p {:class "muted small"}
+               (if unverified?
+                 (str (:title src) " (" (:issuer src) " — " (t :unverified-source) ")")
+                 (tf :source-line {:title (:title src) :issuer (:issuer src) :date (or (:retrieved-on src) "-")})))
             (if (verifiable? (:id src))
               (h :button {:type "button" :disabled (= st :verifying) :on {:click #(check-source! (:id src))}} (t :verify))
-              (h :span {:class "muted small"} (t :no-verify)))
+              (h :span {:class "muted small"} (if unverified? (t :unverified-source) (t :no-verify))))
             (when st (h :span {:class (if (#{:verified :verifying} st) "tag" "tag red") :role "status"}
                         (t (if (= st :host-unavailable) :host-unavailable st)))))))
      (for [u (:unknowns cand)] (h :p {:class "muted small"} (str "? " (name u))))))
 
+(def country-options
+  [[:jp :country/jp]
+   [:us :country/us]
+   [:gb :country/gb]
+   [:ee :country/ee]
+   [:ca :country/ca]
+   [:cn :country/cn]
+   [:tw :country/tw]
+   [:de :country/de]
+   [:at :country/at]
+   [:se :country/se]])
+
+(defn- pack-governance-banners [pack]
+  (when pack
+    [(h :div {:class "row wrap"}
+        (h :span {:class "tag"} (t :no-auto-submit))
+        (when (= :murakumo-draft-unverified (:retrieval/status pack))
+          (h :span {:class "tag red"} (t :murakumo-badge)))
+        (when (= :charter-rider-2g (:pack/scrutiny pack))
+          (h :span {:class "tag red"} (t :scrutiny-2g))))
+     (when (seq (:pack/regulated-professions pack))
+       (h :section {:class "card"}
+          (h :h3 {} (t :professions-title))
+          (h :ul {}
+             (for [[_ prof] (:pack/regulated-professions pack)]
+               (h :li {:class "muted small"}
+                  (str (:title prof) " — " (:policy prof)))))))
+     (when (seq (:pack/known-gaps pack))
+       (h :section {:class "card"}
+          (h :h3 {} (t :known-gaps-title))
+          (h :ul {}
+             (for [gap (take 4 (:pack/known-gaps pack))]
+               (h :li {:class "muted small"} gap)))))]))
+
 (defn- shakai-view [{:keys [shakai plan checks packet]}]
   (let [country (:country shakai)
+        pack (pack-of country)
         event (or (:event shakai) :move)
-        subs (into [] (map (fn [[k v]] [k (:name v)]) (:pack/subdivisions (pack-of country))))
+        subs (into [] (map (fn [[k v]] [k (:name v)]) (:pack/subdivisions pack)))
+        sub-opts (cond-> subs
+                   (:pack/requires-subdivision pack) (into [[:none (t :subdivision-none)]])
+                   true (conj [(keyword (name country) "other") (t :other)]))
         put #(do (swap! state assoc-in [:shakai %1] %2) (swap! state assoc :plan nil :packet nil))
         put-country (fn [k]
-                      (let [ks (keys (:pack/subdivisions (pack-of k)))]
+                      (let [p (pack-of k)
+                            ks (keys (:pack/subdivisions p))]
                         (swap! state update :shakai assoc :country k :from (first ks) :to (or (second ks) (first ks)))
                         (swap! state assoc :plan nil :packet nil)))
-        other (keyword (name country) "other")
         date-field (fn [k label-k] (h :label {:class "field"} (h :span {} (t label-k))
                                        (h :input {:type "date" :value (k shakai) :on {:change #(put k (.. % -target -value))}})))]
     [(h :section {:class "card"}
         (h :div {:class "row wrap"}
-           (select event [[:move (t :event/move)] [:birth (t :event/birth)] [:death (t :event/death)]
-                            [:foreign-resident-move (t :event/foreign-resident-move)]] #(put :event %) (t :event))
-           (select country [[:jp (t :country/jp)] [:de (t :country/de)] [:at (t :country/at)] [:se (t :country/se)] [:us (t :country/us)]] put-country "国 / Country")
-           (when (not= :us country)
-             (case event
-               :move [(select (:from shakai) (conj subs [other (t :other)]) #(put :from %) (t :from))
-                      (select (:to shakai) (conj subs [other (t :other)]) #(put :to %) (t :to))]
-               :foreign-resident-move [(select (:to shakai) (conj subs [other (t :other)]) #(put :to %) (t :to))]
-               [(select (:to shakai) (conj subs [other (t :other)]) #(put :to %) (t :place))]))
+           (select event [[:move (t :event/move)] [:tax-return (t :event/tax-return)]
+                          [:birth (t :event/birth)] [:death (t :event/death)]
+                          [:foreign-resident-move (t :event/foreign-resident-move)]] #(put :event %) (t :event))
+           (select country (mapv (fn [[k lk]] [k (t lk)]) country-options) put-country "国 / Country")
+           (case event
+             :move [(select (:from shakai) sub-opts #(put :from %) (t :from))
+                    (select (:to shakai) sub-opts #(put :to %) (t :to))]
+             :foreign-resident-move [(select (:to shakai) sub-opts #(put :to %) (t :to))]
+             [(select (:to shakai) sub-opts #(put :to %) (t :place))])
            (case event
              :birth (date-field :born-on :born-on)
              :death (date-field :died-on :died-on)
+             :tax-return (h :label {:class "field"} (h :span {} (t :tax-year))
+                            (h :input {:type "text" :value (or (:tax-year shakai) "2026")
+                                       :on {:change #(put :tax-year (.. % -target -value))}}))
              (date-field :moved-on :moved-on)))
-        (when (= event :move)
+        (when (contains? #{:move :tax-return} event)
           (h :label {:class "check"}
              (h :input {:type "checkbox" :checked (:confirmed shakai) :on {:change #(put :confirmed (.. % -target -checked))}})
              (t :confirmed)))
@@ -370,6 +448,7 @@
                     [:other-confirmed (t :residence/other-confirmed)]]
                    #(put :residence-status %) (t :residence-status))])
         (h :button {:type "button" :class "primary" :on {:click run-shakai!}} (t :plan)))
+     (pack-governance-banners pack)
      (if (nil? plan)
        (h :p {:class "muted"} (t :intro))
        (if (c/stopped? plan)
@@ -400,16 +479,33 @@
                 (h :button {:type "button" :on {:click make-packet!}} (t :make-packet))])))]))]))
 
 (defn- kaisha-view [{:keys [kaisha kaisha-result checks]}]
-  (let [put #(do (swap! state assoc-in [:kaisha %1] %2) (swap! state assoc :kaisha-result nil))]
+  (let [country (or (:country kaisha) :jp)
+        pack (pack-of country)
+        subs (into [] (map (fn [[k v]] [k (:name v)]) (:pack/subdivisions pack)))
+        sub-opts (cond-> subs
+                   (:pack/requires-subdivision pack) (into [[:none (t :subdivision-none)]]))
+        put #(do (swap! state assoc-in [:kaisha %1] %2) (swap! state assoc :kaisha-result nil))
+        put-country (fn [k]
+                      (let [p (pack-of k)
+                            ks (keys (:pack/subdivisions p))
+                            default-form (if (= :jp k) :kabushiki-kaisha :corporation)]
+                        (swap! state update :kaisha assoc :country k :subdivision (first ks) :form default-form)
+                        (swap! state assoc :kaisha-result nil)))]
     [(h :section {:class "card"}
-        (select (:form kaisha) [[:kabushiki-kaisha (t :form/kk)] [:ippan-shadan (t :form/ippan)]] #(put :form %) (t :form))
-        (h :p {:class "muted"} (str (t :from) ": " (place-name :jp.fixture/city-a) "　" (t :to) ": " (place-name :jp.fixture/city-b)))
+        (h :div {:class "row wrap"}
+           (select country (mapv (fn [[k lk]] [k (t lk)]) country-options) put-country "国 / Country")
+           (when (seq sub-opts)
+             (select (:subdivision kaisha) sub-opts #(put :subdivision %) (t :to)))
+           (select (:form kaisha) [[:kabushiki-kaisha (t :form/kk)]
+                                   [:corporation (t :form/corp)]
+                                   [:ippan-shadan (t :form/ippan)]] #(put :form %) (t :form)))
         (h :label {:class "field"} (h :span {} (t :moved-on))
            (h :input {:type "date" :value (:moved-on kaisha) :on {:change #(put :moved-on (.. % -target -value))}}))
         (h :label {:class "check"}
            (h :input {:type "checkbox" :checked (:rep kaisha) :on {:change #(put :rep (.. % -target -checked))}})
            (t :rep))
         (h :button {:type "button" :class "primary" :on {:click run-kaisha!}} (t :plan)))
+     (pack-governance-banners pack)
      (cond (nil? kaisha-result) nil
            (c/stopped? kaisha-result) (stop-view kaisha-result)
            :else [(banner (t :unreviewed) false)

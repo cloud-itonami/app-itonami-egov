@@ -10,7 +10,7 @@ export const SOURCE_METADATA = {
   "schemaKind": "record-map",
   "formCount": 1,
   "dualMaintenanceMode": "mts-canonical-edn-retained",
-  "generatedAt": "2026-12-07T17:34:20.531Z"
+  "generatedAt": "2026-12-14T15:42:53.259Z"
 } as const;
 
 export const OSDK_OBJECT_API_NAMES = [

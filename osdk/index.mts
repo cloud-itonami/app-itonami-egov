@@ -2,10 +2,10 @@
 export const PILOT_PACKAGE_METADATA = {
   "repoId": "cloud-itonami/app-itonami-egov",
   "scopeGroup": "cloud-itonami",
-  "generatedAt": "2026-12-07T17:34:20.531Z",
-  "moduleCount": 12,
-  "objectCount": 25,
-  "linkCount": 25,
+  "generatedAt": "2026-12-14T15:42:53.259Z",
+  "moduleCount": 17,
+  "objectCount": 36,
+  "linkCount": 36,
   "dualMaintenanceMode": "mts-canonical-edn-retained"
 } as const;
 export const GENERATED_MODULE_PATHS = [
@@ -17,8 +17,13 @@ export const GENERATED_MODULE_PATHS = [
   "data/hermes_profiles_shakai_itonami.osdk.mts",
   "data/hermes_profiles_shakai_yakuwari.osdk.mts",
   "data/seido_at.osdk.mts",
+  "data/seido_ca.osdk.mts",
+  "data/seido_cn.osdk.mts",
   "data/seido_de.osdk.mts",
+  "data/seido_ee.osdk.mts",
+  "data/seido_gb.osdk.mts",
   "data/seido_jp.osdk.mts",
   "data/seido_se.osdk.mts",
+  "data/seido_tw.osdk.mts",
   "data/seido_us.osdk.mts"
 ] as const;
