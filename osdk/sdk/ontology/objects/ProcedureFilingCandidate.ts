@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AdministrativeProcedure } from './AdministrativeProcedure.js';
+import type { MatsuriHandoffPacket } from './MatsuriHandoffPacket.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,131 +18,132 @@ import type {
 
 export namespace ProcedureFilingCandidate {
   export type PropertyKeys =
-    | 'autoSubmitAllowed'
     | 'candidateId'
-    | 'deadlineDue'
-    | 'eventKind'
-    | 'handoffConsentExpires'
-    | 'handoffRecipient'
-    | 'jurisdictionId'
-    | 'packId'
-    | 'principalRef'
+    | 'candidateStatus'
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'deadlineWarning'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'identifiedAt'
+    | 'isDrafted'
+    | 'ontologyVerificationState'
     | 'procedureId'
-    | 'procedureTitle'
-    | 'reviewStatus'
-    | 'sourcesJson'
-    | 'standing'
-    | 'submissionProposal'
-    | 'submitToSummary'
-    | 'unknownsJson';
+    | 'repositoryAnchorId'
+    | 'sourceCitations'
+    | 'uncertaintyFlags'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly procedure: $SingleLinkAccessor<AdministrativeProcedure>;
+    readonly handoffPackets: MatsuriHandoffPacket.ObjectSet;
+    readonly sourceProcedure: $SingleLinkAccessor<AdministrativeProcedure>;
   }
 
   export interface Props {
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'RequiresSubdivision'
-     */
-    readonly autoSubmitAllowed: $PropType['boolean'] | undefined;
-    /**
-     *   property status: undefined
-     *
-     *   display name: 'JurisdictionId'
+     *   display name: 'CandidateId'
      */
     readonly candidateId: $PropType['string'];
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'CandidateStatus'
      */
-    readonly deadlineDue: $PropType['string'] | undefined;
+    readonly candidateStatus: $PropType['string'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly eventKind: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'CreatedAt'
      */
-    readonly handoffConsentExpires: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'DeadlineWarning'
      */
-    readonly handoffRecipient: $PropType['string'] | undefined;
+    readonly deadlineWarning: $PropType['string'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'EgressPermitted'
      */
-    readonly jurisdictionId: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'ExecutionMode'
      */
-    readonly packId: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'GovernanceStatus'
      */
-    readonly principalRef: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'IdentifiedAt'
+     */
+    readonly identifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsDrafted'
+     */
+    readonly isDrafted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProcedureId'
      */
     readonly procedureId: $PropType['string'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly procedureTitle: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'SourceCitations'
      */
-    readonly reviewStatus: $PropType['string'] | undefined;
+    readonly sourceCitations: $PropType['string'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'UncertaintyFlags'
      */
-    readonly sourcesJson: $PropType['string'] | undefined;
+    readonly uncertaintyFlags: $PropType['string'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'UpdatedAt'
      */
-    readonly standing: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'ValidationDigest'
      */
-    readonly submissionProposal: $PropType['string'] | undefined;
-    /**
-     *   property status: undefined
-     *
-     *   display name: 'JurisdictionId'
-     */
-    readonly submitToSummary: $PropType['string'] | undefined;
-    /**
-     *   property status: undefined
-     *
-     *   display name: 'JurisdictionId'
-     */
-    readonly unknownsJson: $PropType['string'] | undefined;
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -172,131 +174,136 @@ export interface ProcedureFilingCandidate extends $ObjectTypeDefinition {
     strictProps: ProcedureFilingCandidate.StrictProps;
     requiredProps: 'candidateId';
     apiName: 'ProcedureFilingCandidate';
-    description: '';
+    description: 'A candidate procedure identified for a citizen or entity based on their situation, with source citations and uncertainty flags.';
     displayName: 'Procedure Filing Candidate';
     icon: {
       type: 'blueprint';
-      name: 'cube';
       color: '#2D72D2';
+      name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
-    links: {
-      procedure: $ObjectMetadata.Link<AdministrativeProcedure, false>;
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
     };
-    pluralDisplayName: 'Procedure Filing Candidates';
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    links: {
+      handoffPackets: $ObjectMetadata.Link<MatsuriHandoffPacket, true>;
+      sourceProcedure: $ObjectMetadata.Link<AdministrativeProcedure, false>;
+    };
+    pluralDisplayName: '';
     primaryKeyApiName: 'candidateId';
     primaryKeyType: 'string';
     properties: {
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'RequiresSubdivision'
-       */
-      autoSubmitAllowed: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: undefined
-       *
-       *   display name: 'JurisdictionId'
+       *   display name: 'CandidateId'
        */
       candidateId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'CandidateStatus'
        */
-      deadlineDue: $PropertyDef<'string', 'nullable', 'single'>;
+      candidateStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'CanonicalTargetId'
        */
-      eventKind: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'CreatedAt'
        */
-      handoffConsentExpires: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'DeadlineWarning'
        */
-      handoffRecipient: $PropertyDef<'string', 'nullable', 'single'>;
+      deadlineWarning: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'EgressPermitted'
        */
-      jurisdictionId: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'ExecutionMode'
        */
-      packId: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'GovernanceStatus'
        */
-      principalRef: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'IdentifiedAt'
+       */
+      identifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsDrafted'
+       */
+      isDrafted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProcedureId'
        */
       procedureId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      procedureTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'SourceCitations'
        */
-      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      sourceCitations: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'UncertaintyFlags'
        */
-      sourcesJson: $PropertyDef<'string', 'nullable', 'single'>;
+      uncertaintyFlags: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'UpdatedAt'
        */
-      standing: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'ValidationDigest'
        */
-      submissionProposal: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: undefined
-       *
-       *   display name: 'JurisdictionId'
-       */
-      submitToSummary: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: undefined
-       *
-       *   display name: 'JurisdictionId'
-       */
-      unknownsJson: $PropertyDef<'string', 'nullable', 'single'>;
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ontology.main.object-type.ProcedureFilingCandidate';
+    rid: 'ri.ProcedureFilingCandidate';
     status: 'ACTIVE';
-    titleProperty: 'procedureTitle';
+    titleProperty: 'candidateId';
     type: 'object';
-    visibility: 'NORMAL';
+    visibility: undefined;
   };
 }
 
@@ -307,6 +314,6 @@ export const ProcedureFilingCandidate = {
   primaryKeyApiName: 'candidateId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ontology.main.object-type.ProcedureFilingCandidate',
+    rid: 'ri.ProcedureFilingCandidate',
   },
 } satisfies ProcedureFilingCandidate & { internalDoNotUseMetadata: { rid: string } } as ProcedureFilingCandidate;

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AdministrativeProcedurePack } from './AdministrativeProcedurePack.js';
+import type { AdministrativeJurisdiction } from './AdministrativeJurisdiction.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,131 +17,131 @@ import type {
 
 export namespace MurakumoPackGenerationRun {
   export type PropertyKeys =
-    | 'autoSubmitAllowed'
-    | 'completionTokens'
-    | 'ednSha256'
-    | 'endpointUrl'
-    | 'generatedAt'
+    | 'canonicalTargetId'
+    | 'completedAt'
+    | 'createdAt'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'isSourceVerified'
     | 'jurisdictionId'
-    | 'latencyMs'
-    | 'mode'
-    | 'modelId'
-    | 'packId'
-    | 'promptSha256'
-    | 'promptTokens'
-    | 'responseSha256'
-    | 'retrievalStatus'
-    | 'reviewStatus'
+    | 'ontologyVerificationState'
+    | 'proceduresGenerated'
+    | 'repositoryAnchorId'
     | 'runId'
-    | 'totalTokens';
+    | 'runStatus'
+    | 'startedAt'
+    | 'targetJurisdiction'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly targetPack: $SingleLinkAccessor<AdministrativeProcedurePack>;
+    readonly jurisdiction: $SingleLinkAccessor<AdministrativeJurisdiction>;
   }
 
   export interface Props {
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'RequiresSubdivision'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly autoSubmitAllowed: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'SubdivisionCount'
+     *   display name: 'CompletedAt'
      */
-    readonly completionTokens: $PropType['integer'] | undefined;
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'CreatedAt'
      */
-    readonly ednSha256: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'EgressPermitted'
      */
-    readonly endpointUrl: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'ExecutionMode'
      */
-    readonly generatedAt: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsSourceVerified'
+     */
+    readonly isSourceVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
      *
      *   display name: 'JurisdictionId'
      */
     readonly jurisdictionId: $PropType['string'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'SubdivisionCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly latencyMs: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'ProceduresGenerated'
      */
-    readonly mode: $PropType['string'] | undefined;
+    readonly proceduresGenerated: $PropType['integer'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly modelId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
-     */
-    readonly packId: $PropType['string'] | undefined;
-    /**
-     *   property status: undefined
-     *
-     *   display name: 'JurisdictionId'
-     */
-    readonly promptSha256: $PropType['string'] | undefined;
-    /**
-     *   property status: undefined
-     *
-     *   display name: 'SubdivisionCount'
-     */
-    readonly promptTokens: $PropType['integer'] | undefined;
-    /**
-     *   property status: undefined
-     *
-     *   display name: 'JurisdictionId'
-     */
-    readonly responseSha256: $PropType['string'] | undefined;
-    /**
-     *   property status: undefined
-     *
-     *   display name: 'JurisdictionId'
-     */
-    readonly retrievalStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: undefined
-     *
-     *   display name: 'JurisdictionId'
-     */
-    readonly reviewStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: undefined
-     *
-     *   display name: 'JurisdictionId'
+     *   display name: 'RunId'
      */
     readonly runId: $PropType['string'];
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'SubdivisionCount'
+     *   display name: 'RunStatus'
      */
-    readonly totalTokens: $PropType['integer'] | undefined;
+    readonly runStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetJurisdiction'
+     */
+    readonly targetJurisdiction: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -172,131 +172,135 @@ export interface MurakumoPackGenerationRun extends $ObjectTypeDefinition {
     strictProps: MurakumoPackGenerationRun.StrictProps;
     requiredProps: 'runId';
     apiName: 'MurakumoPackGenerationRun';
-    description: '';
+    description: 'A record of a Murakumo-driven generation run that produces or updates jurisdiction procedure packs.';
     displayName: 'Murakumo Pack Generation Run';
     icon: {
       type: 'blueprint';
-      name: 'cube';
       color: '#2D72D2';
+      name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
-    links: {
-      targetPack: $ObjectMetadata.Link<AdministrativeProcedurePack, false>;
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
     };
-    pluralDisplayName: 'Murakumo Pack Generation Runs';
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    links: {
+      jurisdiction: $ObjectMetadata.Link<AdministrativeJurisdiction, false>;
+    };
+    pluralDisplayName: '';
     primaryKeyApiName: 'runId';
     primaryKeyType: 'string';
     properties: {
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'RequiresSubdivision'
+       *   display name: 'CanonicalTargetId'
        */
-      autoSubmitAllowed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'SubdivisionCount'
+       *   display name: 'CompletedAt'
        */
-      completionTokens: $PropertyDef<'integer', 'nullable', 'single'>;
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'CreatedAt'
        */
-      ednSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'EgressPermitted'
        */
-      endpointUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'ExecutionMode'
        */
-      generatedAt: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsSourceVerified'
+       */
+      isSourceVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
        *
        *   display name: 'JurisdictionId'
        */
       jurisdictionId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'SubdivisionCount'
+       *   display name: 'OntologyVerificationState'
        */
-      latencyMs: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'ProceduresGenerated'
        */
-      mode: $PropertyDef<'string', 'nullable', 'single'>;
+      proceduresGenerated: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      modelId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
-       */
-      packId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: undefined
-       *
-       *   display name: 'JurisdictionId'
-       */
-      promptSha256: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: undefined
-       *
-       *   display name: 'SubdivisionCount'
-       */
-      promptTokens: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: undefined
-       *
-       *   display name: 'JurisdictionId'
-       */
-      responseSha256: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: undefined
-       *
-       *   display name: 'JurisdictionId'
-       */
-      retrievalStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: undefined
-       *
-       *   display name: 'JurisdictionId'
-       */
-      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: undefined
-       *
-       *   display name: 'JurisdictionId'
+       *   display name: 'RunId'
        */
       runId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'SubdivisionCount'
+       *   display name: 'RunStatus'
        */
-      totalTokens: $PropertyDef<'integer', 'nullable', 'single'>;
+      runStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetJurisdiction'
+       */
+      targetJurisdiction: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ontology.main.object-type.MurakumoPackGenerationRun';
+    rid: 'ri.MurakumoPackGenerationRun';
     status: 'ACTIVE';
     titleProperty: 'runId';
     type: 'object';
-    visibility: 'NORMAL';
+    visibility: undefined;
   };
 }
 
@@ -307,6 +311,6 @@ export const MurakumoPackGenerationRun = {
   primaryKeyApiName: 'runId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ontology.main.object-type.MurakumoPackGenerationRun',
+    rid: 'ri.MurakumoPackGenerationRun',
   },
 } satisfies MurakumoPackGenerationRun & { internalDoNotUseMetadata: { rid: string } } as MurakumoPackGenerationRun;

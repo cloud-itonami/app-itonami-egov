@@ -1,8 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AdministrativeProcedurePack } from './AdministrativeProcedurePack.js';
+import type { AdministrativeProcedure } from './AdministrativeProcedure.js';
 import type { RegulatedProfessionBoundary } from './RegulatedProfessionBoundary.js';
+import type { MurakumoPackGenerationRun } from './MurakumoPackGenerationRun.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,76 +21,121 @@ import type {
 
 export namespace AdministrativeJurisdiction {
   export type PropertyKeys =
-    | 'autoSubmitAllowed'
-    | 'countryCode'
-    | 'displayName'
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'isActive'
+    | 'jurisdictionCode'
     | 'jurisdictionId'
-    | 'language'
-    | 'requiresSubdivision'
-    | 'reviewStatus'
-    | 'scrutinyLevel'
-    | 'subdivisionCount';
+    | 'jurisdictionName'
+    | 'lastSyncedAt'
+    | 'ontologyVerificationState'
+    | 'packStatus'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly procedurePacks: AdministrativeProcedurePack.ObjectSet;
-    readonly regulatedProfessionBoundaries: RegulatedProfessionBoundary.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly generationRuns: MurakumoPackGenerationRun.ObjectSet;
+    readonly procedures: AdministrativeProcedure.ObjectSet;
+    readonly professionBoundaries: RegulatedProfessionBoundary.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'RequiresSubdivision'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly autoSubmitAllowed: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'CreatedAt'
      */
-    readonly countryCode: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'EgressPermitted'
      */
-    readonly displayName: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'JurisdictionCode'
+     */
+    readonly jurisdictionCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
      *
      *   display name: 'JurisdictionId'
      */
     readonly jurisdictionId: $PropType['string'];
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'JurisdictionName'
      */
-    readonly language: $PropType['string'] | undefined;
+    readonly jurisdictionName: $PropType['string'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'RequiresSubdivision'
+     *   display name: 'LastSyncedAt'
      */
-    readonly requiresSubdivision: $PropType['boolean'] | undefined;
+    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reviewStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'PackStatus'
      */
-    readonly scrutinyLevel: $PropType['string'] | undefined;
+    readonly packStatus: $PropType['string'] | undefined;
     /**
-     *   property status: undefined
+     *   property status: active
      *
-     *   display name: 'SubdivisionCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly subdivisionCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -118,84 +166,127 @@ export interface AdministrativeJurisdiction extends $ObjectTypeDefinition {
     strictProps: AdministrativeJurisdiction.StrictProps;
     requiredProps: 'jurisdictionId';
     apiName: 'AdministrativeJurisdiction';
-    description: '';
+    description: 'A jurisdiction (country or sub-national region) covered by the Itonami e-Gov system, represented by a seido EDN pack.';
     displayName: 'Administrative Jurisdiction';
     icon: {
       type: 'blueprint';
-      name: 'cube';
       color: '#2D72D2';
+      name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
-    links: {
-      procedurePacks: $ObjectMetadata.Link<AdministrativeProcedurePack, true>;
-      regulatedProfessionBoundaries: $ObjectMetadata.Link<RegulatedProfessionBoundary, true>;
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
     };
-    pluralDisplayName: 'Administrative Jurisdictions';
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      generationRuns: $ObjectMetadata.Link<MurakumoPackGenerationRun, true>;
+      procedures: $ObjectMetadata.Link<AdministrativeProcedure, true>;
+      professionBoundaries: $ObjectMetadata.Link<RegulatedProfessionBoundary, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+    };
+    pluralDisplayName: '';
     primaryKeyApiName: 'jurisdictionId';
     primaryKeyType: 'string';
     properties: {
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'RequiresSubdivision'
+       *   display name: 'CanonicalTargetId'
        */
-      autoSubmitAllowed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'CreatedAt'
        */
-      countryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'EgressPermitted'
        */
-      displayName: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'JurisdictionCode'
+       */
+      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
        *
        *   display name: 'JurisdictionId'
        */
       jurisdictionId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'JurisdictionName'
        */
-      language: $PropertyDef<'string', 'nullable', 'single'>;
+      jurisdictionName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'RequiresSubdivision'
+       *   display name: 'LastSyncedAt'
        */
-      requiresSubdivision: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'OntologyVerificationState'
        */
-      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'PackStatus'
        */
-      scrutinyLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      packStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: undefined
+       *   property status: active
        *
-       *   display name: 'SubdivisionCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      subdivisionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ontology.main.object-type.AdministrativeJurisdiction';
+    rid: 'ri.AdministrativeJurisdiction';
     status: 'ACTIVE';
-    titleProperty: 'displayName';
+    titleProperty: 'jurisdictionId';
     type: 'object';
-    visibility: 'NORMAL';
+    visibility: undefined;
   };
 }
 
@@ -206,6 +297,6 @@ export const AdministrativeJurisdiction = {
   primaryKeyApiName: 'jurisdictionId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ontology.main.object-type.AdministrativeJurisdiction',
+    rid: 'ri.AdministrativeJurisdiction',
   },
 } satisfies AdministrativeJurisdiction & { internalDoNotUseMetadata: { rid: string } } as AdministrativeJurisdiction;

@@ -1,0 +1,48 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-egov
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.itonamiegov.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-egov")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 6)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 1031)
+    (:md/sha256 "27077ebbb72ed42c49c9bea1751e6e6d0924cdd1730ef855b9bfc19d200ac79e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 5735)
+    (:md/sha256 "4e87108f16f981c93e42fa922ba9db45489d54688d8e733ef734fe48f24bbd5c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/sources/procurement-2026-11.md")
+    (:md/role :doc)
+    (:md/bytes 13719)
+    (:md/sha256 "09d1e1b4232ab6bfd9921198698ef427c28d44948c62cca49d5ee840c12c019e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "hermes/profiles/kaisha/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 1919)
+    (:md/sha256 "4fb8ba6ae1ed1cd935b9ab8e7af97756662693864fce89c140bfcd3938a13dd7"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "hermes/profiles/matsuri/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 1921)
+    (:md/sha256 "23acc35b13b42c81ce1264804dbb3716e515a2b3bec0262b08481a75ee56addf"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "hermes/profiles/shakai/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2515)
+    (:md/sha256 "d13579bb62870f5e7c49c749573cef7f6cbf8cf152bd617733e36c2644dde2a1"))
+
+)

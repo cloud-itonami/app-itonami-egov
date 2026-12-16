@@ -1,7 +1,7 @@
-export type $ExpectedClientVersion = '2.105.0';
-export const $osdkMetadata = { extraUserAgent: 'app-itonami-egov-osdk/1.0.0' };
+export type $ExpectedClientVersion = '2.96.0';
+export const $osdkMetadata = { extraUserAgent: '@itonami/itonami-egov-osdk/1' };
 
-export const $ontologyRid = 'ri.ontology.main.ontology.itonami-egov-7jurisdictions';
+export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-egov-v1';
 /**
  * The RID of the Foundry branch this SDK was generated against, or
  * `undefined` if it was generated against the main branch.

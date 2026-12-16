@@ -11,153 +11,153 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateJurisdictionPackViaMurakumo {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    autoSubmitAllowed: {
-      displayName: 'RequiresSubdivision';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    completedAt: {
+      displayName: 'CompletedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    egressPermitted: {
+      displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    completionTokens: {
-      displayName: 'SubdivisionCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    ednSha256: {
-      displayName: 'JurisdictionId';
+    executionMode: {
+      displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    endpointUrl: {
-      displayName: 'JurisdictionId';
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    generatedAt: {
-      displayName: 'JurisdictionId';
+    isSourceVerified: {
+      displayName: 'IsSourceVerified';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'boolean';
     };
     jurisdictionId: {
       displayName: 'JurisdictionId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    latencyMs: {
-      displayName: 'SubdivisionCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    proceduresGenerated: {
+      displayName: 'ProceduresGenerated';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    mode: {
-      displayName: 'JurisdictionId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    modelId: {
-      displayName: 'JurisdictionId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    packId: {
-      displayName: 'JurisdictionId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    promptSha256: {
-      displayName: 'JurisdictionId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    promptTokens: {
-      displayName: 'SubdivisionCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    responseSha256: {
-      displayName: 'JurisdictionId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    retrievalStatus: {
-      displayName: 'JurisdictionId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    reviewStatus: {
-      displayName: 'JurisdictionId';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     runId: {
-      displayName: 'JurisdictionId';
+      displayName: 'RunId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    totalTokens: {
-      displayName: 'SubdivisionCount';
+    runStatus: {
+      displayName: 'RunStatus';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    startedAt: {
+      displayName: 'StartedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    targetJurisdiction: {
+      displayName: 'TargetJurisdiction';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    validationDigest: {
+      displayName: 'ValidationDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
   };
 
   /**
-   * Fail-closed Murakumo loopback pack generation action. Stamps reviewStatus=unreviewed, retrievalStatus=murakumo-draft-unverified, autoSubmitAllowed=false, and blocks non-loopback endpoints unless reviewed.
+   * Initiates a Murakumo-driven generation run for a target jurisdiction, creating or updating administrative procedures from primary sources.
    */
   export interface Params {
-    readonly autoSubmitAllowed: ActionParam.PrimitiveType<'boolean'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly completionTokens: ActionParam.PrimitiveType<'integer'>;
+    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly ednSha256: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly endpointUrl: ActionParam.PrimitiveType<'string'>;
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly generatedAt: ActionParam.PrimitiveType<'string'>;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly jurisdictionId: ActionParam.PrimitiveType<'string'>;
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly latencyMs: ActionParam.PrimitiveType<'integer'>;
+    readonly isSourceVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly mode: ActionParam.PrimitiveType<'string'>;
+    readonly jurisdictionId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly modelId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly packId: ActionParam.PrimitiveType<'string'>;
+    readonly proceduresGenerated: ActionParam.PrimitiveType<'integer'>;
 
-    readonly promptSha256: ActionParam.PrimitiveType<'string'>;
-
-    readonly promptTokens: ActionParam.PrimitiveType<'integer'>;
-
-    readonly responseSha256: ActionParam.PrimitiveType<'string'>;
-
-    readonly retrievalStatus: ActionParam.PrimitiveType<'string'>;
-
-    readonly reviewStatus: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly runId: ActionParam.PrimitiveType<'string'>;
 
-    readonly totalTokens: ActionParam.PrimitiveType<'integer'>;
+    readonly runStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly targetJurisdiction: ActionParam.PrimitiveType<'string'>;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Fail-closed Murakumo loopback pack generation action. Stamps reviewStatus=unreviewed, retrievalStatus=murakumo-draft-unverified, autoSubmitAllowed=false, and blocks non-loopback endpoints unless reviewed.
+     * Initiates a Murakumo-driven generation run for a target jurisdiction, creating or updating administrative procedures from primary sources.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateJurisdictionPackViaMurakumo.Params,
@@ -172,29 +172,34 @@ export namespace generateJurisdictionPackViaMurakumo {
 }
 
 /**
- * Fail-closed Murakumo loopback pack generation action. Stamps reviewStatus=unreviewed, retrievalStatus=murakumo-draft-unverified, autoSubmitAllowed=false, and blocks non-loopback endpoints unless reviewed.
- * @param {ActionParam.PrimitiveType<"boolean">} autoSubmitAllowed
- * @param {ActionParam.PrimitiveType<"integer">} completionTokens
- * @param {ActionParam.PrimitiveType<"string">} ednSha256
- * @param {ActionParam.PrimitiveType<"string">} endpointUrl
- * @param {ActionParam.PrimitiveType<"string">} generatedAt
- * @param {ActionParam.PrimitiveType<"string">} jurisdictionId
- * @param {ActionParam.PrimitiveType<"integer">} latencyMs
- * @param {ActionParam.PrimitiveType<"string">} mode
- * @param {ActionParam.PrimitiveType<"string">} modelId
- * @param {ActionParam.PrimitiveType<"string">} packId
- * @param {ActionParam.PrimitiveType<"string">} promptSha256
- * @param {ActionParam.PrimitiveType<"integer">} promptTokens
- * @param {ActionParam.PrimitiveType<"string">} responseSha256
- * @param {ActionParam.PrimitiveType<"string">} retrievalStatus
- * @param {ActionParam.PrimitiveType<"string">} reviewStatus
+ * Initiates a Murakumo-driven generation run for a target jurisdiction, creating or updating administrative procedures from primary sources.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isSourceVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [jurisdictionId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} proceduresGenerated
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} runId
- * @param {ActionParam.PrimitiveType<"integer">} totalTokens
+ * @param {ActionParam.PrimitiveType<"string">} runStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
+ * @param {ActionParam.PrimitiveType<"string">} targetJurisdiction
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface generateJurisdictionPackViaMurakumo extends ActionDefinition<generateJurisdictionPackViaMurakumo.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateJurisdictionPackViaMurakumo';
-    description: 'Fail-closed Murakumo loopback pack generation action. Stamps reviewStatus=unreviewed, retrievalStatus=murakumo-draft-unverified, autoSubmitAllowed=false, and blocks non-loopback endpoints unless reviewed.';
+    description: 'Initiates a Murakumo-driven generation run for a target jurisdiction, creating or updating administrative procedures from primary sources.';
     displayName: 'Generate Jurisdiction Pack via Murakumo';
     modifiedEntities: {
       MurakumoPackGenerationRun: {
@@ -203,7 +208,7 @@ export interface generateJurisdictionPackViaMurakumo extends ActionDefinition<ge
       };
     };
     parameters: generateJurisdictionPackViaMurakumo.ParamsDefinition;
-    rid: 'ri.ontology.main.action-type.generate-jurisdiction-pack-via-murakumo';
+    rid: 'ri.action.generate-jurisdiction-pack-via-murakumo';
     status: 'ACTIVE';
     type: 'action';
     unsanitizedApiName: 'generate-jurisdiction-pack-via-murakumo';
