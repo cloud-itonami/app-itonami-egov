@@ -7,42 +7,37 @@ import type {
   ApplyBatchActionOptions,
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
+import type { AdministrativeProcedurePack } from '../objects/AdministrativeProcedurePack.js';
 
 export namespace recordPrimarySourceVerification {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    canonicalTargetId: {
-      displayName: 'CanonicalTargetId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    createdAt: {
-      displayName: 'CreatedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    deadlineDays: {
-      displayName: 'DeadlineDays';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    egressPermitted: {
-      displayName: 'EgressPermitted';
+    autoSubmitAllowed: {
+      displayName: 'RequiresSubdivision';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    checkedOn: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    governanceStatus: {
-      displayName: 'GovernanceStatus';
+    generationEngine: {
+      displayName: 'JurisdictionId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    generationPromptSha256: {
+      displayName: 'JurisdictionId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    generationResponseSha256: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -50,65 +45,83 @@ export namespace recordPrimarySourceVerification {
     jurisdictionId: {
       displayName: 'JurisdictionId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
-    legalBasis: {
-      displayName: 'LegalBasis';
+    knownGapsJson: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    ontologyVerificationState: {
-      displayName: 'OntologyVerificationState';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    procedureId: {
-      displayName: 'ProcedureId';
+    language: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    procedureName: {
-      displayName: 'ProcedureName';
+    objectToModifyParameter: {
+      displayName: 'Modify object';
+      multiplicity: false;
+      nullable: false;
+      type: ActionMetadata.DataType.Object<AdministrativeProcedurePack>;
+    };
+    relatedAppsJson: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    repositoryAnchorId: {
-      displayName: 'RepositoryAnchorId';
+    requiresSubdivision: {
+      displayName: 'RequiresSubdivision';
       multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    requiresExpertise: {
-      displayName: 'RequiresExpertise';
-      multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    sourceRetrievedAt: {
-      displayName: 'SourceRetrievedAt';
+    retrievalStatus: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    sourceSha256: {
-      displayName: 'SourceSha256';
-      multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
-    updatedAt: {
-      displayName: 'UpdatedAt';
+    reviewBy: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
-    validationDigest: {
-      displayName: 'ValidationDigest';
+    reviewedOn: {
+      displayName: 'JurisdictionId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    reviewer: {
+      displayName: 'JurisdictionId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    reviewStatus: {
+      displayName: 'JurisdictionId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    scrutinyLevel: {
+      displayName: 'JurisdictionId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    sourceSha256: {
+      displayName: 'JurisdictionId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    version: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -116,48 +129,52 @@ export namespace recordPrimarySourceVerification {
   };
 
   /**
-   * Records a verification event for an administrative procedure's primary source, updating the source SHA-256 hash and retrieval timestamp.
+   * Records verified primary statute SHA-256 and human reviewer sign-off. Fails closed if reviewStatus=reviewed is requested without verified primary source SHA-256 and a human reviewer.
    */
   export interface Params {
-    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly autoSubmitAllowed: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly checkedOn: ActionParam.PrimitiveType<'string'>;
 
-    readonly deadlineDays: ActionParam.PrimitiveType<'integer'>;
+    readonly generationEngine: ActionParam.PrimitiveType<'string'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly generationPromptSha256: ActionParam.PrimitiveType<'string'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly generationResponseSha256: ActionParam.PrimitiveType<'string'>;
 
-    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+    readonly jurisdictionId: ActionParam.PrimitiveType<'string'>;
 
-    readonly jurisdictionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly knownGapsJson: ActionParam.PrimitiveType<'string'>;
 
-    readonly legalBasis: ActionParam.PrimitiveType<'string'>;
+    readonly language: ActionParam.PrimitiveType<'string'>;
 
-    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+    readonly objectToModifyParameter: ActionParam.ObjectType<AdministrativeProcedurePack>;
 
-    readonly procedureId: ActionParam.PrimitiveType<'string'>;
+    readonly relatedAppsJson: ActionParam.PrimitiveType<'string'>;
 
-    readonly procedureName: ActionParam.PrimitiveType<'string'>;
+    readonly requiresSubdivision: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly retrievalStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly requiresExpertise?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly reviewBy: ActionParam.PrimitiveType<'string'>;
 
-    readonly sourceRetrievedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly reviewedOn: ActionParam.PrimitiveType<'string'>;
 
-    readonly sourceSha256?: ActionParam.PrimitiveType<'string'> | null;
+    readonly reviewer: ActionParam.PrimitiveType<'string'>;
 
-    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly reviewStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+    readonly scrutinyLevel: ActionParam.PrimitiveType<'string'>;
+
+    readonly sourceSha256: ActionParam.PrimitiveType<'string'>;
+
+    readonly version: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a verification event for an administrative procedure's primary source, updating the source SHA-256 hash and retrieval timestamp.
+     * Records verified primary statute SHA-256 and human reviewer sign-off. Fails closed if reviewStatus=reviewed is requested without verified primary source SHA-256 and a human reviewer.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordPrimarySourceVerification.Params,
@@ -172,43 +189,40 @@ export namespace recordPrimarySourceVerification {
 }
 
 /**
- * Records a verification event for an administrative procedure's primary source, updating the source SHA-256 hash and retrieval timestamp.
- *
- * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
- * can change the behavior of the applied action. If prefills are configured, null prevents them
- * from being applied. If a parameter modifies an object's property, null will clear the data from
- * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
- * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} deadlineDays
- * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [jurisdictionId]
- * @param {ActionParam.PrimitiveType<"string">} legalBasis
- * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
- * @param {ActionParam.PrimitiveType<"string">} procedureId
- * @param {ActionParam.PrimitiveType<"string">} procedureName
- * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
- * @param {ActionParam.PrimitiveType<"boolean">} [requiresExpertise]
- * @param {ActionParam.PrimitiveType<"timestamp">} [sourceRetrievedAt]
- * @param {ActionParam.PrimitiveType<"string">} [sourceSha256]
- * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * Records verified primary statute SHA-256 and human reviewer sign-off. Fails closed if reviewStatus=reviewed is requested without verified primary source SHA-256 and a human reviewer.
+ * @param {ActionParam.PrimitiveType<"boolean">} autoSubmitAllowed
+ * @param {ActionParam.PrimitiveType<"string">} checkedOn
+ * @param {ActionParam.PrimitiveType<"string">} generationEngine
+ * @param {ActionParam.PrimitiveType<"string">} generationPromptSha256
+ * @param {ActionParam.PrimitiveType<"string">} generationResponseSha256
+ * @param {ActionParam.PrimitiveType<"string">} jurisdictionId
+ * @param {ActionParam.PrimitiveType<"string">} knownGapsJson
+ * @param {ActionParam.PrimitiveType<"string">} language
+ * @param {ActionParam.ObjectType<AdministrativeProcedurePack>} objectToModifyParameter
+ * @param {ActionParam.PrimitiveType<"string">} relatedAppsJson
+ * @param {ActionParam.PrimitiveType<"boolean">} requiresSubdivision
+ * @param {ActionParam.PrimitiveType<"string">} retrievalStatus
+ * @param {ActionParam.PrimitiveType<"string">} reviewBy
+ * @param {ActionParam.PrimitiveType<"string">} reviewedOn
+ * @param {ActionParam.PrimitiveType<"string">} reviewer
+ * @param {ActionParam.PrimitiveType<"string">} reviewStatus
+ * @param {ActionParam.PrimitiveType<"string">} scrutinyLevel
+ * @param {ActionParam.PrimitiveType<"string">} sourceSha256
+ * @param {ActionParam.PrimitiveType<"string">} version
  */
 export interface recordPrimarySourceVerification extends ActionDefinition<recordPrimarySourceVerification.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordPrimarySourceVerification';
-    description: "Records a verification event for an administrative procedure's primary source, updating the source SHA-256 hash and retrieval timestamp.";
+    description: 'Records verified primary statute SHA-256 and human reviewer sign-off. Fails closed if reviewStatus=reviewed is requested without verified primary source SHA-256 and a human reviewer.';
     displayName: 'Record Primary Source Verification';
     modifiedEntities: {
-      AdministrativeProcedure: {
-        created: true;
-        modified: false;
+      AdministrativeProcedurePack: {
+        created: false;
+        modified: true;
       };
     };
     parameters: recordPrimarySourceVerification.ParamsDefinition;
-    rid: 'ri.action.record-primary-source-verification';
+    rid: 'ri.ontology.main.action-type.record-primary-source-verification';
     status: 'ACTIVE';
     type: 'action';
     unsanitizedApiName: 'record-primary-source-verification';

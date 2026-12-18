@@ -1,0 +1,298 @@
+; Pure Kotoba S-form Companion Ontology for 7-Jurisdiction Administrative Procedures (AWAI-4437).
+;
+; Conforms strictly to kotoba/oac/v1 pure S-form syntax (matching cloud-itonami/itonami
+; ontology/fast-sandbox-ontology.kotoba):
+;   - Zero EDN reader tags (#inst, #uuid, etc.)
+;   - Zero Clojure reader macros
+;   - Data != Authority (declaring classes, relations, actions, or invariants grants zero authority)
+;
+; Primary Executable OSDK otehon SSOT (P0): osdk/domain-ontology.mts + osdk/runtime.mts
+; Aligned 1-to-1 with every ObjectType, LinkType, ActionType, and fail-closed invariant.
+
+(ontology itonami.egov.seven-jurisdictions.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:issue "AWAI-4437")
+  (:parent-issue "AWAI-155")
+  (:authority "cloud-itonami/app-itonami-egov")
+  (:iri-base "https://itonami.cloud/ns/egov#")
+  (:prefixes
+    {:egov   "https://itonami.cloud/ns/egov#"
+     :kotoba "https://kotoba-lang.org/ns/kotoba#"})
+
+  ; ============================================================================
+  ; 1. Classes / ObjectTypes (1-to-1 with osdk/domain-ontology.mts)
+  ; ============================================================================
+
+  (class :egov/AdministrativeJurisdiction
+    (:extends [:kotoba/Resource])
+    (:implements [])
+    (:identity-kind :kotoba/Keyword)
+    (:iri-template "https://itonami.cloud/ns/egov#jurisdiction/{jurisdiction-id}")
+    (:required [:egov/jurisdiction-id
+                :egov/country-code
+                :egov/display-name
+                :egov/language
+                :egov/requires-subdivision
+                :egov/review-status
+                :egov/auto-submit-allowed])
+    (:optional [:egov/scrutiny-level :egov/subdivision-count])
+    (:meaning "Target administrative jurisdiction (JP, US, GB, EE, CA, CN, TW, plus existing SE, DE, AT). Never confers filing or legal authority."))
+
+  (class :egov/AdministrativeProcedurePack
+    (:extends [:kotoba/Artifact])
+    (:implements [:kotoba/ContentAddressed])
+    (:identity-kind :kotoba/Keyword)
+    (:iri-template "https://itonami.cloud/ns/egov#pack/{pack-id}")
+    (:required [:egov/pack-id
+                :egov/jurisdiction-id
+                :egov/version
+                :egov/checked-on
+                :egov/review-by
+                :egov/review-status
+                :egov/retrieval-status
+                :egov/auto-submit-allowed])
+    (:optional [:egov/reviewer
+                :egov/reviewed-on
+                :egov/scrutiny-level
+                :egov/generation-engine
+                :egov/generation-prompt-sha256
+                :egov/generation-response-sha256
+                :egov/source-sha256])
+    (:meaning "Versioned jurisdiction procedure pack carrying freshness window, review state, primary source verification status, and known gaps."))
+
+  (class :egov/AdministrativeProcedure
+    (:extends [:kotoba/Resource])
+    (:implements [])
+    (:identity-kind :kotoba/Keyword)
+    (:iri-template "https://itonami.cloud/ns/egov#procedure/{procedure-id}")
+    (:required [:egov/procedure-id
+                :egov/pack-id
+                :egov/jurisdiction-id
+                :egov/procedure-title
+                :egov/subject
+                :egov/deadline-kind
+                :egov/retrieval-status])
+    (:optional [:egov/deadline-days :egov/deadline-anchor :egov/forms :egov/unknowns])
+    (:meaning "Single administrative filing procedure definition inside an AdministrativeProcedurePack."))
+
+  (class :egov/ProcedureFilingCandidate
+    (:extends [:kotoba/Artifact])
+    (:implements [])
+    (:identity-kind :kotoba/Keyword)
+    (:iri-template "https://itonami.cloud/ns/egov#candidate/{candidate-id}")
+    (:required [:egov/candidate-id
+                :egov/procedure-id
+                :egov/pack-id
+                :egov/jurisdiction-id
+                :egov/principal-ref
+                :egov/standing
+                :egov/submission-proposal
+                :egov/auto-submit-allowed])
+    (:optional [:egov/deadline-due :egov/handoff-recipient :egov/handoff-consent-expires])
+    (:meaning "Candidate-only administrative filing proposal for Shakai/Kaisha/Matsuri. Standing is always :candidate; never a legal determination or auto-submission."))
+
+  (class :egov/MurakumoPackGenerationRun
+    (:extends [:kotoba/Artifact])
+    (:implements [:kotoba/ContentAddressed])
+    (:identity-kind :kotoba/Keyword)
+    (:iri-template "https://itonami.cloud/ns/egov#murakumo-run/{run-id}")
+    (:required [:egov/run-id
+                :egov/pack-id
+                :egov/jurisdiction-id
+                :egov/mode
+                :egov/endpoint-url
+                :egov/model-id
+                :egov/prompt-sha256
+                :egov/response-sha256
+                :egov/review-status
+                :egov/retrieval-status
+                :egov/auto-submit-allowed])
+    (:optional [:egov/latency-ms :egov/total-tokens :egov/edn-sha256])
+    (:meaning "Secret-free causal receipt for a live Murakumo qwen4-35b-a3b pack generation run over reviewed loopback 127.0.0.1:18236."))
+
+  (class :egov/RegulatedProfessionBoundary
+    (:extends [:kotoba/Resource])
+    (:implements [])
+    (:identity-kind :kotoba/Keyword)
+    (:iri-template "https://itonami.cloud/ns/egov#profession-boundary/{boundary-id}")
+    (:required [:egov/boundary-id
+                :egov/jurisdiction-id
+                :egov/pack-id
+                :egov/title
+                :egov/statute-citation
+                :egov/policy-text])
+    (:optional [:egov/monopoly-scope])
+    (:meaning "Statutory monopoly boundary (UPL, reserved legal activities, tax representation, notary/signing rules) enforced per jurisdiction."))
+
+  ; ============================================================================
+  ; 2. Relations / LinkTypes (1-to-1 with osdk/domain-ontology.mts)
+  ; ============================================================================
+
+  (relation :egov/jurisdiction-to-packs
+    (:domain :egov/AdministrativeJurisdiction)
+    (:range :egov/AdministrativeProcedurePack)
+    (:cardinality :one-to-many)
+    (:direction :directed)
+    (:inverse :egov/jurisdiction)
+    (:roles {:jurisdiction :egov/AdministrativeJurisdiction :pack :egov/AdministrativeProcedurePack})
+    (:meaning "Associates a jurisdiction with its administrative procedure packs."))
+
+  (relation :egov/pack-to-procedures
+    (:domain :egov/AdministrativeProcedurePack)
+    (:range :egov/AdministrativeProcedure)
+    (:cardinality :one-to-many)
+    (:direction :directed)
+    (:inverse :egov/procedure-pack)
+    (:roles {:pack :egov/AdministrativeProcedurePack :procedure :egov/AdministrativeProcedure})
+    (:meaning "Associates a procedure pack with the procedures it defines."))
+
+  (relation :egov/procedure-to-candidates
+    (:domain :egov/AdministrativeProcedure)
+    (:range :egov/ProcedureFilingCandidate)
+    (:cardinality :one-to-many)
+    (:direction :directed)
+    (:inverse :egov/procedure)
+    (:roles {:procedure :egov/AdministrativeProcedure :candidate :egov/ProcedureFilingCandidate})
+    (:meaning "Associates a procedure definition with candidate-only evaluations produced from fictional or user facts."))
+
+  (relation :egov/pack-to-generation-runs
+    (:domain :egov/AdministrativeProcedurePack)
+    (:range :egov/MurakumoPackGenerationRun)
+    (:cardinality :one-to-many)
+    (:direction :directed)
+    (:inverse :egov/target-pack)
+    (:roles {:pack :egov/AdministrativeProcedurePack :run :egov/MurakumoPackGenerationRun})
+    (:meaning "Links a procedure pack to its Murakumo generation run audit receipts."))
+
+  (relation :egov/jurisdiction-to-profession-boundaries
+    (:domain :egov/AdministrativeJurisdiction)
+    (:range :egov/RegulatedProfessionBoundary)
+    (:cardinality :one-to-many)
+    (:direction :directed)
+    (:inverse :egov/jurisdiction)
+    (:roles {:jurisdiction :egov/AdministrativeJurisdiction :boundary :egov/RegulatedProfessionBoundary})
+    (:meaning "Links a jurisdiction to its statutory UPL / tax / notary monopoly boundaries."))
+
+  ; ============================================================================
+  ; 3. Fail-Closed Kinetic Actions (1-to-1 with osdk/domain-ontology.mts)
+  ; ============================================================================
+
+  (action :egov/generate-jurisdiction-pack-via-murakumo
+    (:params [[:jurisdiction-id :egov/AdministrativeJurisdiction]
+              [:endpoint-url :kotoba/String]
+              [:mode :kotoba/Keyword]])
+    (:reads [:egov/AdministrativeJurisdiction])
+    (:writes [:egov/AdministrativeProcedurePack :egov/MurakumoPackGenerationRun])
+    (:effect-row #{:murakumo/loopback-infer :pack/draft-write})
+    (:capabilities #{:egov/murakumo-loopback-generate})
+    (:consistency :validated)
+    (:modes #{:validate-only :validate-and-execute})
+    (:receipt-required true)
+    (:authority-source :host-grant-intersection)
+    (:meaning "Invokes reviewed loopback Murakumo (127.0.0.1:18236) to draft an unreviewed procedure pack with zero fabricated statute digests."))
+
+  (action :egov/evaluate-procedure-candidates
+    (:params [[:pack-id :egov/AdministrativeProcedurePack]
+              [:principal-ref :kotoba/String]
+              [:event-kind :kotoba/Keyword]])
+    (:reads [:egov/AdministrativeJurisdiction :egov/AdministrativeProcedurePack :egov/AdministrativeProcedure :egov/RegulatedProfessionBoundary])
+    (:writes [:egov/ProcedureFilingCandidate])
+    (:effect-row #{:egov/evaluate-candidates})
+    (:capabilities #{:egov/plan})
+    (:consistency :validated)
+    (:modes #{:validate-only :validate-and-execute})
+    (:receipt-required true)
+    (:authority-source :host-grant-intersection)
+    (:meaning "Evaluates candidate-only procedures with deadlines, sources, unknowns, and regulated-profession warnings without ever submitting."))
+
+  (action :egov/create-matsuri-handoff-packet
+    (:params [[:candidate-id :egov/ProcedureFilingCandidate]
+              [:recipient :kotoba/String]
+              [:consent-expires :kotoba/Iso8601Date]])
+    (:reads [:egov/ProcedureFilingCandidate])
+    (:writes [:egov/ProcedureFilingCandidate])
+    (:effect-row #{:egov/prepare-handoff})
+    (:capabilities #{:egov/share-minimal-packet})
+    (:consistency :validated)
+    (:modes #{:validate-only :validate-and-execute})
+    (:receipt-required true)
+    (:authority-source :host-grant-intersection)
+    (:meaning "Constructs a consent-bound minimal disclosure handoff packet for human case-reviewer intake preparation; decision stays strictly nil."))
+
+  (action :egov/record-primary-source-verification
+    (:params [[:pack-id :egov/AdministrativeProcedurePack]
+              [:source-sha256 :kotoba/String]
+              [:reviewer :kotoba/String]])
+    (:reads [:egov/AdministrativeProcedurePack])
+    (:writes [:egov/AdministrativeProcedurePack])
+    (:effect-row #{:egov/record-verification})
+    (:capabilities #{:egov/human-review-signoff})
+    (:consistency :validated)
+    (:modes #{:validate-only :validate-and-execute})
+    (:receipt-required true)
+    (:authority-source :human-owner-review)
+    (:meaning "Promotes a pack's primary source verification state only when a real 64-hex SHA-256 digest and named human reviewer are supplied."))
+
+  ; ============================================================================
+  ; 4. Fail-Closed Invariants
+  ; ============================================================================
+
+  (invariant :egov/auto-submit-forbidden
+    (:layer :L1)
+    (:severity :reject)
+    (:code :egov/auto-submit-prohibited)
+    (:meaning "autoSubmitAllowed MUST remain false across all jurisdictions, packs, generation runs, and filing candidates."))
+
+  (invariant :egov/no-fabricated-statute-sha256
+    (:layer :L1)
+    (:severity :reject)
+    (:code :egov/fabricated-statute-digest)
+    (:meaning "Murakumo-generated draft packs MUST carry :retrieval/status :murakumo-draft-unverified and MUST NEVER fabricate primary statute SHA-256 digests."))
+
+  (invariant :egov/reviewed-requires-verified-primary-source-and-human
+    (:layer :L1)
+    (:severity :reject)
+    (:code :egov/unverified-review-promotion-denied)
+    (:meaning "Setting reviewStatus to reviewed is refused unless verified primary source SHA-256 and an explicit human reviewer are both present."))
+
+  (invariant :egov/green-cross-loopback-murakumo-only
+    (:layer :L1)
+    (:severity :reject)
+    (:code :egov/unreviewed-murakumo-endpoint-denied)
+    (:meaning "Non-loopback Murakumo endpoints fail closed unless backed by an explicit Green-Cross review record (ADR-2608130100)."))
+
+  (invariant :egov/credential-card-zero-secrets
+    (:layer :L1)
+    (:severity :reject)
+    (:code :egov/secret-material-detected)
+    (:meaning "Zero secrets, tokens, private keys, or real-person PII may enter packs, OSDK records, or generation receipts (ADR-0093)."))
+
+  (invariant :egov/subdivision-required-fail-closed
+    (:layer :L1)
+    (:severity :reject)
+    (:code :egov/missing-subdivision-undetermined)
+    (:meaning "Federal/subdivision-dependent jurisdictions (US, CA, CN) fail closed as undetermined when subdivision is omitted or unknown."))
+
+  ; ============================================================================
+  ; 5. Primary OSDK Projection Declaration
+  ; ============================================================================
+
+  (projection :egov/palantir-osdk-otehon
+    (:target :osdk-ts)
+    (:source-classes [:egov/AdministrativeJurisdiction
+                      :egov/AdministrativeProcedurePack
+                      :egov/AdministrativeProcedure
+                      :egov/ProcedureFilingCandidate
+                      :egov/MurakumoPackGenerationRun
+                      :egov/RegulatedProfessionBoundary])
+    (:deterministic true)
+    (:route "osdk/domain-ontology.mts")
+    (:media-type "application/typescript")
+    (:maps-to ["osdk/domain-ontology.mts" "osdk/runtime.mts" "osdk/sdk/"])
+    (:loss-declaration
+      ["N-ary relation :roles flatten to directed binary @osdk/maker LinkTypes"
+       "Runtime Green-Cross loopback checks, ADR-0093 secret guards, and human-reviewer promotion gates are enforced by osdk/runtime.mts"])
+    (:meaning "1-to-1 companion alignment with the primary executable Palantir OSDK otehon in osdk/domain-ontology.mts.")))

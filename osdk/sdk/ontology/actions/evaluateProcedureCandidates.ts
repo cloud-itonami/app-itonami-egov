@@ -11,104 +11,104 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace evaluateProcedureCandidates {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    autoSubmitAllowed: {
+      displayName: 'RequiresSubdivision';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
     candidateId: {
-      displayName: 'CandidateId';
+      displayName: 'JurisdictionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    candidateStatus: {
-      displayName: 'CandidateStatus';
+    deadlineDue: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    canonicalTargetId: {
-      displayName: 'CanonicalTargetId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    createdAt: {
-      displayName: 'CreatedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    deadlineWarning: {
-      displayName: 'DeadlineWarning';
+    eventKind: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    egressPermitted: {
-      displayName: 'EgressPermitted';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    handoffConsentExpires: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    governanceStatus: {
-      displayName: 'GovernanceStatus';
+    handoffRecipient: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    identifiedAt: {
-      displayName: 'IdentifiedAt';
+    jurisdictionId: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
-    isDrafted: {
-      displayName: 'IsDrafted';
+    packId: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
+      nullable: false;
+      type: 'string';
     };
-    ontologyVerificationState: {
-      displayName: 'OntologyVerificationState';
+    principalRef: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     procedureId: {
-      displayName: 'ProcedureId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    repositoryAnchorId: {
-      displayName: 'RepositoryAnchorId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    sourceCitations: {
-      displayName: 'SourceCitations';
+      displayName: 'JurisdictionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    uncertaintyFlags: {
-      displayName: 'UncertaintyFlags';
+    procedureTitle: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
-    updatedAt: {
-      displayName: 'UpdatedAt';
+    reviewStatus: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
-    validationDigest: {
-      displayName: 'ValidationDigest';
+    sourcesJson: {
+      displayName: 'JurisdictionId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    standing: {
+      displayName: 'JurisdictionId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    submissionProposal: {
+      displayName: 'JurisdictionId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    submitToSummary: {
+      displayName: 'JurisdictionId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    unknownsJson: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -116,48 +116,48 @@ export namespace evaluateProcedureCandidates {
   };
 
   /**
-   * Evaluates a set of procedure filing candidates against jurisdiction rules, updating their status and flagging any deadline warnings or uncertainty items.
+   * Produces candidate-only administrative procedure proposals with deadlines, citations, unknowns, and regulated-profession boundary warnings. Never proposes or performs auto-submission.
    */
   export interface Params {
+    readonly autoSubmitAllowed: ActionParam.PrimitiveType<'boolean'>;
+
     readonly candidateId: ActionParam.PrimitiveType<'string'>;
 
-    readonly candidateStatus: ActionParam.PrimitiveType<'string'>;
+    readonly deadlineDue: ActionParam.PrimitiveType<'string'>;
 
-    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly eventKind: ActionParam.PrimitiveType<'string'>;
 
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly handoffConsentExpires: ActionParam.PrimitiveType<'string'>;
 
-    readonly deadlineWarning: ActionParam.PrimitiveType<'string'>;
+    readonly handoffRecipient: ActionParam.PrimitiveType<'string'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly jurisdictionId: ActionParam.PrimitiveType<'string'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly packId: ActionParam.PrimitiveType<'string'>;
 
-    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+    readonly principalRef: ActionParam.PrimitiveType<'string'>;
 
-    readonly identifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly procedureId: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDrafted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly procedureTitle: ActionParam.PrimitiveType<'string'>;
 
-    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+    readonly reviewStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly procedureId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly sourcesJson: ActionParam.PrimitiveType<'string'>;
 
-    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly standing: ActionParam.PrimitiveType<'string'>;
 
-    readonly sourceCitations: ActionParam.PrimitiveType<'string'>;
+    readonly submissionProposal: ActionParam.PrimitiveType<'string'>;
 
-    readonly uncertaintyFlags?: ActionParam.PrimitiveType<'string'> | null;
+    readonly submitToSummary: ActionParam.PrimitiveType<'string'>;
 
-    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+    readonly unknownsJson: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Evaluates a set of procedure filing candidates against jurisdiction rules, updating their status and flagging any deadline warnings or uncertainty items.
+     * Produces candidate-only administrative procedure proposals with deadlines, citations, unknowns, and regulated-profession boundary warnings. Never proposes or performs auto-submission.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: evaluateProcedureCandidates.Params,
@@ -172,34 +172,29 @@ export namespace evaluateProcedureCandidates {
 }
 
 /**
- * Evaluates a set of procedure filing candidates against jurisdiction rules, updating their status and flagging any deadline warnings or uncertainty items.
- *
- * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
- * can change the behavior of the applied action. If prefills are configured, null prevents them
- * from being applied. If a parameter modifies an object's property, null will clear the data from
- * the object, whereas undefined would not modify that property._
+ * Produces candidate-only administrative procedure proposals with deadlines, citations, unknowns, and regulated-profession boundary warnings. Never proposes or performs auto-submission.
+ * @param {ActionParam.PrimitiveType<"boolean">} autoSubmitAllowed
  * @param {ActionParam.PrimitiveType<"string">} candidateId
- * @param {ActionParam.PrimitiveType<"string">} candidateStatus
- * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
- * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} deadlineWarning
- * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [identifiedAt]
- * @param {ActionParam.PrimitiveType<"boolean">} [isDrafted]
- * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
- * @param {ActionParam.PrimitiveType<"string">} [procedureId]
- * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
- * @param {ActionParam.PrimitiveType<"string">} sourceCitations
- * @param {ActionParam.PrimitiveType<"string">} [uncertaintyFlags]
- * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} deadlineDue
+ * @param {ActionParam.PrimitiveType<"string">} eventKind
+ * @param {ActionParam.PrimitiveType<"string">} handoffConsentExpires
+ * @param {ActionParam.PrimitiveType<"string">} handoffRecipient
+ * @param {ActionParam.PrimitiveType<"string">} jurisdictionId
+ * @param {ActionParam.PrimitiveType<"string">} packId
+ * @param {ActionParam.PrimitiveType<"string">} principalRef
+ * @param {ActionParam.PrimitiveType<"string">} procedureId
+ * @param {ActionParam.PrimitiveType<"string">} procedureTitle
+ * @param {ActionParam.PrimitiveType<"string">} reviewStatus
+ * @param {ActionParam.PrimitiveType<"string">} sourcesJson
+ * @param {ActionParam.PrimitiveType<"string">} standing
+ * @param {ActionParam.PrimitiveType<"string">} submissionProposal
+ * @param {ActionParam.PrimitiveType<"string">} submitToSummary
+ * @param {ActionParam.PrimitiveType<"string">} unknownsJson
  */
 export interface evaluateProcedureCandidates extends ActionDefinition<evaluateProcedureCandidates.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'evaluateProcedureCandidates';
-    description: 'Evaluates a set of procedure filing candidates against jurisdiction rules, updating their status and flagging any deadline warnings or uncertainty items.';
+    description: 'Produces candidate-only administrative procedure proposals with deadlines, citations, unknowns, and regulated-profession boundary warnings. Never proposes or performs auto-submission.';
     displayName: 'Evaluate Procedure Candidates';
     modifiedEntities: {
       ProcedureFilingCandidate: {
@@ -208,7 +203,7 @@ export interface evaluateProcedureCandidates extends ActionDefinition<evaluatePr
       };
     };
     parameters: evaluateProcedureCandidates.ParamsDefinition;
-    rid: 'ri.action.evaluate-procedure-candidates';
+    rid: 'ri.ontology.main.action-type.evaluate-procedure-candidates';
     status: 'ACTIVE';
     type: 'action';
     unsanitizedApiName: 'evaluate-procedure-candidates';

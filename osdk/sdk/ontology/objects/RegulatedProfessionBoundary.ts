@@ -17,22 +17,7 @@ import type {
 
 export namespace RegulatedProfessionBoundary {
   export type PropertyKeys =
-    | 'appliesToJurisdictions'
-    | 'boundaryId'
-    | 'canonicalTargetId'
-    | 'createdAt'
-    | 'egressPermitted'
-    | 'enforcementLevel'
-    | 'exclusiveScope'
-    | 'executionMode'
-    | 'governanceStatus'
-    | 'jurisdictionId'
-    | 'legalBasis'
-    | 'ontologyVerificationState'
-    | 'professionName'
-    | 'repositoryAnchorId'
-    | 'updatedAt'
-    | 'validationDigest';
+    'boundaryId' | 'jurisdictionId' | 'monopolyScopeJson' | 'packId' | 'policyText' | 'statuteCitation' | 'title';
 
   export interface Links {
     readonly jurisdiction: $SingleLinkAccessor<AdministrativeJurisdiction>;
@@ -40,101 +25,47 @@ export namespace RegulatedProfessionBoundary {
 
   export interface Props {
     /**
-     *   property status: active
+     *   property status: undefined
      *
-     *   display name: 'AppliesToJurisdictions'
-     */
-    readonly appliesToJurisdictions: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BoundaryId'
+     *   display name: 'JurisdictionId'
      */
     readonly boundaryId: $PropType['string'];
     /**
-     *   property status: active
-     *
-     *   display name: 'CanonicalTargetId'
-     */
-    readonly canonicalTargetId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CreatedAt'
-     */
-    readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EgressPermitted'
-     */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EnforcementLevel'
-     */
-    readonly enforcementLevel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExclusiveScope'
-     */
-    readonly exclusiveScope: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExecutionMode'
-     */
-    readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GovernanceStatus'
-     */
-    readonly governanceStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
+     *   property status: undefined
      *
      *   display name: 'JurisdictionId'
      */
     readonly jurisdictionId: $PropType['string'] | undefined;
     /**
-     *   property status: active
+     *   property status: undefined
      *
-     *   display name: 'LegalBasis'
+     *   display name: 'JurisdictionId'
      */
-    readonly legalBasis: $PropType['string'] | undefined;
+    readonly monopolyScopeJson: $PropType['string'] | undefined;
     /**
-     *   property status: active
+     *   property status: undefined
      *
-     *   display name: 'OntologyVerificationState'
+     *   display name: 'JurisdictionId'
      */
-    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    readonly packId: $PropType['string'] | undefined;
     /**
-     *   property status: active
+     *   property status: undefined
      *
-     *   display name: 'ProfessionName'
+     *   display name: 'JurisdictionId'
      */
-    readonly professionName: $PropType['string'] | undefined;
+    readonly policyText: $PropType['string'] | undefined;
     /**
-     *   property status: active
+     *   property status: undefined
      *
-     *   display name: 'RepositoryAnchorId'
+     *   display name: 'JurisdictionId'
      */
-    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    readonly statuteCitation: $PropType['string'] | undefined;
     /**
-     *   property status: active
+     *   property status: undefined
      *
-     *   display name: 'UpdatedAt'
+     *   display name: 'JurisdictionId'
      */
-    readonly updatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValidationDigest'
-     */
-    readonly validationDigest: $PropType['string'] | undefined;
+    readonly title: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -165,129 +96,71 @@ export interface RegulatedProfessionBoundary extends $ObjectTypeDefinition {
     strictProps: RegulatedProfessionBoundary.StrictProps;
     requiredProps: 'boundaryId';
     apiName: 'RegulatedProfessionBoundary';
-    description: 'A boundary definition for a regulated profession (e.g. tax accountant under 税理士法第52条) that constrains what the system may and may not do.';
+    description: '';
     displayName: 'Regulated Profession Boundary';
     icon: {
       type: 'blueprint';
-      color: '#2D72D2';
       name: 'cube';
+      color: '#2D72D2';
     };
     implements: [];
-    interfaceMap: {
-      'gov.DomainGovernedArtifact': {};
-    };
-    inverseInterfaceMap: {
-      'gov.DomainGovernedArtifact': {};
-    };
+    interfaceMap: {};
+    inverseInterfaceMap: {};
     links: {
       jurisdiction: $ObjectMetadata.Link<AdministrativeJurisdiction, false>;
     };
-    pluralDisplayName: '';
+    pluralDisplayName: 'Regulated Profession Boundaries';
     primaryKeyApiName: 'boundaryId';
     primaryKeyType: 'string';
     properties: {
       /**
-       *   property status: active
+       *   property status: undefined
        *
-       *   display name: 'AppliesToJurisdictions'
-       */
-      appliesToJurisdictions: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BoundaryId'
+       *   display name: 'JurisdictionId'
        */
       boundaryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
-       *   property status: active
-       *
-       *   display name: 'CanonicalTargetId'
-       */
-      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CreatedAt'
-       */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EgressPermitted'
-       */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EnforcementLevel'
-       */
-      enforcementLevel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExclusiveScope'
-       */
-      exclusiveScope: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExecutionMode'
-       */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GovernanceStatus'
-       */
-      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
+       *   property status: undefined
        *
        *   display name: 'JurisdictionId'
        */
       jurisdictionId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: active
+       *   property status: undefined
        *
-       *   display name: 'LegalBasis'
+       *   display name: 'JurisdictionId'
        */
-      legalBasis: $PropertyDef<'string', 'nullable', 'single'>;
+      monopolyScopeJson: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: active
+       *   property status: undefined
        *
-       *   display name: 'OntologyVerificationState'
+       *   display name: 'JurisdictionId'
        */
-      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      packId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: active
+       *   property status: undefined
        *
-       *   display name: 'ProfessionName'
+       *   display name: 'JurisdictionId'
        */
-      professionName: $PropertyDef<'string', 'nullable', 'single'>;
+      policyText: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: active
+       *   property status: undefined
        *
-       *   display name: 'RepositoryAnchorId'
+       *   display name: 'JurisdictionId'
        */
-      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      statuteCitation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
-       *   property status: active
+       *   property status: undefined
        *
-       *   display name: 'UpdatedAt'
+       *   display name: 'JurisdictionId'
        */
-      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValidationDigest'
-       */
-      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      title: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RegulatedProfessionBoundary';
+    rid: 'ri.ontology.main.object-type.RegulatedProfessionBoundary';
     status: 'ACTIVE';
-    titleProperty: 'boundaryId';
+    titleProperty: 'title';
     type: 'object';
-    visibility: undefined;
+    visibility: 'NORMAL';
   };
 }
 
@@ -298,6 +171,6 @@ export const RegulatedProfessionBoundary = {
   primaryKeyApiName: 'boundaryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegulatedProfessionBoundary',
+    rid: 'ri.ontology.main.object-type.RegulatedProfessionBoundary',
   },
 } satisfies RegulatedProfessionBoundary & { internalDoNotUseMetadata: { rid: string } } as RegulatedProfessionBoundary;

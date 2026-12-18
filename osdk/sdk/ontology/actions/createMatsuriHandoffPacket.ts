@@ -7,108 +7,109 @@ import type {
   ApplyBatchActionOptions,
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
+import type { ProcedureFilingCandidate } from '../objects/ProcedureFilingCandidate.js';
 
 export namespace createMatsuriHandoffPacket {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    candidateId: {
-      displayName: 'CandidateId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    canonicalTargetId: {
-      displayName: 'CanonicalTargetId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    consentItems: {
-      displayName: 'ConsentItems';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    createdAt: {
-      displayName: 'CreatedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    egressPermitted: {
-      displayName: 'EgressPermitted';
+    autoSubmitAllowed: {
+      displayName: 'RequiresSubdivision';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    deadlineDue: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    governanceStatus: {
-      displayName: 'GovernanceStatus';
+    eventKind: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    intakeChecklistStatus: {
-      displayName: 'IntakeChecklistStatus';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    isConsentVerified: {
-      displayName: 'IsConsentVerified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    ontologyVerificationState: {
-      displayName: 'OntologyVerificationState';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    packetId: {
-      displayName: 'PacketId';
+    handoffConsentExpires: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    preparedAt: {
-      displayName: 'PreparedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    recipientAgency: {
-      displayName: 'RecipientAgency';
+    handoffRecipient: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    recipientRole: {
-      displayName: 'RecipientRole';
+    jurisdictionId: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    repositoryAnchorId: {
-      displayName: 'RepositoryAnchorId';
+    objectToModifyParameter: {
+      displayName: 'Modify object';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
+      type: ActionMetadata.DataType.Object<ProcedureFilingCandidate>;
+    };
+    packId: {
+      displayName: 'JurisdictionId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
-    updatedAt: {
-      displayName: 'UpdatedAt';
+    principalRef: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
-    validationDigest: {
-      displayName: 'ValidationDigest';
+    procedureId: {
+      displayName: 'JurisdictionId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    procedureTitle: {
+      displayName: 'JurisdictionId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    reviewStatus: {
+      displayName: 'JurisdictionId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    sourcesJson: {
+      displayName: 'JurisdictionId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    standing: {
+      displayName: 'JurisdictionId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    submissionProposal: {
+      displayName: 'JurisdictionId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    submitToSummary: {
+      displayName: 'JurisdictionId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    unknownsJson: {
+      displayName: 'JurisdictionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -116,48 +117,48 @@ export namespace createMatsuriHandoffPacket {
   };
 
   /**
-   * Creates a handoff packet from a procedure filing candidate, including only consented items and preparing the intake checklist for government reviewer transfer.
+   * Records consent-scoped minimal disclosure handoff metadata for Matsuri human-reviewer intake preparation; decision remains strictly human.
    */
   export interface Params {
-    readonly candidateId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly autoSubmitAllowed: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly deadlineDue: ActionParam.PrimitiveType<'string'>;
 
-    readonly consentItems: ActionParam.PrimitiveType<'string'>;
+    readonly eventKind: ActionParam.PrimitiveType<'string'>;
 
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly handoffConsentExpires: ActionParam.PrimitiveType<'string'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly handoffRecipient: ActionParam.PrimitiveType<'string'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly jurisdictionId: ActionParam.PrimitiveType<'string'>;
 
-    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+    readonly objectToModifyParameter: ActionParam.ObjectType<ProcedureFilingCandidate>;
 
-    readonly intakeChecklistStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly packId: ActionParam.PrimitiveType<'string'>;
 
-    readonly isConsentVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly principalRef: ActionParam.PrimitiveType<'string'>;
 
-    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+    readonly procedureId: ActionParam.PrimitiveType<'string'>;
 
-    readonly packetId: ActionParam.PrimitiveType<'string'>;
+    readonly procedureTitle: ActionParam.PrimitiveType<'string'>;
 
-    readonly preparedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly reviewStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly recipientAgency: ActionParam.PrimitiveType<'string'>;
+    readonly sourcesJson: ActionParam.PrimitiveType<'string'>;
 
-    readonly recipientRole: ActionParam.PrimitiveType<'string'>;
+    readonly standing: ActionParam.PrimitiveType<'string'>;
 
-    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly submissionProposal: ActionParam.PrimitiveType<'string'>;
 
-    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly submitToSummary: ActionParam.PrimitiveType<'string'>;
 
-    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+    readonly unknownsJson: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a handoff packet from a procedure filing candidate, including only consented items and preparing the intake checklist for government reviewer transfer.
+     * Records consent-scoped minimal disclosure handoff metadata for Matsuri human-reviewer intake preparation; decision remains strictly human.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: createMatsuriHandoffPacket.Params,
@@ -172,43 +173,38 @@ export namespace createMatsuriHandoffPacket {
 }
 
 /**
- * Creates a handoff packet from a procedure filing candidate, including only consented items and preparing the intake checklist for government reviewer transfer.
- *
- * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
- * can change the behavior of the applied action. If prefills are configured, null prevents them
- * from being applied. If a parameter modifies an object's property, null will clear the data from
- * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [candidateId]
- * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
- * @param {ActionParam.PrimitiveType<"string">} consentItems
- * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [intakeChecklistStatus]
- * @param {ActionParam.PrimitiveType<"boolean">} [isConsentVerified]
- * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
- * @param {ActionParam.PrimitiveType<"string">} packetId
- * @param {ActionParam.PrimitiveType<"timestamp">} [preparedAt]
- * @param {ActionParam.PrimitiveType<"string">} recipientAgency
- * @param {ActionParam.PrimitiveType<"string">} recipientRole
- * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
- * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * Records consent-scoped minimal disclosure handoff metadata for Matsuri human-reviewer intake preparation; decision remains strictly human.
+ * @param {ActionParam.PrimitiveType<"boolean">} autoSubmitAllowed
+ * @param {ActionParam.PrimitiveType<"string">} deadlineDue
+ * @param {ActionParam.PrimitiveType<"string">} eventKind
+ * @param {ActionParam.PrimitiveType<"string">} handoffConsentExpires
+ * @param {ActionParam.PrimitiveType<"string">} handoffRecipient
+ * @param {ActionParam.PrimitiveType<"string">} jurisdictionId
+ * @param {ActionParam.ObjectType<ProcedureFilingCandidate>} objectToModifyParameter
+ * @param {ActionParam.PrimitiveType<"string">} packId
+ * @param {ActionParam.PrimitiveType<"string">} principalRef
+ * @param {ActionParam.PrimitiveType<"string">} procedureId
+ * @param {ActionParam.PrimitiveType<"string">} procedureTitle
+ * @param {ActionParam.PrimitiveType<"string">} reviewStatus
+ * @param {ActionParam.PrimitiveType<"string">} sourcesJson
+ * @param {ActionParam.PrimitiveType<"string">} standing
+ * @param {ActionParam.PrimitiveType<"string">} submissionProposal
+ * @param {ActionParam.PrimitiveType<"string">} submitToSummary
+ * @param {ActionParam.PrimitiveType<"string">} unknownsJson
  */
 export interface createMatsuriHandoffPacket extends ActionDefinition<createMatsuriHandoffPacket.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'createMatsuriHandoffPacket';
-    description: 'Creates a handoff packet from a procedure filing candidate, including only consented items and preparing the intake checklist for government reviewer transfer.';
+    description: 'Records consent-scoped minimal disclosure handoff metadata for Matsuri human-reviewer intake preparation; decision remains strictly human.';
     displayName: 'Create Matsuri Handoff Packet';
     modifiedEntities: {
-      MatsuriHandoffPacket: {
-        created: true;
-        modified: false;
+      ProcedureFilingCandidate: {
+        created: false;
+        modified: true;
       };
     };
     parameters: createMatsuriHandoffPacket.ParamsDefinition;
-    rid: 'ri.action.create-matsuri-handoff-packet';
+    rid: 'ri.ontology.main.action-type.create-matsuri-handoff-packet';
     status: 'ACTIVE';
     type: 'action';
     unsanitizedApiName: 'create-matsuri-handoff-packet';
