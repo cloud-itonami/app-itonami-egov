@@ -2,14 +2,15 @@
 export const PILOT_PACKAGE_METADATA = {
   "repoId": "cloud-itonami/app-itonami-egov",
   "scopeGroup": "cloud-itonami",
-  "generatedAt": "2026-12-14T15:42:53.259Z",
-  "moduleCount": 11,
-  "objectCount": 36,
-  "linkCount": 36,
+  "generatedAt": "2026-12-24T22:46:35.318Z",
+  "moduleCount": 12,
+  "objectCount": 38,
+  "linkCount": 38,
   "dualMaintenanceMode": "mts-canonical-edn-retained"
 } as const;
 export const GENERATED_MODULE_PATHS = [
   "data/docs_evidence_jp-address-change-fixture-run.osdk.mts",
+  "data/docs_sources_pack-inputs.osdk.mts",
   "data/seido_at.osdk.mts",
   "data/seido_ca.osdk.mts",
   "data/seido_cn.osdk.mts",

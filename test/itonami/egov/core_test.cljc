@@ -1,5 +1,6 @@
 (ns itonami.egov.core-test
-  (:require #?(:clj [clojure.test :refer [deftest is testing]]
+  (:require #?(:clj [clojure.edn])
+            #?(:clj [clojure.test :refer [deftest is testing]]
                :cljs [cljs.test :refer [deftest is testing]])
             [clojure.string :as str]
             [itonami.egov.core :as c]
@@ -601,3 +602,15 @@
         (is (= :candidates (:status tax-res)) (str "tax failed for " cc))
         (is (some? (:regulated-professions tax-res)))))))
 
+;; AWAI-3150: パックの元にするものが決まっていて、最初の対象がパックに在る
+#?(:clj
+   (deftest pack-inputs-are-decided
+     (let [{:keys [groups first-targets]} (clojure.edn/read-string (slurp "docs/sources/pack-inputs.edn"))
+           subdivisions (fn [cc] (:pack/subdivisions (c/find-pack f/packs cc)))
+           us (:us first-targets)]
+       (is (= [:primary-law :municipality-catalog :isic-84xx :iso3166 :gov :gov-municipality] (mapv :id groups)))
+       (is (every? #{:use :reference :not-used} (map :decision groups)))
+       (is (every? #(not (str/blank? (:reason %))) groups))
+       (is (every? #(true? (get-in (subdivisions :jp) [% :fixture])) (get-in first-targets [:jp :target])))
+       (is (contains? (subdivisions :us) (:target us)))
+       (is (= [(:target us)] (map :state (filter :sha256 (:readings us)))) "条文を読めた州だけを最初の対象にする"))))
