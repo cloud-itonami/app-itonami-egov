@@ -1,0 +1,60 @@
+;; 制度パックの元にするもの（AWAI-3150）。test: pack-inputs-are-decided
+;; :use = パックの中身の出典にする / :reference = 在りかだけを示す / :not-used = 使わない
+{:checked-on "2026-12-25"
+ :groups
+ [{:id :primary-law
+   :what "法令・官公庁の公開ページ（一次情報）"
+   :decision :use
+   :reason "手続き・期限・提出先を条文で確かめられる。日本・スウェーデン・ドイツ・オーストリアのパックはこの方法で作った。"}
+  {:id :municipality-catalog
+   :what "自治体の条例カタログ 62 件（元の repo は 2026-11-17 に削除。中身は registry の skill に移した）"
+   :where "cloud-itonami/app-itonami-itonami-registry skills/knowledge/municipal-ordinance-knowledge"
+   :decision :reference
+   :reason "題名・制定日・URL の目録で、手続き・期限・様式がない。目録だけからは手続きを作らない。日本の自治体は入っていない。"}
+  {:id :isic-84xx
+   :what "cloud-itonami-isic-8411, 8411-electoral, 8412, 8413, 8421, 8422, 8423, 8430"
+   :decision :not-used
+   :reason "行政の仕事の分類と blueprint で、法令の出典ではない。分類の名前としてだけ使う（owner 2026-11-23）。"}
+  {:id :iso3166
+   :what "cloud-itonami-iso3166-*"
+   :decision :not-used
+   :reason "事業者の市場参入の blueprint で、住民の手続きの出典ではない（owner 2026-11-23）。国の指定は :jp や :us をそのまま使う。"}
+  {:id :gov
+   :what "app-itonami-gov（公的機関の公開台帳）"
+   :decision :reference
+   :reason "機関が在ることの記録で、手続きの根拠ではない。"}
+  {:id :gov-municipality
+   :what "app-itonami-gov-municipality（建築許可の雛形）"
+   :decision :not-used
+   :reason "動く中身がない雛形（R0 scaffold）。"}]
+
+ ;; 出典 1 件をパックの形に合わせる方法
+ :mapping
+ {:pack/sources
+  {:title "条の見出し" :issuer "公布した機関" :url "条文のページか API" :citation "条番号"
+   :retrieved-on "取得日 YYYY-MM-DD" :sha256 "取得した応答そのものの sha256" :retrieval/status :verified-primary-source}
+  :validity "施行日と失効日は、出典が示すときだけ出典の項に書く。パック全体は :pack/checked-on と :pack/review-by で止める。"
+  :pack/subdivisions
+  {:knowledge "目録を参考にする自治体は registry の :commit :path :sha256 を固定する。例は seido/se.edn の Göteborg。"}
+  :unverified "取得できなかった出典は :sha256 nil のまま残し、手続きの :unknowns に書く。"}
+
+ :first-targets
+ {:jp {:target [:jp.fixture/city-a :jp.fixture/city-b]
+       :reason "実在の自治体は入れず、架空の 2 市で進める（owner 2026-11-23）。"}
+  :us {:target :us.state/us-de
+       :reason "下書きにある 3 州のうち、州法の条文を機械で読めたのはデラウェアだけ。"
+       :readings
+       [{:state :us.state/us-de :url "https://delcode.delaware.gov/title21/c003/index.html" :http 200
+         :sha256 "6c06bb17243efd4e971f9a1f4cab1b758bd6ae444dafe65bce6a4e7e20fa07f4"}
+        {:state :us.state/us-ca :url "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=14600" :http 403}
+        {:state :us.state/us-ny :url "https://www.nysenate.gov/legislation/laws/VAT/505" :http 403}]
+       ;; seido/us.edn は生成した下書きのまま。直すときはここから始める。
+       :draft-differs
+       [{:procedure :us/person-address-change-dmv-de
+         :draft "21 Del. C. §2101 et seq. / 30 日"
+         :found "21 Del. C. § 315"
+         :quote "fails or neglects within 1 month after any change of such person’s address to notify the Department"}
+        {:source :us.law/usps-form-3746 :found "URL は 404"}
+        {:source :us.law/ca-dmv-address-change :found "URL は 404"}
+        {:source :us.law/ny-dmv-address-change :found "URL は 404"}
+        {:source :us.law/de-dmv-address-change :found "dmv.delaware.gov の名前が引けない"}]}}}
